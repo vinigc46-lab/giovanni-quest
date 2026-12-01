@@ -394,7 +394,6 @@ body.cover-arrival #view-cover .board{animation:cover-rise-in .75s ease-out .32s
 <footer class="foot">
   <p>OPERAÇÃO GIOVANNI · DOSSIÊ DE CAMPO. Símbolos dos clãs: <a href="https://wiki.pokexgames.com/Outland_Main" target="_blank" rel="noopener noreferrer">wiki oficial da PXG</a>.</p>
   <div class="row">
-    <button class="btn small" id="printBtn" type="button">Imprimir ou salvar em PDF</button>
     <button class="btn small danger" id="resetBtn" type="button">Apagar progresso</button>
   </div>
 </footer>
@@ -941,7 +940,6 @@ $('#mDone').addEventListener('click',completeAndNext);$('#focusToggle').addEvent
 $('#hideDone').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Mostrar concluídas':'Ocultar concluídas';document.body.classList.toggle('hidedone',on)});
 $('#expandAll').addEventListener('click',e=>{const ds=$$('#content details');const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);e.currentTarget.textContent=open?'Fechar equipes':'Abrir equipes'});
 $('#search').addEventListener('input',()=>{if($('#search').value.trim()&&view!=='full')setView('full',false);runSearch()});
-$('#printBtn').addEventListener('click',()=>window.print());
 $('#resetBtn').addEventListener('click',()=>$('#confirm').showModal());
 $('#cancelReset').addEventListener('click',()=>$('#confirm').close());
 $('#okReset').addEventListener('click',()=>{done=new Set();store.set('done',[]);cur=0;store.set('cur',0);$('#confirm').close();if(view==='mission')renderMission();else refresh();toast('Progresso apagado.')});
