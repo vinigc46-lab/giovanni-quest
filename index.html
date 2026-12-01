@@ -234,9 +234,14 @@ details.boss summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32
 .vsrow .vsmon:last-child{text-align:right;justify-content:flex-end}
 
 .ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
-.ftab{border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-height:46px;padding:0 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.ftab{border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-height:58px;min-width:calc(25% - 6px);padding:8px 14px;font-weight:600;display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:center}
 .ftab small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 .ftab[aria-selected="true"]{border-color:var(--red);background:#2b1517}
+.floor-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+.floor-jump{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:70px;padding:11px 14px;text-align:left;border:1px solid var(--line2);border-radius:8px;background:#050505}
+.floor-jump:hover,.floor-jump[aria-pressed="true"]{border-color:var(--red);background:#1b0d0f}
+.floor-jump b{font:800 20px/1.1 var(--head);color:var(--red2)}
+.floor-jump small{color:var(--text);font:500 13px/1.35 var(--body)}
 .fpanel[hidden]{display:none!important}
 .floors.searching .ftabs{display:none}
 .floors.searching .fpanel[hidden]{display:block!important}
@@ -292,6 +297,8 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .pno{font-size:32px}
   .mnav .btn{padding:0 14px}
   .mnav .btn.skip{display:none}
+  .ftab{min-width:calc(50% - 3px)}
+  .floor-shortcuts{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{
@@ -633,13 +640,13 @@ const phases=[
   {f:2,t:'Mecha Rhyperior e 65 Rockets',text:'Use as três bombas restantes para destruir a porta. Suba no Mecha Rhyperior e derrote **65 Rockets** para concluir o andar e liberar checkpoint.'},
   ...['Volcanic','Orebound','Wingeon','Psycraft','Naturia','Malefic','Seavell','Raibolt','Gardestrike','Ironhard'].map(c=>({f:3,t:'Laboratório do clã '+c,min:25,text:'Dungeon de **25 minutos**, com **1 Pokémon** permitido.'})),
   {f:3,id:'quartel-25',t:'Desça ao 4º andar',text:'Depois de concluir todos os laboratórios, vá ao canto inferior direito do mapa e desça.'},
-  {f:4,id:'exec-petrel',k:'boss',t:'Petrel',min:10,team:['Shiny Magmortar','Shiny Mega Alakazam*','Shiny Mega Scolipede','Shiny Mega Manectric','Shiny Mega Staraptor','Shiny Mega Lucario Z'],imgs:[im('npc-interface-petrel.png','Interface de duelo contra Petrel','Interface do NPC, Petrel')]},
+  {f:4,id:'exec-petrel',k:'boss',t:'Petrel',min:10,team:['Shiny Magmortar','Shiny Mega Alakazam','Shiny Mega Scolipede','Shiny Mega Manectric','Shiny Mega Staraptor','Shiny Mega Lucario Z*'],imgs:[im('npc-interface-petrel.png','Interface de duelo contra Petrel','Interface do NPC, Petrel')]},
   {f:4,id:'exec-ariana',k:'boss',t:'Ariana',min:10,team:['Shiny Mega Gardevoir','Shiny Milotic','Shiny Mega Delphox','Shiny Mega Lopunny','Shiny Mega Meowstic','Red Mega Gyarados*'],imgs:[im('npc-interface-ariana.png','Interface de duelo contra Ariana','Interface do NPC, Ariana')]},
-  {f:4,id:'exec-proton',k:'boss',t:'Proton',min:10,team:['Shiny Mega Aggron','Shiny Mega Swampert','Shiny Slaking','Shiny Mega Pidgeot','Shiny Mega Scrafty*','Shiny Mega Raichu Y'],imgs:[im('npc-interface-proton.png','Interface de duelo contra Proton','Interface do NPC, Proton')]},
+  {f:4,id:'exec-proton',k:'boss',t:'Proton',min:10,team:['Shiny Mega Aggron','Shiny Mega Swampert','Shiny Slaking','Shiny Mega Pidgeot','Shiny Mega Scrafty','Shiny Mega Raichu Y*'],imgs:[im('npc-interface-proton.png','Interface de duelo contra Proton','Interface do NPC, Proton')]},
   {f:4,id:'exec-archer',k:'boss',t:'Archer',min:10,team:['Shiny Dusknoir','Shiny Mega Houndoom','Shiny Mega Greninja','Shiny Mega Mawile','Shiny Mega Tyranitar','Shiny Mega Absol Z*'],imgs:[im('npc-interface-archer.png','Interface de duelo contra Archer','Interface do NPC, Archer')]}
 ]},
 {id:'giovanni',no:10,title:'Giovanni, Mewtwo e Mew',intro:'Depois de derrotar todos os executivos, atravesse a porta. Giovanni aguarda na sala seguinte; são três batalhas.',units:[
-  {k:'boss',t:'1ª batalha: Giovanni',team:['Shiny Mega Pyroar','Shiny Mega Chesnaught','Shiny Mega Gengar','Shiny Mega Kangaskhan*','Shiny Mega Golurk','Shiny Rhyperior'],imgs:[im('npc-interface-giovanni.png','Interface de duelo da primeira batalha contra Giovanni','Interface do NPC, Giovanni')]},
+  {k:'boss',t:'1ª batalha: Giovanni',team:['Shiny Mega Pyroar','Shiny Mega Chesnaught','Shiny Mega Gengar','Shiny Mega Kangaskhan','Shiny Mega Golurk','Shiny Rhyperior*'],imgs:[im('npc-interface-giovanni.png','Interface de duelo da primeira batalha contra Giovanni','Interface do NPC, Giovanni')]},
   {t:'2ª batalha: Mewtwo',text:'Enfrente Mewtwo. Após derrotá-lo, ele Mega Evolui para a batalha seguinte e Mew aparece para ajudar.',imgs:[im('npc-interface-mewtwo-batalha.png','Interface Batalha: Mewtwo e Giovanni','Interface de batalha, Mewtwo e Giovanni')]},
   {t:'3ª batalha: Mega Mewtwo',text:'Derrote Mega Mewtwo. Depois, veja a cutscene entre ele e Mew.'},
   {t:'Volte a Looker',text:'Volte a Goldenrod e fale com Looker na sala do cofre da delegacia.'}
@@ -771,9 +778,11 @@ function phaseHTML(p){
   }else if(p.layout==='dungeons'){
     body=`${calloutsHTML(p.callouts)}<div class="dgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>`;
   }else if(p.layout==='floors'){
-    const tabs=[1,2,3,4].map(f=>`<button type="button" class="ftab" role="tab" data-floor="${f}" aria-selected="${f===activeFloor}">${f}º andar <small data-fp="${f}"></small></button>`).join('');
+    const floorNames={1:'1º andar',2:'2º andar',3:'3º andar · Laboratórios',4:'4º andar · Executivos'};
+    const tabs=[1,2,3,4].map(f=>`<button type="button" class="ftab" role="tab" data-floor="${f}" aria-selected="${f===activeFloor}">${floorNames[f]} <small data-fp="${f}"></small></button>`).join('');
+    const shortcuts=`<div class="floor-shortcuts" aria-label="Atalhos para os laboratórios e executivos"><button type="button" class="floor-jump" data-floor-jump="3" aria-pressed="${activeFloor===3}"><b>3º andar · Laboratórios</b><small>10 laboratórios, um de cada clã</small></button><button type="button" class="floor-jump" data-floor-jump="4" aria-pressed="${activeFloor===4}"><b>4º andar · Executivos</b><small>Petrel · Ariana · Proton · Archer</small></button></div>`;
     const panels=[1,2,3,4].map(f=>{const fl=p.floors[f];return `<div class="fpanel" role="tabpanel" data-floor="${f}" ${f===activeFloor?'':'hidden'}><h3>${fl.title}</h3>${calloutsHTML(fl.callouts)}<div class="flow">${p.units.filter(u=>u.f===f).map(u=>unitHTML(u)).join('')}</div></div>`}).join('');
-    body=`${calloutsHTML(p.callouts)}<div class="floors" id="floors"><div class="ftabs" role="tablist" aria-label="Andares do quartel">${tabs}</div>${panels}</div>`;
+    body=`${calloutsHTML(p.callouts)}<div class="floors" id="floors">${shortcuts}<div class="ftabs" role="tablist" aria-label="Andares do quartel">${tabs}</div>${panels}</div>`;
   }else if(p.layout==='rewards'){
     body=`<div class="rgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>
       <div class="info"><h3>Total de experiência <span class="tbc">a confirmar</span></h3><p>Total informado: <b>120.000.000 de EXP</b>. Para EXP 600+, há ainda <b>20.000.000 de Improved EXP</b>. A recompensa final do Mewtwo lista <b>40.000.000 de EXP</b>.</p></div>`;
@@ -954,7 +963,7 @@ document.addEventListener('click',e=>{
   const th=t.closest('.thumb');if(th&&!th.classList.contains('broken')){openLB(th);return}
   const gt=t.closest('[data-goto]');if(gt){openUnit(gt.dataset.goto);return}
   const tb=t.closest('.tbtn');if(tb){activeType=activeType===tb.dataset.type?'':tb.dataset.type;applyType();return}
-  const ft=t.closest('.ftab');if(ft){activeFloor=+ft.dataset.floor;$$('.ftab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.floor===activeFloor));$$('.fpanel').forEach(p=>{p.hidden=+p.dataset.floor!==activeFloor});return}
+  const ft=t.closest('.ftab,[data-floor-jump]');if(ft){activeFloor=+(ft.dataset.floor||ft.dataset.floorJump);$$('.ftab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.floor===activeFloor));$$('.floor-jump').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.floorJump===activeFloor));$$('.fpanel').forEach(p=>{p.hidden=+p.dataset.floor!==activeFloor});return}
   const rl=t.closest('.rail [data-phase]');if(rl){openPhase(rl.dataset.phase);return}
   const tab=t.closest('[data-view]');if(tab){e.preventDefault();setView(tab.dataset.view);return}
   const bl=t.closest('[data-view-link]');if(bl){e.preventDefault();setView(bl.dataset.viewLink)}
