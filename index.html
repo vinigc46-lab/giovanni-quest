@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f15">
+<title>Dossiê Giovanni — Guia da Quest</title>
+<link rel="icon" href="guia-quest-giovanni-assets/rocket-r-symbol.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0f15;--panel:#111821;--panel2:#171f2b;--line:#263243;--line2:#344358;
+  --text:#edf0f4;--muted:#93a1b3;--red:#e23b3f;--red2:#ff6d70;--tape:#f4c430;--ok:#3fcf8e;
+  --head:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;color:var(--text);font:400 16px/1.6 var(--body);-webkit-text-size-adjust:100%;min-height:100vh;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,11,16,.80),rgba(8,11,16,.93)),url('guia-quest-giovanni-assets/giovanni-mewtwo-background.png') center/cover no-repeat}
+body.psychic-flash{--red:#ff62d1;--red2:#ffc3f1;--tape:#ffd4f5}
+body.psychic-flash::before{background:linear-gradient(180deg,rgba(232,65,211,.68),rgba(92,16,112,.82)),url('guia-quest-giovanni-assets/giovanni-mewtwo-background.png') center/cover no-repeat}
+.psychic-effect{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;pointer-events:none;background:rgba(228,71,212,.18);opacity:0}.psychic-effect.is-live{animation:psychic-flash 1.2s ease-out both}.psychic-effect img{width:100vw;height:100vh;max-height:none;object-fit:cover;mix-blend-mode:screen;filter:drop-shadow(0 0 26px rgba(255,130,239,.7))}@keyframes psychic-flash{0%{opacity:0;transform:scale(.96)}10%{opacity:1;transform:scale(1)}78%{opacity:.94}100%{opacity:0;transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){.psychic-effect.is-live{animation-duration:.45s}}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tape);outline-offset:2px}
+h1,h2,h3,h4{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- barra superior ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,15,21,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{display:grid;grid-template-columns:auto 1fr minmax(180px,260px) auto;gap:14px;align-items:center;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--head);letter-spacing:.04em}
+.brand img{width:34px;height:34px;object-fit:contain}
+.tabs{display:flex;gap:4px;justify-content:center}
+.tab{border:0;background:transparent;padding:10px 16px;border-radius:8px;color:var(--muted);font-weight:600;font-size:14px;min-height:44px;position:relative}
+.tab:hover{color:var(--text);background:#ffffff0a}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--red)}
+.searchbox{position:relative}
+.searchbox input{width:100%;height:44px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--text);padding:0 38px 0 14px;font:inherit;font-size:14px}
+.searchbox input::placeholder{color:#6f7c8e}
+.searchbox kbd{position:absolute;right:10px;top:11px;font:600 12px var(--body);color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:0 6px;line-height:20px}
+.musicbox{display:flex;align-items:center;justify-self:end;gap:8px}.music-toggle{height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}.music-toggle:hover{border-color:var(--red2);background:#1e2937}.music-toggle[aria-pressed=true]{border-color:var(--red);background:#351b20;color:#fff}.music-icon{font-size:18px;color:var(--red2)}.music-volume{width:64px;display:flex;align-items:center}.music-volume input{width:100%;accent-color:var(--red)}
+.gmini{height:8px;width:100%;background:#ffffff2a;border-radius:4px;overflow:hidden}
+.gmini i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--tape));box-shadow:0 0 10px rgba(242,16,40,.45);transition:width .3s}
+
+/* ---------- capa ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;padding:46px 0 22px}
+.file{position:relative;background:linear-gradient(160deg,rgba(23,31,43,.96),rgba(14,20,28,.96));border:1px solid var(--line2);border-radius:6px;padding:40px 40px 34px;overflow:hidden}
+.file::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(135deg,var(--tape) 0 10px,#10151c 10px 20px)}
+.kick{margin:0 0 6px 6px;color:var(--muted);font-size:14px}
+.file h1{font:900 clamp(44px,7vw,88px)/.9 var(--head);letter-spacing:-.01em;margin:0 0 20px 6px;text-transform:uppercase;overflow-wrap:anywhere;padding-top:18px}
+.file h1 em{font-style:normal;color:var(--red)}
+.lede{margin:0 0 26px 6px;max-width:520px;color:#c3cbd6}
+.stamp{position:absolute;right:26px;top:26px;transform:rotate(7deg);border:3px solid var(--red);color:var(--red);border-radius:4px;padding:2px 12px;font:800 24px/1.25 var(--head);letter-spacing:.07em;text-transform:uppercase;opacity:.92;transition:color .3s,border-color .3s}
+.stamp.closed{color:var(--ok);border-color:var(--ok)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:#1e2937;border-color:#4a5d78}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#f0494d;border-color:#f0494d}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn.danger:hover{background:#3a1519;border-color:var(--red)}
+.nextup{margin:14px 0 0 6px;color:var(--muted);font-size:14px}
+.nextup b{color:var(--text);font-weight:600}
+
+.case{background:rgba(17,24,33,.94);border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.case h2{font:800 26px/1 var(--head);letter-spacing:.03em}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font:900 64px/1 var(--head)}
+.big span{color:var(--muted);font-size:14px}
+.gbar{height:10px;border-radius:5px;background:#ffffff2a;overflow:hidden}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--tape));transition:width .3s}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:#ffffff08;border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.fact b{display:block;color:var(--text);font:800 24px/1.1 var(--head);letter-spacing:.02em}
+
+.board{padding:14px 0 6px}
+.board h2{font:800 30px/1 var(--head);letter-spacing:.02em;margin-bottom:6px}
+.board>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sus{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 10px 12px;text-align:center;overflow:hidden}
+.sus img{width:46px;height:46px;object-fit:contain;filter:grayscale(1) brightness(.6);transition:filter .3s}
+.sus .nm{display:block;margin-top:8px;font:800 20px/1 var(--head);letter-spacing:.03em;text-transform:uppercase;position:relative}
+.sus .nm::after{content:"";position:absolute;left:-4px;right:-4px;top:1px;bottom:1px;background:#06080b;border:1px solid #000;transition:transform .35s,opacity .35s;transform-origin:left}
+.sus small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.sus.is-down img{filter:none}
+.sus.is-down .nm::after{transform:scaleX(0);opacity:0}
+.sus.is-down small{color:var(--ok)}
+
+/* ---------- trilha de fases ---------- */
+.rail{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.rail button{--f:0%;position:relative;height:40px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(90deg,#8f1323 var(--f),var(--panel) var(--f));color:var(--muted);font:800 17px/1 var(--head);letter-spacing:.03em}
+.rail button:hover{border-color:#4a5d78;color:var(--text)}
+.rail button.cur{border-color:var(--tape);color:var(--text)}
+.rail button.full{background:#173a2b;border-color:#2a7a58;color:#8be9bd}
+
+/* ---------- missão ---------- */
+.mission-wrap{max-width:860px;margin:0 auto;padding:26px 0 120px}
+.mhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:16px 0 10px;flex-wrap:wrap}
+.mphase{font:800 22px/1 var(--head);letter-spacing:.03em;color:var(--red2)}
+.mcount{color:var(--muted);font-size:14px}
+.mnav{position:sticky;bottom:0;z-index:20;display:flex;gap:10px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,15,21,0),rgba(10,15,21,.96) 30%)}
+.mnav .btn{flex:0 0 auto}
+.mnav .btn.primary{flex:1 1 auto}
+.mhint{margin:8px 0 0;color:var(--muted);font-size:13px}
+.later{margin:14px 0 0;color:var(--muted);font-size:14px}
+.later b{color:var(--text);font-weight:600}
+
+/* ---------- unidades (etapas) ---------- */
+.unit{position:relative;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px 4px;transition:border-color .2s,opacity .2s}
+.unit:hover{border-color:var(--line2)}
+.unit.is-done{border-color:#21503d}
+.unit.is-done .ubody{opacity:.62}
+.tick{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;position:relative}
+.tick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.box{width:26px;height:26px;border-radius:7px;border:2px solid #5a6b82;background:#0d131b;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.tick input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.tick input:checked+.box::after{content:"";width:6px;height:12px;border:solid #06140d;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tick input:focus-visible+.box{outline:2px solid var(--tape);outline-offset:2px}
+.ubody{flex:1;min-width:0;padding-top:8px}
+.utitle{font:800 24px/1.1 var(--head);letter-spacing:.02em;margin:0 0 6px;padding-right:34px}
+.ubody p{margin:6px 0;color:#cdd4de}
+.goto{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:grid;place-items:center;font-size:16px}
+.goto:hover{border-color:var(--line2);color:var(--text);background:var(--panel2)}
+.unit.mission .goto{display:none}
+.unit.mission{padding:20px 22px 22px 8px;border-color:var(--line2)}
+.unit.mission .utitle{font-size:clamp(34px,6vw,50px);line-height:1;margin-bottom:12px}
+.unit.mission .ubody p{font-size:18px}
+.unit.mission .tick{width:54px;height:54px}
+.unit.mission .box{width:32px;height:32px}
+.unit.mission .ubody{padding-top:10px}
+
+.coord{display:inline-flex;align-items:center;gap:7px;border:1px solid #6b5a1f;background:#2a2410;color:var(--tape);border-radius:6px;padding:1px 9px;font:600 14px/1.6 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:baseline}
+.coord:hover{background:#3a3114;border-color:var(--tape)}
+.coord svg{width:13px;height:13px;flex:0 0 auto;opacity:.8}
+.unit.mission .coord{font-size:19px;padding:3px 12px}
+.tbc{display:inline-block;border:1px dashed var(--tape);color:var(--tape);border-radius:5px;padding:0 6px;font-size:12px;font-weight:600;vertical-align:middle;margin-left:4px}
+.term{border:0;border-bottom:1px dotted var(--red2);background:transparent;color:inherit;padding:0;font:inherit;cursor:help}
+.term:hover{color:var(--red2)}
+.badge{border:1px solid var(--tape);border-radius:5px;padding:0 6px;color:var(--tape);font-size:11px;font-weight:700;line-height:18px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em;cursor:help}
+mark{background:var(--tape);color:#1a1405;border-radius:3px;padding:0 2px}
+
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0 4px}
+.unit.mission .thumbs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.thumb{position:relative;padding:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#06090d;aspect-ratio:16/10;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;background:linear-gradient(0deg,rgba(6,9,13,.92),transparent);font-size:12px;color:#c3cbd6;text-align:left}
+.thumb.broken{display:grid;place-items:center;color:var(--muted);font-size:12px;padding:10px;text-align:center;cursor:default}
+.thumb.broken img{display:none}
+
+.mons{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:m}
+.mon{counter-increment:m;display:inline-flex;align-items:center;gap:7px;background:#ffffff09;border:1px solid var(--line);border-radius:6px;padding:3px 10px 3px 6px;font-size:14px}
+.mon::before{content:counter(m);display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#ffffff12;color:var(--muted);font-size:12px;font-weight:700}
+.mon.dev{border-color:#6b5a1f;background:#2a2410}
+.pokemon-mark{display:inline-flex;align-items:center;gap:7px;min-width:0}.poke-icon{width:32px;height:32px;object-fit:contain;flex:none;image-rendering:auto}.vsmon{display:flex;align-items:center;gap:8px;min-width:0}.vsmon:last-child{justify-content:flex-end;text-align:right}
+.mon .badge{margin-left:0}
+.team{margin:12px 0 0}
+.team h4{font:800 18px/1 var(--head);letter-spacing:.04em;color:var(--red2);margin-bottom:2px}
+.waves{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.waves span{background:#ffffff09;border:1px solid var(--line2);border-radius:6px;padding:0 9px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+
+.tchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:5px;padding:0 7px;font-size:12px;line-height:20px;white-space:nowrap;background:#ffffff08}
+.tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,#8794a6)}
+.tchip.hit{background:var(--tc);border-color:var(--tc);color:#0a0f15;font-weight:700}
+.tchip.hit::before{background:#0a0f15}
+
+/* ---------- guia completo ---------- */
+.full-wrap{padding:30px 0 80px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tools .count{color:var(--muted);font-size:14px;margin-left:auto}
+.phase{margin:34px 0 54px}
+.phead{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:18px}
+.pno{font:900 40px/1 var(--head);color:var(--red)}
+.phead h2{font:800 clamp(30px,5vw,44px)/1 var(--head);letter-spacing:.01em;text-transform:uppercase}
+.pprog{margin-left:auto;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.pintro{margin:0 0 14px;color:var(--muted)}
+.callout{border:1px solid #6b5a1f;background:#241f0f;border-radius:8px;padding:12px 16px;margin:12px 0;color:#eadca8}
+.callout.red{border-color:#7a2a2e;background:#27121480;color:#f3c9cb}
+.callout.blue{border-color:#2f5478;background:#10202f;color:#c9def2}
+.flow{display:grid;gap:10px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.cgrid .unit,.dgrid .unit,.rgrid .unit{height:100%}
+
+.tfilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.tlabel{font-weight:600;margin-right:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600}
+.tbtn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.tbtn:hover{border-color:#4a5d78}
+.tbtn[aria-pressed="true"]{background:var(--tc);border-color:var(--tc);color:#0a0f15}
+.tbtn[aria-pressed="true"]::before{background:#0a0f15}
+.tsum{margin:6px 0 0;color:var(--muted);font-size:14px;min-height:24px}
+.tsum b{color:var(--text)}
+.k-clan.dim{opacity:.35}
+body.hidedone #view-full .unit.is-done{display:none}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.chead img{width:40px;height:40px;object-fit:contain}
+.chead .utitle{margin:0;padding-right:34px}
+.pmon{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600}.pmon img{width:36px;height:36px;object-fit:contain;flex:none;image-rendering:auto}
+.cnote{margin:8px 0 6px;color:var(--muted);font-size:14px}
+.table-scroll{overflow-x:auto}.clist{width:100%;border-collapse:separate;border-spacing:0 6px;margin:10px 0 0;font-size:13px}.clist th{text-align:left;padding:7px 10px;color:var(--muted);font-size:11px;font-weight:700;border-bottom:1px solid var(--line)}
+.crow td{padding:7px 10px;background:#ffffff07;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}.crow td:first-child{border-left:1px solid var(--line);border-radius:6px 0 0 6px}.crow td:last-child{border-right:1px solid var(--line);border-radius:0 6px 6px 0}
+.crow.dev td{border-color:#6b5a1f}
+.ctype,.cuse{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cuse .lbl{font-style:normal;color:var(--muted);font-size:12px;margin-right:2px}
+
+.dmeta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dmeta span{background:#ffffff09;border:1px solid var(--line);border-radius:6px;padding:0 9px;font-size:13px;line-height:26px}
+.dtype{font:600 13px var(--body);color:var(--muted);margin-left:6px}
+.dungeon-title{display:flex;align-items:center;gap:12px;margin:2px 0 8px}.dungeon-title .utitle{margin:0;padding:0;min-width:0}.dungeon-mark{width:36px;height:36px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 8px #0008)}
+details.boss{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.boss summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+
+.vs{display:grid;gap:6px;margin-top:8px}
+.vsrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:#ffffff07;border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:14px}
+.vsrow i{font-style:normal;color:var(--red2);font:800 15px var(--head);letter-spacing:.05em}
+.vsrow .vsmon:last-child{text-align:right;justify-content:flex-end}
+
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.ftab{border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-height:46px;padding:0 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.ftab small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.ftab[aria-selected="true"]{border-color:var(--red);background:#2b1517}
+.fpanel[hidden]{display:none!important}
+.floors.searching .ftabs{display:none}
+.floors.searching .fpanel[hidden]{display:block!important}
+.floors.searching .fpanel>h3{display:block}
+.fpanel>h3{font:800 28px/1.1 var(--head);margin:0 0 10px}
+.floors:not(.searching) .fpanel>h3{display:none}
+
+.reward ul{margin:8px 0 0;padding-left:20px;color:#cdd4de}
+.reward li{padding:2px 0}
+.info{background:var(--panel);border:1px dashed var(--line2);border-radius:8px;padding:14px 18px;margin:12px 0;color:#cdd4de}
+.info h3{font:800 22px/1 var(--head);margin-bottom:6px}
+
+.foot{border-top:1px solid var(--line);padding:24px 0 60px;color:var(--muted);font-size:13px}
+.foot p{margin:0 0 10px}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ---------- tooltip, toast, lightbox ---------- */
+#tip{position:fixed;z-index:60;max-width:300px;background:#0d131b;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--text);box-shadow:0 12px 36px #000a;pointer-events:none}
+#tip b{display:block;margin-bottom:2px;color:var(--tape)}
+#toast{position:fixed;z-index:70;left:50%;bottom:24px;transform:translate(-50%,12px);background:#0d131b;border:1px solid var(--line2);border-radius:8px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--line2);border-radius:10px;background:#0b1017;color:var(--text);padding:0;max-width:min(96vw,1300px)}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+#lb{width:min(96vw,1300px)}
+.lbmain{overflow:auto;max-height:80vh;display:grid;place-items:center;padding:12px}
+.lbmain img{display:block;max-width:92vw;max-height:76vh;object-fit:contain;cursor:zoom-in}
+#lb.zoomed .lbmain img{max-width:none;max-height:none;cursor:zoom-out}
+.lbbar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.lbbar p{margin:0;flex:1;font-size:14px;color:#c3cbd6}
+#confirm{padding:22px;max-width:420px}
+#confirm p{margin:0 0 16px}
+#confirm .row{display:flex;gap:8px;justify-content:flex-end}
+
+/* ---------- responsivo ---------- */
+@media(max-width:960px){
+  .cover{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topin{grid-template-columns:1fr;gap:6px;padding:8px 0}
+  .brand{display:none}
+  .musicbox{justify-self:start}
+  .tabs{justify-content:stretch}.tab{flex:1;padding:10px 8px}
+  .searchbox kbd{display:none}
+}
+@media(max-width:720px){
+  .wrap{padding:0 14px}
+  .file{padding:26px 20px 24px 24px}
+  .stamp{position:static;display:inline-block;margin:0 0 12px 6px;transform:rotate(-4deg)}
+  .cgrid,.dgrid,.rgrid{grid-template-columns:1fr}
+  .rail button{font-size:14px;height:36px}
+  .clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:4px}.crow td{display:block;padding:4px 8px;border:0}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
+  .vsrow{grid-template-columns:1fr;gap:2px;text-align:left}.vsrow .vsmon:last-child{text-align:left;justify-content:flex-start}
+  .unit{padding-right:12px}
+  .pno{font-size:32px}
+  .mnav .btn{padding:0 14px}
+  .mnav .btn.skip{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  html,body{background:#fff!important;color:#111}
+  body::before,.topbar,.goto,.tick,.tools,.mnav,.tfilter,.ftabs,.btn,.foot .row,#tip,#toast{display:none!important}
+  #view-cover,#view-mission{display:none!important}
+  #view-full{display:block!important}
+  .unit,.callout,.info,.crow,.vsrow,.mon{background:#fff!important;color:#111!important;border-color:#bbb!important}.crow td{background:#fff!important;color:#111!important;border-color:#aaa!important}.clist th{color:#111!important;border-color:#aaa!important}
+  .ubody p,.reward ul,.pintro{color:#222!important}
+  .fpanel[hidden]{display:block!important}.floors .fpanel>h3{display:block!important}
+  .unit{break-inside:avoid}.phase{break-before:auto}
+  .coord{background:#fff;color:#111;border-color:#999}.coord svg{display:none}
+  .phead h2,.pno,.utitle{color:#111!important}
+}
+
+.focus-actions{display:flex;justify-content:flex-end;margin:0 0 8px}.focus-mode .topbar .topin,.focus-mode #view-cover,.focus-mode #view-full{display:none!important}.focus-mode #view-mission .rail,.focus-mode #view-mission .later,.focus-mode .mhint{display:none!important}.focus-mode #view-mission .mission-wrap{max-width:920px;padding-top:24px}
+
+#vagalumes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#view-cover,#view-mission,#view-full{position:relative;z-index:1}
+@media print{#vagalumes{display:none!important}}
+@keyframes cover-drop-in{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cover-left-in{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cover-rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+body.cover-arrival #view-cover .file{animation:cover-drop-in .8s cubic-bezier(.2,.75,.25,1) both}
+body.cover-arrival #view-cover .case{animation:cover-left-in .9s cubic-bezier(.2,.75,.25,1) .15s both}
+body.cover-arrival #view-cover .board{animation:cover-rise-in .75s ease-out .32s both}
+@media(prefers-reduced-motion:reduce){body.cover-arrival #view-cover .file,body.cover-arrival #view-cover .case,body.cover-arrival #view-cover .board{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="vagalumes" aria-hidden="true"></canvas>
+<header class="topbar">
+  <div class="wrap topin">
+    <a class="brand" href="#top" data-view-link="cover"><img src="guia-quest-giovanni-assets/team-rocket-pokeball.webp" alt="" onerror="this.style.display='none'">Dossiê Giovanni</a>
+    <nav class="tabs" role="tablist" aria-label="Modos do guia">
+      <button class="tab" role="tab" data-view="cover" type="button">Dossiê</button>
+      <button class="tab" role="tab" data-view="mission" type="button">Missão</button>
+      <button class="tab" role="tab" data-view="full" type="button">Guia completo</button>
+    </nav>
+    <div class="searchbox"><input id="search" type="search" placeholder="Buscar no guia" aria-label="Buscar no guia" autocomplete="off"><kbd>/</kbd></div>
+    <div class="musicbox"><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"><span class="music-icon" aria-hidden="true">♫</span><span id="musicLabel">Tocar trilha</span></button><label class="music-volume"><input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Volume da música de fundo" title="Volume da música"></label></div>
+  </div>
+  <div class="gmini" aria-hidden="true"><i id="gmini"></i></div>
+</header>
+<audio id="bgMusic" src="guia-quest-giovanni-assets/team-rocket-lofi.mp3" loop autoplay preload="auto" hidden></audio>
+<audio id="mewtwoSfx" src="guia-quest-giovanni-assets/mewtwo-voice-effect.mp3" preload="auto" hidden></audio>
+<div class="psychic-effect" id="psychicEffect" aria-hidden="true" hidden><img id="psychicImage" alt=""></div>
+
+<div class="wrap" id="top">
+
+<section id="view-cover">
+  <div class="cover">
+    <div class="file">
+      <div class="stamp" id="stamp">Caso em aberto</div>
+      <p class="kick">Dossiê nº 001 da Equipe Rocket</p>
+      <h1>Operação <em>Giovanni</em></h1>
+      <p class="lede">Do primeiro encontro com Looker ao confronto final com Mega Mewtwo. Deixe a missão aberta no segundo monitor e siga uma etapa por vez, ou consulte o guia completo.</p>
+      <div class="cta">
+        <button class="btn primary" id="ctaMain" type="button">Começar a missão</button>
+        <button class="btn" id="ctaFull" type="button">Abrir guia completo</button>
+      </div>
+      <p class="nextup" id="nextup"></p>
+    </div>
+    <aside class="case" aria-label="Seu progresso">
+      <h2>Seu progresso</h2>
+      <div class="big"><b id="gpct">0%</b><span id="gcount"></span></div>
+      <div class="gbar"><i id="gbar"></i></div>
+      <div class="rail" id="railCover" aria-label="Fases da quest"></div>
+      <div class="facts">
+        <div class="fact"><b>Nível 500+</b>mínimo para começar</div>
+        <div class="fact"><b id="gtime">—</b>de duelos e dungeons restantes (estimativa)</div>
+        <div class="fact"><b>10 clãs</b>para derrotar no caos</div>
+        <div class="fact"><b>4 andares</b>no quartel-general</div>
+      </div>
+    </aside>
+  </div>
+  <div class="board">
+    <h2>Quadro de suspeitos</h2>
+    <p>As tarjas saem conforme você derrota cada chefe.</p>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<section id="view-mission" hidden>
+  <div class="mission-wrap">
+    <div class="rail" id="railMission" aria-label="Fases da quest"></div>
+    <div class="focus-actions"><button class="btn small" id="focusToggle" type="button" aria-pressed="false">Modo foco</button></div>
+    
+    <div id="stage" aria-live="polite"></div>
+    <p class="later" id="later"></p>
+    <div class="mnav">
+      <button class="btn" id="mPrev" type="button">← Voltar</button>
+      <button class="btn skip" id="mSkip" type="button">Pular</button>
+      <button class="btn primary" id="mDone" type="button">Feita, próxima →</button>
+    </div>
+    <p class="mhint">Setas ← → navegam. A tecla D conclui e avança. A barra / abre a busca.</p>
+  </div>
+</section>
+
+<section id="view-full" hidden>
+  <div class="full-wrap">
+    <div class="tools">
+      <button class="btn small" id="hideDone" type="button" aria-pressed="false">Ocultar concluídas</button>
+      <button class="btn small" id="expandAll" type="button">Abrir equipes</button>
+      <span class="count" id="scount" role="status"></span>
+    </div>
+    <div id="content"></div>
+    <div class="callout" id="noresults" hidden>Nenhum resultado. Tente outro nome, Pokémon ou coordenada.</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>OPERAÇÃO GIOVANNI · DOSSIÊ DE CAMPO. Símbolos dos clãs: <a href="https://wiki.pokexgames.com/Outland_Main" target="_blank" rel="noopener noreferrer">wiki oficial da PXG</a>.</p>
+  <div class="row">
+    <button class="btn small" id="printBtn" type="button">Imprimir ou salvar em PDF</button>
+    <button class="btn small danger" id="resetBtn" type="button">Apagar progresso</button>
+  </div>
+</footer>
+</div>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="lb" aria-label="Imagem ampliada">
+  <div class="lbmain"><img id="lbImg" alt=""></div>
+  <div class="lbbar">
+    <button class="btn small" id="lbPrev" type="button">← Anterior</button>
+    <p id="lbCap"></p>
+    <button class="btn small" id="lbNext" type="button">Próxima →</button>
+    <button class="btn small" id="lbZoom" type="button">Zoom</button>
+    <button class="btn small" id="lbClose" type="button">Fechar</button>
+  </div>
+</dialog>
+
+<dialog id="confirm">
+  <p><b>Apagar todo o progresso?</b><br>As etapas marcadas como concluídas neste navegador serão desmarcadas. Isso não pode ser desfeito.</p>
+  <div class="row">
+    <button class="btn" id="cancelReset" type="button">Cancelar</button>
+    <button class="btn primary" id="okReset" type="button">Apagar progresso</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const CONFIG = {
+    quantidade: 16,        // poucas = mais sutil (mobile usa ~60% disso)
+    cor: [255, 20, 40],    // vermelho neon (R, G, B)
+    tamanho: [1.2, 3],     // raio do núcleo em px (min, max)
+    queda: [8, 24],        // velocidade de queda em px/s
+    brilho: 6              // tamanho do halo (multiplicador do raio)
+  };
+
+  const canvas = document.getElementById('vagalumes');
+  const ctx = canvas.getContext('2d');
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, dpr, parts = [], ultimo = 0, rodando = true;
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function nova(topo) {
+    return {
+      x: rnd(0, w),
+      y: topo ? rnd(-40, -5) : rnd(0, h),
+      r: rnd(...CONFIG.tamanho),
+      vy: rnd(...CONFIG.queda),
+      amp: rnd(8, 28),            // quanto balança de lado
+      freq: rnd(0.15, 0.5),       // velocidade do balanço
+      fase: rnd(0, Math.PI * 2),
+      pisca: rnd(0.4, 1.2),       // velocidade do pisca
+      t: rnd(0, 100)
+    };
+  }
+
+  function ajustar() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(CONFIG.quantidade * (w < 700 ? 0.6 : 1));
+    parts = Array.from({ length: n }, () => nova(false));
+  }
+
+  function desenhar(p) {
+    // pisca suave, com pausas quase apagadas (efeito vagalume)
+    const onda = (Math.sin(p.t * p.pisca * 2) + 1) / 2;   // 0..1
+    const a = Math.pow(onda, 2.2) * 0.9 + 0.08;
+    const [R, G, B] = CONFIG.cor;
+    const raioHalo = p.r * CONFIG.brilho;
+
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, raioHalo);
+    g.addColorStop(0,    `rgba(255,170,175,${a})`);        // núcleo quente
+    g.addColorStop(0.15, `rgba(${R},${G},${B},${a * 0.85})`);
+    g.addColorStop(0.45, `rgba(${R},${G},${B},${a * 0.18})`);
+    g.addColorStop(1,    `rgba(${R},${G},${B},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, raioHalo, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function quadro(agora) {
+    if (!rodando) return;
+    const dt = Math.min((agora - ultimo) / 1000, 0.05);
+    ultimo = agora;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';   // brilhos somam, mais "neon"
+    for (const p of parts) {
+      p.t += dt;
+      p.y += p.vy * dt;
+      const x = p.x + Math.sin(p.t * p.freq * 2 + p.fase) * p.amp;
+      if (p.y - p.r * CONFIG.brilho > h) Object.assign(p, nova(true));
+      desenhar({ ...p, x });
+    }
+    requestAnimationFrame(quadro);
+  }
+
+  addEventListener('resize', ajustar);
+  document.addEventListener('visibilitychange', () => {
+    rodando = !document.hidden;
+    if (rodando) { ultimo = performance.now(); requestAnimationFrame(quadro); }
+  });
+
+  ajustar();
+  if (reduzir) {                       // sem animação: só desenha parado
+    ctx.globalCompositeOperation = 'lighter';
+    parts.forEach(p => { p.t = rnd(0, 10); desenhar(p); });
+  } else {
+    requestAnimationFrame(t => { ultimo = t; quadro(t); });
+  }
+})();
+
+
+(()=>{
+'use strict';
+/* ===================== dados ===================== */
+const IMG='guia-quest-giovanni-assets/';
+const WIKI='https://wiki.pokexgames.com/images/';
+const im=(f,alt,cap)=>({src:IMG+f,alt,cap:cap||alt});
+
+const TYPE_COLOR={Fogo:'#f0803c',Água:'#4c9be8',Planta:'#5cbf62',Elétrico:'#f4d03f',Gelo:'#7fd8e0',Lutador:'#c9573f',Veneno:'#a35ec9',Terra:'#c9a56a',Voador:'#8fa8f0',Psíquico:'#f06a9b',Inseto:'#9dbd3a',Pedra:'#b5a36a',Fantasma:'#7a65b0',Dragão:'#5b6be0',Sombrio:'#8a766b',Metal:'#9fb1c1',Fada:'#f0a1d0'};
+
+const GLOSS={
+  device:['Device','Marcação do guia em um Pokémon do NPC. O significado exato no jogo ainda precisa de confirmação.'],
+  tm:['TM','Prefixo que aparece no nome de alguns Pokémon dos NPCs, como TM Milotic. O significado exato ainda precisa de confirmação.'],
+  otdd:['OTDD','Tipo de Pokémon que você pode buscar fora da dungeon antes de voltar à luta. A sigla ainda precisa de confirmação.'],
+  selfar:['Selfar','Esperar o Pokémon invocado se curar sozinho antes de seguir.'],
+  extremo:['Modo Extremo','Dificuldade mais alta da quest. Dá uma recompensa extra com Looker e pede o talento “Desafiante de NPC”.'],
+  checkpoint:['Checkpoint','Ponto onde você retoma a dungeon depois de sair. É liberado ao chegar à batalha do NPC.']
+};
+
+const clan=(name,emo,logo,coord,note,img,team)=>({k:'clan',name,emo,logo:WIKI+logo,coord,note,img:im(img,'Interface de duelo do clã '+name,'Interface do NPC, '+name),team,min:6});
+const POKE_ART={"Aerodactyl":"guia-quest-giovanni-assets/pokemon-npcs/aerodactyl.png","Alolan Marowak":"guia-quest-giovanni-assets/pokemon-npcs/alolan-marowak.png","Bloodmoon Ursaluna":"guia-quest-giovanni-assets/pokemon-npcs/bloodmoon-ursaluna.png","TM Crystal Onix":"guia-quest-giovanni-assets/pokemon-npcs/crystal-onix.png","Heatran":"guia-quest-giovanni-assets/pokemon-npcs/heatran.png","Hisuian Arcanine":"guia-quest-giovanni-assets/pokemon-npcs/hisuian-arcanine.png","Ursaluna":"guia-quest-giovanni-assets/pokemon-npcs/ursaluna.png","Shiny Magcargo":"guia-quest-giovanni-assets/pokemon-npcs/shiny-magcargo.png","TM Charizard X":"guia-quest-giovanni-assets/pokemon-npcs/mega-charizard-x.png","Shiny Mantine":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mantine.png","TM Mega Altaria":"guia-quest-giovanni-assets/pokemon-npcs/mega-altaria.png","Wyrdeer":"guia-quest-giovanni-assets/pokemon-npcs/wyrdeer.png","Mega Heracross":"guia-quest-giovanni-assets/pokemon-npcs/mega-heracross.png","Mega Victreebel":"guia-quest-giovanni-assets/pokemon-npcs/mega-victreebel.png","Shiny Scyther":"guia-quest-giovanni-assets/pokemon-npcs/shiny-scyther.png","Overqwil":"guia-quest-giovanni-assets/pokemon-npcs/overqwil.png","Shiny Weavile":"guia-quest-giovanni-assets/pokemon-npcs/shiny-weavile.png","TM Shiny Muk":"guia-quest-giovanni-assets/pokemon-npcs/shiny-muk.png","Shiny Lapras":"guia-quest-giovanni-assets/pokemon-npcs/shiny-lapras.png","Shiny Kingdra":"guia-quest-giovanni-assets/pokemon-npcs/shiny-kingdra.png","TM Milotic":"guia-quest-giovanni-assets/pokemon-npcs/milotic.png","Shiny Lanturn":"guia-quest-giovanni-assets/pokemon-npcs/shiny-lanturn.png","Shiny Zebstrika":"guia-quest-giovanni-assets/pokemon-npcs/shiny-zebstrika.png","Shiny Rotom Frost":"guia-quest-giovanni-assets/pokemon-npcs/shiny-rotom-frost.png","Shiny Heracross":"guia-quest-giovanni-assets/pokemon-npcs/shiny-heracross.png","TM Mega Lucario":"guia-quest-giovanni-assets/pokemon-npcs/mega-lucario.png","Shiny Scizor":"guia-quest-giovanni-assets/pokemon-npcs/shiny-scizor.png","Metagross":"guia-quest-giovanni-assets/pokemon-npcs/metagross.png","Shiny Magnezone":"guia-quest-giovanni-assets/pokemon-npcs/shiny-magnezone.png","Mega Houndoom":"guia-quest-giovanni-assets/pokemon-npcs/mega-houndoom.png","Mega Golden Steelix":"guia-quest-giovanni-assets/pokemon-npcs/mega-golden-steelix.png","Mega Aggron":"guia-quest-giovanni-assets/pokemon-npcs/mega-aggron.png","Mega Blastoise":"guia-quest-giovanni-assets/pokemon-npcs/mega-blastoise.png","Mega Gyarados":"guia-quest-giovanni-assets/pokemon-npcs/mega-gyarados.png","Red Mega Gyarados":"guia-quest-giovanni-assets/pokemon-npcs/red-mega-gyarados.png","Shiny Arbok":"guia-quest-giovanni-assets/pokemon-npcs/shiny-arbok.png","Shiny Electivire":"guia-quest-giovanni-assets/pokemon-npcs/shiny-electivire.png","Shiny Granbull":"guia-quest-giovanni-assets/pokemon-npcs/shiny-granbull.png","Shiny Mega Ampharos":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-ampharos.png","Shiny Mega Barbaracle":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-barbaracle.png","Shiny Mega Blastoise":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-blastoise.png","Shiny Mega Blaziken":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-blaziken.png","Shiny Mega Camerupt":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-camerupt.png","Shiny Mega Chandelure":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-chandelure.png","Shiny Mega Charizard X":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-charizard-x.png","Shiny Mega Charizard Y":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-charizard-y.png","Shiny Mega Clefable":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-clefable.png","Shiny Mega Dragonite":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-dragonite.png","Shiny Mega Drampa":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-drampa.png","Shiny Mega Eelektross":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-eelektross.png","Shiny Mega Excadrill":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-excadrill.png","Shiny Mega Feraligatr":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-feraligatr.png","Shiny Mega Froslass":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-froslass.png","Shiny Mega Hawlucha":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-hawlucha.png","Shiny Mega Houndoom":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-houndoom.png","Shiny Mega Lucario":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-lucario.png","Shiny Mega Meganium":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-meganium.png","Shiny Mega Metagross":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-metagross.png","Shiny Mega Pidgeot":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-pidgeot.png","Shiny Mega Sableye":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-sableye.png","Shiny Mega Sceptile":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-sceptile.png","Shiny Mega Skarmory":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-skarmory.png","Shiny Mega Starmie":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-starmie.png","Shiny Mega Tyranitar":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-tyranitar.png","Shiny Mega Venusaur":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-venusaur.png","Shiny Mega Victreebel":"guia-quest-giovanni-assets/pokemon-npcs/shiny-mega-victreebel.png","Shiny Salamence":"guia-quest-giovanni-assets/pokemon-npcs/shiny-salamence.png","Shiny Shuckle":"guia-quest-giovanni-assets/pokemon-npcs/shiny-shuckle.png","Shiny Tangrowth":"guia-quest-giovanni-assets/pokemon-npcs/shiny-tangrowth.png","Shiny Tentacruel":"guia-quest-giovanni-assets/pokemon-npcs/shiny-tentacruel.png","Shiny Weezing":"guia-quest-giovanni-assets/pokemon-npcs/shiny-weezing.png","Wobbuffet":"guia-quest-giovanni-assets/pokemon-npcs/wobbuffet.png","Houndoom":"guia-quest-giovanni-assets/pokemon-npcs/mega-houndoom.png"};
+const m=(p,t,u,dev)=>({p,t,u,dev:!!dev,art:POKE_ART[p]});
+
+const phases=[
+{id:'pre',no:1,title:'Pré-requisitos',intro:'Conclua tudo isto antes de procurar Looker.',units:[
+  {t:'Nível 500 ou superior'},
+  {t:'Johto Pokémon League concluída'},
+  {t:'The Time Traveler Quest concluída'},
+  {t:'Mewtwo Main Quest concluída'},
+  {t:'Rival’s Path: Silver’s Journey concluída'}
+]},
+{id:'inicio',no:2,title:'Começar a investigação',callouts:[{c:'blue',h:'Roteiro objetivo para acompanhar as etapas e coordenadas da investigação.'}],units:[
+  {t:'Fale com Looker na delegacia',text:'Vá à delegacia de Goldenrod e fale com Looker em @(2934, 30578, 4). Uma cutscene começa.',imgs:[im('map-goldenrod-looker.png','Mapa da delegacia de Goldenrod com Looker e a entrada','Localização de Looker na delegacia')]},
+  {t:'Suba até a sala de evidências',text:'Fale com Looker de novo. Ele pedirá que você o acompanhe até a sala no andar superior: @(2929, 30591, 5).',imgs:[im('npc-interface-looker-dialogo.png','Janela de diálogo de Looker na delegacia','Diálogo inicial de Looker')]},
+  {t:'Abra a lista de recompensas do cofre',text:'Interaja com Looker para ir à sala de evidências. Clique com o botão direito no painel do cofre para abrir a lista de recompensas disponíveis por Gold e Silver Coins.'},
+  {t:'Volte à delegacia',text:'Feche a lista, fale com Looker para voltar à delegacia e converse com ele novamente.'},
+  {t:'Fale com as vítimas',text:'Interaja com todas as vítimas na entrada da delegacia.'}
+]},
+{id:'caos',no:3,title:'Caos: duelos por clã',layout:'clans',intro:'Os NPCs usam os Pokémon roubados. Consulte cada equipe e o que usar contra ela.',
+ callouts:[{c:'red',h:'**Regras:** batalhas 1 contra 1; um Pokémon usado na batalha não pode ser chamado de novo. Berries não funcionam. O tipo mostrado é o elemento que o Pokémon do NPC está usando.'}],units:[
+ clan('Volcanic','🔥','6/64/Volcanic1.png','3132, 30306, 11','','npc-interface-volcanic.png',[m('Alolan Marowak','Fantasma',['Sombrio']),m('Mega Houndoom','Sombrio / Fogo',['Fada','Lutador']),m('Hisuian Arcanine','Fogo',['Água','Terra'],1)]),
+ clan('Orebound','🪨','e/e2/Orebound1.png','3618, 30065, 9','','npc-interface-orebound.png',[m('Ursaluna','Terra',['Planta','Gelo']),m('Shiny Magcargo','Pedra',['Lutador','Água']),m('TM Crystal Onix','Pedra',['Lutador','Metal'],1)]),
+ clan('Wingeon','🪽','0/0c/Wingeon1.png','3546, 30009, 3','','npc-interface-wingeon.png',[m('Aerodactyl','Pedra',['Metal']),m('TM Charizard X','Dragão',['Fada'],1),m('Shiny Mantine','Água',['Elétrico'])]),
+ clan('Psycraft','🔮','5/59/Psycraft1.png','2897, 30517, 9','','npc-interface-psycraft.png',[m('Metagross','Metal',['Terra','Fogo']),m('TM Mega Altaria','Fada',['Veneno','Metal']),m('Wyrdeer','Psíquico',['Psíquico','Inseto','Sombrio'],1)]),
+ clan('Naturia','🌿','3/30/Naturia1.png','2397, 30050, 9','Clique com o botão direito à direita da pedra com musgo.','npc-interface-naturia.png',[m('Mega Heracross','Lutador',['Voador']),m('Mega Victreebel','Veneno',['Psíquico']),m('Shiny Scyther','Inseto',['Voador','Pedra','Fogo'],1)]),
+ clan('Malefic','👻','5/56/Malefi1c.png','2626, 31330, 10','','npc-interface-malefic.png',[m('Overqwil','Veneno',['Terra']),m('Shiny Weavile','Sombrio',['Fada','Lutador']),m('TM Shiny Muk','Veneno',['Psíquico','Terra'],1)]),
+ clan('Seavell','🌊','2/2c/Seave1ll.png','3356, 29970, 9','Use Cut no matinho em @(3373, 30013, 7).','npc-interface-seavell.png',[m('Shiny Lapras','Água',['Planta','Elétrico']),m('Shiny Kingdra','Dragão',['Fada']),m('TM Milotic','Água',['Planta','Elétrico'],1)]),
+ clan('Raibolt','⚡','b/b4/Raibol1t.png','2641, 30362, 6','Use o elevador para ir ao subsolo em @(2728, 30418, 3).','npc-interface-raibolt.png',[m('Shiny Lanturn','Água',['Planta']),m('Shiny Zebstrika','Elétrico',['Terra']),m('Shiny Rotom Frost','Gelo',['Fogo'])]),
+ clan('Gardestrike','🥊','3/39/Gardestrike1.png','2328, 30447, 5','','npc-interface-gardestrike.png',[m('Shiny Heracross','Lutador',['Fada','Voador']),m('Bloodmoon Ursaluna','Terra',['Planta','Gelo']),m('TM Mega Lucario','Lutador',['Voador','Fada'],1)]),
+ clan('Ironhard','⚙️','9/9a/Ironhard1.png','2548, 30900, 8','O buraco está parcialmente escondido pela parede.','npc-interface-ironhard.png',[m('Shiny Scizor','Metal',['Fogo']),m('Heatran','Fogo',['Água','Terra'],1),m('Shiny Magnezone','Metal',['Fogo','Terra'])]),
+ {t:'Volte a Looker',text:'Depois de derrotar todos os NPCs dos clãs, volte à delegacia e fale com Looker. Ele chamará você para assistir à delação de Ironmask.'}
+]},
+{id:'dungeons',no:4,title:'Dungeons do Mt. Silver',layout:'dungeons',intro:'Depois do interrogatório de Ironmask, vá ao Mt. Silver. As dungeons existem em ambas as entradas.',
+ callouts:[{c:'blue',h:'**Regras gerais:** os duelos começam depois de derrotar todos os mobs. Nos duelos, é permitido usar Full Revive e Pokémon Speedster. O [[checkpoint]] é liberado ao chegar à batalha do NPC.'}],units:[
+ {t:'Encontro com Silver na entrada do Mt. Silver',text:'Antes de começar as dungeons, encontre Silver na entrada do Mt. Silver e fale com ele.'},
+ {k:'dungeon',name:'Murky Cave',clan:'Malefic',logo:WIKI+'5/56/Malefi1c.png',tipo:'Noturno',entrada:'1044, 36409, 4',mobs:'172 Pokémon',dur:'~1h15',min:75,lines:['**Perto de:** Misdreavus. **Recomendados:** Dachsbun, Lucario ou Shiny Machoke.'],boss:['Archer',['Shiny Weavile','Shiny Honchkrow','Shiny Umbreon','Shiny Tyranitar','Shiny Houndoom','Mega Absol']]},
+ {k:'dungeon',name:'Silent Chasm',clan:'Wingeon',logo:WIKI+'0/0c/Wingeon1.png',tipo:'Voador',entrada:'1090, 36967, 4',mobs:'152 Pokémon',dur:'~52 min',min:52,lines:['**Perto de:** Bellossom. **Recomendados:** Boltund ou Sudowoodo.'],boss:['Proton',['Shiny Butterfree','Mega Shiny Pidgeot','Shiny Noctowl','Shiny Fearow','Elite Ducklett','Shiny Mega Skarmory']]},
+ {k:'dungeon',name:'Abyssal Badlands',clan:'Malefic',logo:WIKI+'5/56/Malefi1c.png',tipo:'Veneno',entrada:'654, 36326, 5',mobs:'156 Pokémon',dur:'~1h15',min:75,lines:['**Perto de:** Crobat. **Recomendados:** Shiny Girafarig ou Xatu.'],boss:['Petrel',['Shiny Venomoth','Shiny Arbok','Shiny Qwilfish','Shiny Mega Victreebel','Shiny Mega Venusaur','Shiny Muk']]},
+ {k:'dungeon',name:'Waterfall Cave',clan:'Seavell',logo:WIKI+'2/2c/Seave1ll.png',tipo:'Água',entrada:'642, 36462, 6',mobs:'154 Pokémon',dur:'~55 min',min:55,lines:['**Perto de:** Golduck. **Recomendados:** Boltund, Chesnaught ou Shiny Bellossom. Leve Dachsbun para Shiny Mega Gyarados.'],boss:['Ariana',['Shiny Slowking','Shiny Mega Feraligatr','Shiny Politoed','Mega Red Gyarados','Shiny Lapras','Shiny Golduck']]},
+ {k:'dungeon',name:'Meteor Cave',clan:'Orebound',logo:WIKI+'e/e2/Orebound1.png',tipo:'Terra',entrada:'1009, 36656, 6',mobs:'Perto dos Onix',lines:['A Meteor Cave também aparece como a etapa seguinte: depois das quatro dungeons, entre nela em Mt. Silver e encontre Silver.']}
+]},
+{id:'reuniao',no:5,title:'Reunião de família',units:[
+  {t:'Encontre Silver na Meteor Cave',text:'Depois das quatro dungeons, vá até a Meteor Cave em Mt. Silver, perto dos Onix, e encontre Silver. Veja a cutscene com Giovanni; depois, volte a Goldenrod e fale com Looker.'},
+  {t:'Entre na dungeon da Liga',min:50,text:'A sequência leva a uma dungeon de **50 minutos** com quatro duelos. Derrote todos os Rocket Grunt na entrada da Liga para liberar um [[checkpoint]].'},
+  {k:'duel',t:'1º duelo: Blue vs. Domino',rows:[['Shiny Mega Pidgeot','Shiny Mega Meganium'],['Red Mega Gyarados','Shiny Mega Froslass'],['Shiny Mega Blastoise','Shiny Mega Clefable']]},
+  {k:'duel',t:'2º duelo: Red vs. Carr',rows:[['Shiny Mega Charizard Y','Shiny Mega Excadrill'],['Shiny Mega Venusaur','Shiny Mega Barbaracle'],['Shiny Mega Charizard X','Shiny Mega Skarmory']]},
+  {k:'duel',t:'3º duelo: Looker vs. Orm',rows:[['Shiny Mega Blaziken','Shiny Mega Victreebel'],['Shiny Mega Dragonite','Shiny Mega Hawlucha'],['Shiny Mega Lucario','Shiny Mega Drampa']]},
+  {k:'duel',t:'4º duelo: você vs. Sird',rows:[['Shiny Mega Sableye','Shiny Mega Starmie'],['Shiny Mega Ampharos','Shiny Mega Feraligatr'],['Shiny Mega Tyranitar','Shiny Mega Chandelure']]}
+]},
+{id:'links',no:6,title:'O plano de Giovanni: links temporais',units:[
+  {t:'Celebi no Lake of Life',text:'Após os duelos, assista à cutscene e volte à delegacia. Procure Celebi no Lake of Life: @(5898, 29692, 7).'},
+  {t:'Temporal Link 1/3, Mt. Silver',text:'Vá ao Mt. Silver em @(2066, 36669, 6) e interaja com o Temporal Link **1/3**.',imgs:[im('map-temporal-link-mt-silver.png','Mapa do primeiro Temporal Link em Mt. Silver','Temporal Link 1/3, Mt. Silver')]},
+  {t:'Temporal Link 2/3, acampamento',text:'Vá a New Bark / Tohjo Falls em @(3740, 30498, 6) e entre na caverna. Siga até a entrada do acampamento em @(7111, 27718, 6) e interaja com o Temporal Link **2/3**.',imgs:[im('map-temporal-link-acampamento.png','Mapa do segundo Temporal Link na entrada do acampamento','Temporal Link 2/3, acampamento')]},
+  {t:'Temporal Link 3/3, Kanto',text:'Vá a Kanto, na área Mewtwo Clones, em @(3514, 4335, 2) e interaja com o último Temporal Link **3/3**.',imgs:[im('map-temporal-link-kanto.png','Mapa do terceiro Temporal Link na área Mewtwo Clones','Temporal Link 3/3, Kanto, Mewtwo Clones')]}
+]},
+{id:'quena',no:7,title:'Mt. Quena: Mewtwo Hideout',units:[
+  {t:'Fale com Celebi',min:40,text:'Fale com Celebi em Mt. Quena, @(1912, 30988, 6). A dungeon tem **40 minutos** e **122 Pokémon**.'},
+  {t:'Mecha Rhyperior, primeiro checkpoint',text:'Ao chegar à batalha contra Mecha Rhyperior, você libera um [[checkpoint]]. Dá para sair, pegar algum Pokémon [[otdd|OTDD]] e voltar.'},
+  {t:'Derrote Mecha Rhyperior',text:'Derrotar Mecha Rhyperior libera outro checkpoint.'},
+  {t:'Cutscene e luta contra Mewtwo',text:'Após a batalha, assista à cutscene curta com Celebi; em seguida começa a luta contra Mewtwo.',waves:['95%','85%','75%','65%','55%','45%','30%','15%'],wavesLabel:'Waves da nave:'},
+  {t:'Volte a Goldenrod',text:'Após a cutscene entre Mewtwo e Giovanni, fale com Celebi para voltar a Goldenrod e siga à delegacia.'}
+]},
+{id:'operacao',no:8,title:'Operação Giovanni',intro:'Você terá três objetivos no esconderijo.',units:[
+  {t:'Objetivo 1: achar a entrada do quartel-general',text:'Encontre a entrada do quartel-general da Equipe Rocket: @(2569, 30339, 9). Vista a roupa da Equipe Rocket para conseguir entrar.'},
+  {t:'Objetivo 2: sabotar o esconderijo',text:'Destrua tudo que possa ser usado como arma contra a polícia.'},
+  {t:'Objetivo 3: localizar os executivos e Giovanni',text:'Descubra onde estão os executivos e o próprio Giovanni, para que a polícia possa ir direto atrás deles.'}
+]},
+{id:'quartel',no:9,title:'Quartel-general da Equipe Rocket',layout:'floors',
+ callouts:[{c:'blue',h:'A dungeon dura **1h10**. O mapa marca os objetivos em amarelo; acompanhe as áreas destacadas. Algumas mesas e os bueiros funcionam como paredes.'}],
+ floors:{
+  1:{title:'1º andar: cartões e Dark Balls'},
+  2:{title:'2º andar: alarme, bombas e Mecha Rhyperior'},
+  3:{title:'3º andar: laboratórios',callouts:[{c:'',h:'Sabote **10 laboratórios**, um de cada clã. Cada dungeon dura **25 minutos**, com apenas **1 Pokémon** por dungeon e em média **62 a 72 Pokémon**.'}]},
+  4:{title:'4º andar: executivos Rocket',callouts:[{c:'',h:'**Bônus recomendados:** comida de ataque como Mc Blaziken; Salac Berry Cake; talentos de Signos “Instinto Agressivo” e “Bastião de Ferro”. Na dificuldade [[extremo|Extrema]], também é recomendado o talento principal “Desafiante de NPC”.'}]}
+ },units:[
+  {f:1,t:'Entre no quartel-general',min:70,text:'Com a roupa da Equipe Rocket, entre pelo @(2569, 30339, 9) e comece pelo 1º andar.'},
+  {f:1,t:'Derrote Butch e Cassidy',text:'Depois da vitória, pegue o pé de cabra sobre a caixa indicada pelo quadrado menor no mapa.',imgs:[im('map-quartel-1-pe-de-cabra.png','Mapa do primeiro andar com local do pé de cabra','1º andar, pé de cabra')],
+    teams:[{n:'Butch',l:['Shiny Mega Metagross','Mega Aggron','Mega Blastoise','Shiny Mega Camerupt','Shiny Shuckle','Shiny Mega Blaziken']},{n:'Cassidy',l:['Shiny Salamence','Houndoom','Shiny Granbull','Shiny Mega Sceptile','Shiny Mega Sableye','Shiny Tentacruel']}]},
+  {f:1,t:'Pegue os cartões da sala do guarda',text:'Acesse a sala à esquerda, use o pé de cabra no guardinha e pegue os dois cartões de acesso marcados no mapa.',imgs:[im('map-quartel-1-guarda.png','Mapa do primeiro andar com local do guarda e dos cartões','1º andar, sala do guarda e cartões')]},
+  {f:1,t:'Jessie, James, Meowth e o cozinheiro',text:'Vá totalmente para a direita. Interaja com o cozinheiro, Jessie, James e Meowth; eles deixam cartões de acesso. Há mais um cartão no caminho.',imgs:[im('map-jessie-james.png','Mapa do caminho até Jessie, James e Meowth','1º andar, caminho até Jessie, James e Meowth')],
+    teams:[{n:'Jessie',l:['Shiny Mega Eelektross','Shiny Mega Ampharos','Wobbuffet','Mega Golden Steelix','Shiny Mega Lucario','Shiny Arbok']},{n:'James',l:['Mega Gyarados','Shiny Electivire','Shiny Mega Victreebel','Shiny Weezing','Shiny Tangrowth','Shiny Mega Dragonite']},{n:'Meowth',l:[],tbc:'Meowth consta como 1 Pokémon; não há equipe para listar.'}]},
+  {f:1,t:'Resgate as 21 Dark Balls no alojamento',text:'Vá ao alojamento. Pegue o cartão de acesso no caminho e resgate as **21 Dark Balls**. Algumas estão protegidas por NPCs adormecidos, marcados por pontos vermelhos; pode ser necessário acordá-los.',imgs:[im('map-alojamento-dark-balls.png','Mapa do alojamento das Dark Balls','1º andar, alojamento')]},
+  {f:1,t:'Libere o checkpoint do 1º andar',text:'Feitas as missões, clique no painel da área marcada para liberar checkpoint e acesso ao 2º andar. A vida é restaurada nesta etapa.',imgs:[im('map-checkpoint-1andar.png','Mapa da rota até o painel e checkpoint do primeiro andar','1º andar, caminho do painel de checkpoint')]},
+  {f:2,t:'Abra o portão',text:'Vá até o canto à direita, na área marcada, e derrote os dois NPCs que impedem a abertura do portão.',imgs:[im('map-2andar-portao.png','Mapa da rota até o portão do segundo andar','2º andar, portão')]},
+  {f:2,t:'Queime o monitor',text:'Atravesse o portão e siga para a parte superior do mapa. Ataque o monitor com seu Pokémon até ele pegar fogo.',imgs:[im('map-2andar-monitor.png','Mapa da sala de monitoramento do segundo andar','2º andar, monitor')]},
+  {f:2,t:'Derrote os 20 NPCs do alarme',text:'O alarme invoca **20 NPCs**. Derrote todos para sair da sala de monitoramento.'},
+  {f:2,t:'Pegue as bombas',text:'Siga pelo caminho da esquerda, agora liberado. Derrote os NPCs que bloqueiam o portão e pegue as bombas no chão.'},
+  {f:2,t:'Destrua as bancadas de armas',text:'Coloque as bombas nas áreas destacadas para destruir as bancadas de armas. Cada explosão invoca um Pokémon; espere ele se curar ([[selfar]]). Algumas mesas funcionam como paredes.',imgs:[im('map-bombas-2andar.png','Mapa da rota para posicionar as bombas no segundo andar','2º andar, rota das bombas')]},
+  {f:2,t:'Mecha Rhyperior e 65 Rockets',text:'Use as três bombas restantes para destruir a porta. Suba no Mecha Rhyperior e derrote **65 Rockets** para concluir o andar e liberar checkpoint.'},
+  ...['Volcanic','Orebound','Wingeon','Psycraft','Naturia','Malefic','Seavell','Raibolt','Gardestrike','Ironhard'].map(c=>({f:3,t:'Laboratório do clã '+c,min:25,text:'Dungeon de **25 minutos**, com **1 Pokémon** permitido.'})),
+  {f:3,t:'Desça ao 4º andar',text:'Depois de concluir todos os laboratórios, vá ao canto inferior direito do mapa e desça.'},
+  {f:4,id:'exec-petrel',k:'boss',t:'Petrel',min:10,team:['Shiny Magmortar','Shiny Mega Alakazam*','Shiny Mega Scolipede','Shiny Mega Manectric','Shiny Mega Staraptor','Shiny Mega Lucario Z'],imgs:[im('npc-interface-petrel.png','Interface de duelo contra Petrel','Interface do NPC, Petrel')]},
+  {f:4,id:'exec-ariana',k:'boss',t:'Ariana',min:10,team:['Gardevoir','Milotic','Shiny Mega Delphox','Shiny Mega Lopunny','Shiny Mega Meowstic','Red Mega Gyarados*'],imgs:[im('npc-interface-ariana.png','Interface de duelo contra Ariana','Interface do NPC, Ariana')]},
+  {f:4,id:'exec-proton',k:'boss',t:'Proton',min:10,team:['Shiny Mega Aggron','Shiny Mega Swampert','Shiny Slaking','Shiny Mega Pidgeot','Shiny Mega Scrafty*','Shiny Mega Raichu'],imgs:[im('npc-interface-proton.png','Interface de duelo contra Proton','Interface do NPC, Proton')]},
+  {f:4,id:'exec-archer',k:'boss',t:'Archer',min:10,team:['Shiny Dusknoir','Shiny Mega Houndoom','Shiny Mega Greninja','Shiny Mega Mawile','Shiny Mega Tyranitar','Shiny Mega Absol Z*'],imgs:[im('npc-interface-archer.png','Interface de duelo contra Archer','Interface do NPC, Archer')]}
+]},
+{id:'giovanni',no:10,title:'Giovanni, Mewtwo e Mew',intro:'Depois de derrotar todos os executivos, atravesse a porta. Giovanni aguarda na sala seguinte; são três batalhas.',units:[
+  {k:'boss',t:'1ª batalha: Giovanni',team:['Shiny Mega Pyroar','Shiny Mega Chesnaught','Shiny Mega Gengar','Shiny Mega Kangaskhan*','Shiny Mega Golurk','Shiny Rhyperior'],imgs:[im('npc-interface-giovanni.png','Interface de duelo da primeira batalha contra Giovanni','Interface do NPC, Giovanni')]},
+  {t:'2ª batalha: Mewtwo',text:'Enfrente Mewtwo. Após derrotá-lo, ele Mega Evolui para a batalha seguinte e Mew aparece para ajudar.',imgs:[im('npc-interface-mewtwo-batalha.png','Interface Batalha: Mewtwo e Giovanni','Interface de batalha, Mewtwo e Giovanni')]},
+  {t:'3ª batalha: Mega Mewtwo',text:'Derrote Mega Mewtwo. Depois, veja a cutscene entre ele e Mew.'},
+  {t:'Volte a Looker',text:'Volte a Goldenrod e fale com Looker na sala do cofre da delegacia.'}
+]},
+{id:'recompensas',no:11,title:'Recompensas',layout:'rewards',units:[
+  {k:'reward',t:'Looker: conclusão da investigação',items:['**Police Rotom Phone:** contém gravações policiais e permite refazer desafios da investigação; item único.','**Police Prize Box:** coleção de TMs da função Causador de Dano Explosivo e Boost +80. São 1 recompensa fixa e 1 à escolha.']},
+  {k:'reward',t:'Mewtwo: recompensa final em Mt. Quena',text:'Volte a @(1913, 30989, 6) e fale com Mewtwo.',items:['Avatar Card: Giovanni & Mewtwo','100 Gold Rocket Coins','Rocket Boss Statue','Premier Ball Charm: aumenta em 10% a chance de captura com Premier Ball e desbloqueia um efeito novo; item único','Mewtwo’s Psychic Terrain Background Card','Team Rocket Survival Backpack','40.000.000 de EXP','Para EXP 600+: 20.000.000 de Improved EXP']},
+  {k:'reward',t:'Extra: [[extremo|Modo Extremo]]',text:'Depois da recompensa de Mewtwo, volte à delegacia e fale com Looker.',items:['Giovanni’s Room Background Card','100 Silver Rocket Coins','50 Gold Rocket Coins','Avatar Card: Giovanni & Mewtwo']}
+]}
+];
+
+const SUSPECTS=[['Archer','exec-archer'],['Proton','exec-proton'],['Petrel','exec-petrel'],['Ariana','exec-ariana'],['Giovanni','giovanni-1'],['Mewtwo','giovanni-3']];
+
+/* ===================== utilidades ===================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const norm=s=>[...s].map(c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join('').toLowerCase();
+const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const store={
+  get(k,d){try{const v=localStorage.getItem('gq2-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('gq2-'+k,JSON.stringify(v))}catch(e){}}
+};
+const fmtMin=n=>n>=60?Math.floor(n/60)+'h'+String(n%60).padStart(2,'0'):n+' min';
+const COPY_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>';
+
+const coordHTML=c=>`<button type="button" class="coord" data-copy="${attr(c)}" title="Copiar coordenadas" aria-label="Copiar coordenadas ${attr(c)}"><span>${c}</span>${COPY_ICON}</button>`;
+const termHTML=s=>{const [k,l]=s.split('|');const g=GLOSS[norm(k)];return g?`<button type="button" class="term" data-t="${norm(k)}">${l||k}</button>`:(l||k)};
+const fmt=s=>String(s)
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/@\(([\d,\s]+)\)/g,(_,c)=>coordHTML(c.trim()))
+  .replace(/\[\[(.+?)\]\]/g,(_,t)=>termHTML(t));
+const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/@\(([^)]+)\)/g,'$1').replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g,'$1');
+
+/* ===================== modelo ===================== */
+const quartel=phases.find(p=>p.id==='quartel');for(let f=1;f<=4;f++){const at=quartel.units.reduce((n,u,i)=>u.f===f?i+1:n,0);quartel.units.splice(at,0,{f:f,k:'floor',id:'floor-'+f,t:'Concluir '+f+'º andar',text:f===4?'Marque ao derrotar os executivos e abrir o caminho até Giovanni.':'Marque ao concluir todas as tarefas deste andar e liberar o próximo.'})}
+const units=[];
+phases.forEach(p=>{
+  p.units.forEach((u,i)=>{
+    u.phase=p;
+    u.k=u.k||'step';
+    u.id=u.id||`${p.id}-${i+1}`;
+    if(u.k==='clan'){u.t='Clã '+u.name}
+    if(u.k==='dungeon'){u.t=u.name;u.min=u.min||0}
+    units.push(u);
+  });
+});
+const unitById=Object.fromEntries(units.map(u=>[u.id,u]));
+const unitTitle=u=>strip(u.t||'');
+
+let done=new Set(store.get('done',[]));
+/* migra o checklist da versão anterior */
+if(!store.get('migrated',false)){
+  [1,2,3,4,5].forEach(n=>{try{if(localStorage.getItem('quest-req'+n)==='1')done.add('pre-'+n)}catch(e){}});
+  store.set('done',[...done]);store.set('migrated',true);
+}
+const firstUndone=(list=units)=>list.findIndex(u=>!done.has(u.id));
+let cur=store.get('cur',-1);
+if(!(cur>=0&&cur<units.length)){cur=Math.max(0,firstUndone())}
+let view=store.get('view',done.size?'mission':'cover');
+let activeType='';
+let activeFloor=1;
+
+/* ===================== renderização ===================== */
+const typeChip=(t,counter)=>`<span class="tchip" style="--tc:${TYPE_COLOR[t]||'#8794a6'}"${counter?' data-use="1"':''}>${t}</span>`;
+const thumbsHTML=imgs=>imgs&&imgs.length?`<div class="thumbs">${imgs.map(i=>`<button type="button" class="thumb" data-src="${attr(i.src)}" data-alt="${attr(i.alt)}" data-cap="${attr(i.cap)}"><img src="${attr(i.src)}" alt="${attr(i.alt)}" loading="lazy" onerror="this.closest('.thumb').classList.add('broken');this.closest('.thumb').insertAdjacentText('afterbegin','Imagem não encontrada')"><span>${i.cap}</span></button>`).join('')}</div>`:'';
+const pokemonMarkHTML=name=>{const art=POKE_ART[name];return '<span class="pokemon-mark">'+(art?'<img class="poke-icon" src="'+attr(art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+name+'</span></span>'};
+const monsHTML=list=>'<ol class="mons">'+list.map(n=>{const d=n.endsWith('*');const name=d?n.slice(0,-1):n;return '<li class="mon'+(d?' dev':'')+'">'+pokemonMarkHTML(name)+(d?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</li>'}).join('')+'</ol>';
+const teamsHTML=teams=>teams?teams.map(t=>`<div class="team"><h4>${t.n}${t.tbc?'<span class="tbc">a confirmar</span>':''}</h4>${t.tbc?`<p>${t.tbc}</p>`:monsHTML(t.l)}</div>`).join(''):'';
+
+function bodyHTML(u){
+  const title=`<h3 class="utitle">${fmt(u.t)}</h3>`;
+  switch(u.k){
+    case 'clan':{
+      const rows=u.team.map(x=>'<tr class="crow'+(x.dev?' dev':'')+'"><td><span class="pmon">'+(x.art?'<img src="'+attr(x.art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+x.p+'</span></span>'+(x.dev?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</td><td class="ctype">'+x.t.split('/').map(s=>typeChip(s.trim())).join('')+'</td><td class="cuse"><i class="lbl">Use</i>'+x.u.map(s=>typeChip(s,1)).join('')+'</td></tr>').join('');
+      return '<div class="chead"><img src="'+attr(u.logo)+'" alt="'+attr('Símbolo do clã '+u.name)+'" loading="lazy"><h3 class="utitle">'+u.name+'</h3></div>'
+        +'<div>'+coordHTML(u.coord)+'</div><div class=dmeta><span>Duelo estimado: '+u.min+' min</span></div>'+(u.note?'<p class="cnote">'+fmt(u.note)+'</p>':'')
+        +'<div class="table-scroll"><table class="clist"><thead><tr><th>Pokémon do NPC</th><th>Tipo</th><th>O que usar</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +thumbsHTML([u.img]);
+    }
+    case 'dungeon':
+      return `<div class="dungeon-title"><img class="dungeon-mark" src="${attr(u.logo)}" alt="${attr("Símbolo do clã "+u.clan)}"><h3 class="utitle">${u.name}<span class="dtype">${u.tipo}</span></h3></div>
+        <div class="dmeta"><span>Entrada ${coordHTML(u.entrada)}</span><span>${u.mobs}</span>${u.dur?`<span>${u.dur}</span>`:''}</div>
+        ${u.lines.map(l=>`<p>${fmt(l)}</p>`).join('')}
+        ${u.boss?`<details class="boss"><summary>Equipe de ${u.boss[0]}</summary>${monsHTML(u.boss[1])}</details>`:''}`;
+case 'duel':
+      return title+'<div class="vs">'+u.rows.map(r=>'<div class="vsrow"><span class="vsmon">'+pokemonMarkHTML(r[0])+'</span><i>vs</i><span class="vsmon">'+pokemonMarkHTML(r[1])+'</span></div>').join('')+'</div>';
+        case 'boss':
+      return `${title}${u.min?'<div class="dmeta"><span>Duelo estimado: '+u.min+' min</span></div>':''}${monsHTML(u.team)}${thumbsHTML(u.imgs)}`;
+    case 'reward':
+      return `${title}${u.text?`<p>${fmt(u.text)}</p>`:''}<ul>${u.items.map(i=>`<li>${fmt(i)}</li>`).join('')}</ul>`;
+    default:
+      return `${title}${u.text?`<p>${fmt(u.text)}</p>`:''}${u.waves?`<p>${u.wavesLabel}</p><div class="waves">${u.waves.map(w=>`<span>${w}</span>`).join('')}</div>`:''}${teamsHTML(u.teams)}${thumbsHTML(u.imgs)}`;
+  }
+}
+function unitHTML(u,mission){
+  const d=done.has(u.id);
+  return `<article class="unit k-${u.k}${mission?' mission':''}${d?' is-done':''}" id="${mission?'m-':'u-'}${u.id}" data-id="${u.id}">
+    <label class="tick"><input type="checkbox" data-unit="${u.id}" ${d?'checked':''} aria-label="Concluída: ${attr(unitTitle(u))}"><span class="box"></span></label>
+    <div class="ubody">${bodyHTML(u)}</div>
+    <button type="button" class="goto" data-goto="${u.id}" title="Abrir na missão" aria-label="Abrir na missão: ${attr(unitTitle(u))}">↗</button>
+  </article>`;
+}
+const calloutsHTML=a=>(a||[]).map(c=>`<div class="callout ${c.c}">${fmt(c.h)}</div>`).join('');
+
+function phaseHTML(p){
+  const head=`<header class="phead"><span class="pno">${String(p.no).padStart(2,'0')}</span><h2>${p.title}</h2><span class="pprog" data-pp="${p.id}"></span></header>`;
+  const intro=p.intro?`<p class="pintro">${p.intro}</p>`:'';
+  let body='';
+  if(p.layout==='clans'){
+    const types=[...new Set(p.units.filter(u=>u.k==='clan').flatMap(u=>u.team.flatMap(x=>x.u)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    body=`${calloutsHTML(p.callouts)}
+      <div class="tfilter" role="group" aria-label="Filtrar clãs por tipo"><span class="tlabel">Qual clã eu derroto com…</span>${types.map(t=>`<button type="button" class="tbtn" data-type="${t}" aria-pressed="false" style="--tc:${TYPE_COLOR[t]||'#8794a6'}">${t}</button>`).join('')}</div>
+      <p class="tsum" id="tsum" aria-live="polite"></p>
+      <div class="cgrid">${p.units.filter(u=>u.k==='clan').map(u=>unitHTML(u)).join('')}</div>
+      <div class="flow">${p.units.filter(u=>u.k!=='clan').map(u=>unitHTML(u)).join('')}</div>`;
+  }else if(p.layout==='dungeons'){
+    body=`${calloutsHTML(p.callouts)}<div class="dgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>`;
+  }else if(p.layout==='floors'){
+    const tabs=[1,2,3,4].map(f=>`<button type="button" class="ftab" role="tab" data-floor="${f}" aria-selected="${f===activeFloor}">${f}º andar <small data-fp="${f}"></small></button>`).join('');
+    const panels=[1,2,3,4].map(f=>{const fl=p.floors[f];return `<div class="fpanel" role="tabpanel" data-floor="${f}" ${f===activeFloor?'':'hidden'}><h3>${fl.title}</h3>${calloutsHTML(fl.callouts)}<div class="flow">${p.units.filter(u=>u.f===f).map(u=>unitHTML(u)).join('')}</div></div>`}).join('');
+    body=`${calloutsHTML(p.callouts)}<div class="floors" id="floors"><div class="ftabs" role="tablist" aria-label="Andares do quartel">${tabs}</div>${panels}</div>`;
+  }else if(p.layout==='rewards'){
+    body=`<div class="rgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>
+      <div class="info"><h3>Total de experiência <span class="tbc">a confirmar</span></h3><p>Total informado: <b>120.000.000 de EXP</b>. Para EXP 600+, há ainda <b>20.000.000 de Improved EXP</b>. A recompensa final do Mewtwo lista <b>40.000.000 de EXP</b>.</p></div>`;
+  }else{
+    body=`${calloutsHTML(p.callouts)}<div class="flow">${p.units.map(u=>unitHTML(u)).join('')}</div>`;
+  }
+  return `<section class="phase" id="phase-${p.id}" data-phase="${p.id}">${head}${intro}${body}</section>`;
+}
+
+function railHTML(){return phases.map(p=>`<button type="button" data-phase="${p.id}" title="${attr(p.no+'. '+p.title)}" aria-label="Fase ${p.no}: ${attr(p.title)}">${p.no}</button>`).join('')}
+
+function renderAll(){
+  $('#content').innerHTML=phases.map(phaseHTML).join('');
+  $('#railCover').innerHTML=railHTML();
+  $('#railMission').innerHTML=railHTML();
+  $('#sgrid').innerHTML=SUSPECTS.map(([n,id])=>`<div class="sus" data-sus="${id}"><img src="${IMG}rocket-r-symbol.webp" alt="" onerror="this.style.display='none'"><span class="nm">${n}</span><small>em aberto</small></div>`).join('');
+  $$('#content .unit').forEach(el=>{const u=unitById[el.dataset.id];el.dataset.s=norm(el.textContent+' '+u.phase.title)});
+}
+
+/* ===================== missão ===================== */
+function renderMission(){
+  const u=units[cur],p=u.phase;
+  const enteringMewtwo=u.t==='2ª batalha: Mewtwo'&&(lastRenderedMissionId!==u.id||!lastViewWasMission);
+  if(enteringMewtwo)triggerMewtwoEffect();
+  lastRenderedMissionId=u.id;lastViewWasMission=true;
+  $('#stage').innerHTML=`<div class="mhead"><span class="mphase">${p.no}. ${p.title}</span><span class="mcount">Etapa ${cur+1} de ${units.length}</span></div>${unitHTML(u,true)}`;
+  const nx=units[cur+1];
+  $('#later').innerHTML=nx?`Depois: <b>${fmt(strip(nx.t))}</b>`:'Esta é a última etapa.';
+  refresh();
+}
+function go(i){cur=Math.max(0,Math.min(units.length-1,i));store.set('cur',cur);renderMission();window.scrollTo({top:0})}
+function completeAndNext(){
+  const u=units[cur];
+  if(!done.has(u.id))setDone(u.id,true);
+  if(cur<units.length-1)go(cur+1);else{toast('Última etapa concluída. Caso encerrado.');setView('cover')}
+}
+
+/* ===================== estado e atualização ===================== */
+function setDone(id,v){v?done.add(id):done.delete(id);store.set('done',[...done]);refresh()}
+function refresh(){
+  $$('.unit').forEach(el=>{const d=done.has(el.dataset.id);el.classList.toggle('is-done',d);const cb=$('input[data-unit]',el);if(cb)cb.checked=d});
+  const total=units.length,dn=units.filter(u=>done.has(u.id)).length,pct=Math.round(dn/total*100);
+  $('#gpct').textContent=pct+'%';$('#gcount').textContent=`${dn} de ${total} etapas`;
+  $('#gbar').style.width=pct+'%';$('#gmini').style.width=pct+'%';
+  const rem=units.filter(u=>u.min&&!done.has(u.id)).reduce((a,u)=>a+u.min,0);
+  $('#gtime').textContent=rem?fmtMin(rem):'0 min';
+  const closed=dn===total;
+  const st=$('#stamp');st.textContent=closed?'Caso encerrado':'Caso em aberto';st.classList.toggle('closed',closed);
+  phases.forEach(p=>{
+    const n=p.units.filter(u=>done.has(u.id)).length;
+    $$(`[data-pp="${p.id}"]`).forEach(e=>e.textContent=`${n} de ${p.units.length}`);
+    $$(`.rail [data-phase="${p.id}"]`).forEach(b=>{b.style.setProperty('--f',(n/p.units.length*100)+'%');b.classList.toggle('full',n===p.units.length);b.classList.toggle('cur',units[cur].phase===p)});
+  });
+  [1,2,3,4].forEach(f=>{const l=units.filter(u=>u.f===f);const n=l.filter(u=>done.has(u.id)).length;const e=$(`[data-fp="${f}"]`);if(e)e.textContent=`${n}/${l.length}`});
+  $$('.sus').forEach(s=>{const d=done.has(s.dataset.sus);s.classList.toggle('is-down',d);$('small',s).textContent=d?'derrotado':'em aberto'});
+  const i=firstUndone();
+  const main=$('#ctaMain');
+  main.textContent=dn===0?'Começar a missão':(i<0?'Rever a missão':'Continuar de onde parei');
+  $('#nextup').innerHTML=i<0?'Todas as etapas estão concluídas.':`Próxima etapa: <b>${fmt(strip(units[i].t))}</b>`;
+  const d=done.has(units[cur].id);
+  $('#mDone').textContent=d?'Próxima →':'Feita, próxima →';
+  $('#mSkip').hidden=d;
+  $('#mPrev').disabled=cur===0;$('#mPrev').style.opacity=cur===0?.4:1;
+}
+
+/* ===================== modos ===================== */
+function setView(v,scroll){
+  view=v;store.set('view',v);
+  if(v!=='mission')lastViewWasMission=false;
+  ['cover','mission','full'].forEach(n=>{$('#view-'+n).hidden=n!==v});
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
+  if(v==='mission')renderMission();
+  if(scroll!==false)window.scrollTo({top:0});
+}
+function openUnit(id){cur=units.findIndex(u=>u.id===id);if(cur<0)cur=0;store.set('cur',cur);setView('mission')}
+function openPhase(pid){
+  const list=units.filter(u=>u.phase.id===pid);
+  const i=firstUndone(list);
+  openUnit((i<0?list[0]:list[i]).id);
+}
+
+/* ===================== filtro por tipo ===================== */
+function applyType(){
+  $$('.tbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===activeType));
+  const names=[];
+  $$('#content .k-clan').forEach(el=>{
+    const chips=$$('.cuse .tchip',el);
+    const has=!activeType||chips.some(c=>c.textContent===activeType);
+    el.classList.toggle('dim',!!activeType&&!has);
+    chips.forEach(c=>c.classList.toggle('hit',!!activeType&&c.textContent===activeType));
+    if(activeType&&has)names.push(unitById[el.dataset.id].name);
+  });
+  const s=$('#tsum');
+  if(s)s.innerHTML=activeType?(names.length?`Com <b>${activeType}</b> você tem vantagem em ${names.length} clã${names.length>1?'s':''}: <b>${names.join(', ')}</b>.`:`Nenhum clã tem fraqueza a ${activeType}.`):'Toque em um tipo para destacar os clãs que você derrota com ele.';
+}
+
+/* ===================== busca ===================== */
+let openedBySearch=[];
+function clearMarks(){
+  const ps=new Set();
+  $$('#content mark').forEach(mk=>{ps.add(mk.parentNode);mk.replaceWith(document.createTextNode(mk.textContent))});
+  ps.forEach(p=>p.normalize());
+}
+function markText(el,q){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(t=>{
+    const s=t.nodeValue,ns=norm(s);let i=ns.indexOf(q);if(i<0)return;
+    const frag=document.createDocumentFragment();let last=0;
+    while(i>=0){frag.append(s.slice(last,i));const mk=document.createElement('mark');mk.textContent=s.slice(i,i+q.length);frag.append(mk);last=i+q.length;i=ns.indexOf(q,last)}
+    frag.append(s.slice(last));t.replaceWith(frag);
+  });
+}
+function runSearch(){
+  const q=norm($('#search').value.trim());
+  clearMarks();
+  openedBySearch.forEach(d=>{d.open=false});openedBySearch=[];
+  $('#floors').classList.toggle('searching',!!q);
+  let n=0;
+  $$('#content .unit').forEach(el=>{
+    const ok=!q||el.dataset.s.includes(q);
+    el.hidden=!ok;
+    if(ok&&q){n++;$$('details',el).forEach(d=>{if(!d.open){d.open=true;openedBySearch.push(d)}});markText(el.querySelector('.ubody'),q)}
+  });
+  $$('#content .phase').forEach(sec=>{sec.hidden=!!q&&!sec.querySelector('.unit:not([hidden])')});
+  $('#noresults').hidden=!q||n>0;
+  $('#scount').textContent=q?`${n} resultado${n===1?'':'s'}`:'';
+}
+
+/* ===================== tooltip, toast, lightbox ===================== */
+const tip=$('#tip');let tipFor=null;
+function showTip(btn){
+  const g=GLOSS[btn.dataset.t];if(!g)return;
+  tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;tip.hidden=false;tipFor=btn;
+  const r=btn.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=Math.min(Math.max(8,r.left),innerWidth-tw-8);
+  let y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;
+  tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';
+}
+function hideTip(){tip.hidden=true;tipFor=null}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copy(text){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+    else{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}
+    toast('Coordenadas copiadas: '+text);
+  }catch(e){toast('Coordenadas: '+text)}
+}
+const lb=$('#lb');let gal=[],gi=0;
+function showLB(){
+  const t=gal[gi];$('#lbImg').src=t.dataset.src;$('#lbImg').alt=t.dataset.alt;
+  $('#lbCap').textContent=t.dataset.cap+(gal.length>1?`  (${gi+1} de ${gal.length})`:'');
+  lb.classList.remove('zoomed');$('#lbPrev').hidden=$('#lbNext').hidden=gal.length<2;
+}
+function openLB(thumb){
+  const root=thumb.closest('.fpanel')||thumb.closest('.unit')||document;
+  gal=$$('.thumb:not(.broken)',root);gi=gal.indexOf(thumb);if(gi<0)return;
+  showLB();lb.showModal();
+}
+const stepLB=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;showLB()};
+
+/* ===================== eventos ===================== */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const term=t.closest('.term');
+  if(term){tipFor===term?hideTip():showTip(term);return}
+  if(tipFor)hideTip();
+  const cp=t.closest('[data-copy]');if(cp){copy(cp.dataset.copy);return}
+  const th=t.closest('.thumb');if(th&&!th.classList.contains('broken')){openLB(th);return}
+  const gt=t.closest('[data-goto]');if(gt){openUnit(gt.dataset.goto);return}
+  const tb=t.closest('.tbtn');if(tb){activeType=activeType===tb.dataset.type?'':tb.dataset.type;applyType();return}
+  const ft=t.closest('.ftab');if(ft){activeFloor=+ft.dataset.floor;$$('.ftab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.floor===activeFloor));$$('.fpanel').forEach(p=>{p.hidden=+p.dataset.floor!==activeFloor});return}
+  const rl=t.closest('.rail [data-phase]');if(rl){openPhase(rl.dataset.phase);return}
+  const tab=t.closest('[data-view]');if(tab){e.preventDefault();setView(tab.dataset.view);return}
+  const bl=t.closest('[data-view-link]');if(bl){e.preventDefault();setView(bl.dataset.viewLink)}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-unit]'))setDone(t.dataset.unit,t.checked)});
+document.addEventListener('mouseover',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term!==tipFor)showTip(term)});
+document.addEventListener('mouseout',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term===tipFor&&!term.contains(e.relatedTarget))hideTip()});
+document.addEventListener('focusin',e=>{const term=e.target.closest&&e.target.closest('.term');if(term)showTip(term);else if(tipFor)hideTip()});
+window.addEventListener('scroll',()=>{if(tipFor)hideTip()},{passive:true});
+
+$('#ctaMain').addEventListener('click',()=>{const i=firstUndone();go(i<0?0:i);setView('mission')});
+$('#ctaFull').addEventListener('click',()=>setView('full'));
+$('#mPrev').addEventListener('click',()=>go(cur-1));
+$('#mSkip').addEventListener('click',()=>go(cur+1));
+$('#mDone').addEventListener('click',completeAndNext);$('#focusToggle').addEventListener('click',e=>{const on=document.body.classList.toggle('focus-mode');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Sair do modo foco':'Modo foco'});
+$('#hideDone').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Mostrar concluídas':'Ocultar concluídas';document.body.classList.toggle('hidedone',on)});
+$('#expandAll').addEventListener('click',e=>{const ds=$$('#content details');const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);e.currentTarget.textContent=open?'Fechar equipes':'Abrir equipes'});
+$('#search').addEventListener('input',()=>{if($('#search').value.trim()&&view!=='full')setView('full',false);runSearch()});
+$('#printBtn').addEventListener('click',()=>window.print());
+$('#resetBtn').addEventListener('click',()=>$('#confirm').showModal());
+$('#cancelReset').addEventListener('click',()=>$('#confirm').close());
+$('#okReset').addEventListener('click',()=>{done=new Set();store.set('done',[]);cur=0;store.set('cur',0);$('#confirm').close();if(view==='mission')renderMission();else refresh();toast('Progresso apagado.')});
+$('#lbPrev').addEventListener('click',()=>stepLB(-1));
+$('#lbNext').addEventListener('click',()=>stepLB(1));
+$('#lbZoom').addEventListener('click',()=>lb.classList.toggle('zoomed'));
+$('#lbImg').addEventListener('click',()=>lb.classList.toggle('zoomed'));
+$('#lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+window.addEventListener('beforeprint',()=>{$$('#content details').forEach(d=>{d.dataset.wasOpen=d.open?'1':'0';d.open=true})});
+window.addEventListener('afterprint',()=>{$$('#content details').forEach(d=>{d.open=d.dataset.wasOpen==='1'})});
+
+document.addEventListener('keydown',e=>{
+  if(lb.open){
+    if(e.key==='ArrowLeft'){stepLB(-1);e.preventDefault()}
+    else if(e.key==='ArrowRight'){stepLB(1);e.preventDefault()}
+    else if(e.key.toLowerCase()==='z'){lb.classList.toggle('zoomed')}
+    return;
+  }
+  if(e.key==='Escape'){hideTip();if(document.body.classList.contains('focus-mode')){document.body.classList.remove('focus-mode');const f=$('#focusToggle');f.setAttribute('aria-pressed','false');f.textContent='Modo foco'}if(document.activeElement===$('#search')){$('#search').value='';runSearch();$('#search').blur()}return}
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&document.activeElement.type!=='checkbox';
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('#search').focus();return}
+  if(view==='mission'){
+    if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}
+    else if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}
+    else if(e.key.toLowerCase()==='d'){completeAndNext()}
+  }
+});
+
+const bgMusic=$('#bgMusic'),musicToggle=$('#musicToggle'),musicLabel=$('#musicLabel'),musicVolume=$('#musicVolume');
+bgMusic.volume=Number(musicVolume.value);
+function syncMusicControl(){
+  const playing=!bgMusic.paused&&!bgMusic.ended;
+  musicToggle.setAttribute('aria-pressed',String(playing));
+  musicLabel.textContent=playing?'Pausar trilha':'Tocar trilha';
+  musicToggle.setAttribute('aria-label',playing?'Pausar música de fundo':'Tocar música de fundo');
+}
+musicToggle.addEventListener('click',async()=>{
+  if(bgMusic.paused){try{await bgMusic.play()}catch(e){toast('O navegador bloqueou o áudio. Tente tocar novamente.')}}
+  else bgMusic.pause();
+  syncMusicControl();
+});
+musicVolume.addEventListener('input',()=>{bgMusic.volume=Number(musicVolume.value)});
+bgMusic.addEventListener('play',syncMusicControl);
+bgMusic.addEventListener('pause',syncMusicControl);
+function startMusicOnInteraction(e){
+  if(e.target.closest&&e.target.closest('#musicToggle,.music-volume'))return;
+  if(!bgMusic.paused){document.removeEventListener('pointerdown',startMusicOnInteraction,true);document.removeEventListener('keydown',startMusicOnInteraction,true);return}
+  bgMusic.play().then(()=>{document.removeEventListener('pointerdown',startMusicOnInteraction,true);document.removeEventListener('keydown',startMusicOnInteraction,true)}).catch(()=>{});
+}
+document.addEventListener('pointerdown',startMusicOnInteraction,true);
+document.addEventListener('keydown',startMusicOnInteraction,true);
+bgMusic.play().catch(()=>{});
+syncMusicControl();
+
+const psychicEffect=$('#psychicEffect'),psychicImage=$('#psychicImage'),mewtwoSfx=$('#mewtwoSfx');
+mewtwoSfx.volume=.8;
+let lastRenderedMissionId=null,lastViewWasMission=false,psychicEffectTimer=0;
+function triggerMewtwoEffect(){
+  mewtwoSfx.pause();mewtwoSfx.currentTime=0;mewtwoSfx.play().catch(()=>{});
+  if(psychicEffectTimer)window.clearTimeout(psychicEffectTimer);
+  psychicImage.removeAttribute('src');psychicEffect.hidden=false;document.body.classList.add('psychic-flash');
+  psychicEffect.classList.remove('is-live');void psychicEffect.offsetWidth;psychicImage.src='guia-quest-giovanni-assets/susto-psiquico.gif';psychicEffect.classList.add('is-live');
+  psychicEffectTimer=window.setTimeout(()=>{psychicEffect.classList.remove('is-live');psychicEffect.hidden=true;document.body.classList.remove('psychic-flash');psychicImage.removeAttribute('src');psychicEffectTimer=0},1200);
+}
+
+if(view==='cover'){document.body.classList.add('cover-arrival');window.setTimeout(()=>document.body.classList.remove('cover-arrival'),1200)}
+
+/* ===================== início ===================== */
+renderAll();
+applyType();
+setView(view,false);
+refresh();
+})();
+</script>
+</body>
+</html>
