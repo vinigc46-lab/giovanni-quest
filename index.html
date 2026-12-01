@@ -213,11 +213,12 @@ body.hidedone #view-full .unit.is-done{display:none}
 .chead .utitle{margin:0;padding-right:34px}
 .pmon{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600}.pmon img{width:36px;height:36px;object-fit:contain;flex:none;image-rendering:auto}
 .cnote{margin:8px 0 6px;color:var(--muted);font-size:14px}
-.table-scroll{overflow-x:auto}.clist{width:100%;border-collapse:separate;border-spacing:0 6px;margin:10px 0 0;font-size:13px}.clist th{text-align:left;padding:7px 10px;color:var(--muted);font-size:11px;font-weight:700;border-bottom:1px solid var(--line)}
-.crow td{padding:7px 10px;background:#ffffff07;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}.crow td:first-child{border-left:1px solid var(--line);border-radius:6px 0 0 6px}.crow td:last-child{border-right:1px solid var(--line);border-radius:0 6px 6px 0}
+.table-scroll{overflow-x:auto}.clist{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px;margin:10px 0 0;font-size:13px}.clist th{text-align:left;padding:7px 10px;color:var(--muted);font-size:11px;font-weight:700;border-bottom:1px solid var(--line)}
+.clist th:nth-child(1),.clist td:nth-child(1){width:46%}.clist th:nth-child(2),.clist td:nth-child(2){width:22%}.clist th:nth-child(3),.clist td:nth-child(3){width:32%}
+.crow td{padding:7px 10px;background:#ffffff07;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}.crow td:first-child{border-left:1px solid var(--line);border-radius:6px 0 0 6px}.crow td:last-child{border-right:1px solid var(--line);border-radius:0 6px 6px 0}
 .crow.dev td{border-color:#6b5a1f}
-.ctype,.cuse{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.cuse .lbl{font-style:normal;color:var(--muted);font-size:12px;margin-right:2px}
+.ctype,.cuse{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;align-content:flex-start;min-width:0}
+.cuse .lbl{flex:0 0 100%;font-style:normal;color:var(--muted);font-size:12px;margin:0 0 2px}
 
 .dmeta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .dmeta span{background:#ffffff09;border:1px solid var(--line);border-radius:6px;padding:0 9px;font-size:13px;line-height:26px}
@@ -286,7 +287,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .stamp{position:static;display:inline-block;margin:0 0 12px 6px;transform:rotate(-4deg)}
   .cgrid,.dgrid,.rgrid{grid-template-columns:1fr}
   .rail button{font-size:14px;height:36px}
-  .clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:4px}.crow td{display:block;padding:4px 8px;border:0}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
+  .clist,.clist tbody{display:block}.clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:2px}.crow td{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:0}.crow td:first-child,.crow td:last-child{border:0;border-radius:0}.crow td::before{content:attr(data-label);flex:0 0 92px;color:var(--muted);font-size:11px;font-weight:700;padding-top:3px}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
   .vsrow{grid-template-columns:1fr;gap:2px;text-align:left}.vsrow .vsmon:last-child{text-align:left;justify-content:flex-start}
   .unit{padding-right:12px}
   .pno{font-size:32px}
@@ -720,7 +721,7 @@ function bodyHTML(u){
   const title=`<h3 class="utitle">${fmt(u.t)}</h3>`;
   switch(u.k){
     case 'clan':{
-      const rows=u.team.map(x=>'<tr class="crow'+(x.dev?' dev':'')+'"><td><span class="pmon">'+(x.art?'<img src="'+attr(x.art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+x.p+'</span></span>'+(x.dev?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</td><td class="ctype">'+x.t.split('/').map(s=>typeChip(s.trim())).join('')+'</td><td class="cuse"><i class="lbl">Use</i>'+x.u.map(s=>typeChip(s,1)).join('')+'</td></tr>').join('');
+      const rows=u.team.map(x=>'<tr class="crow'+(x.dev?' dev':'')+'"><td data-label="Pokémon do NPC"><span class="pmon">'+(x.art?'<img src="'+attr(x.art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+x.p+'</span></span>'+(x.dev?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</td><td class="ctype" data-label="Tipo">'+x.t.split('/').map(s=>typeChip(s.trim())).join('')+'</td><td class="cuse" data-label="O que usar"><i class="lbl">Use</i>'+x.u.map(s=>typeChip(s,1)).join('')+'</td></tr>').join('');
       return '<div class="chead"><img src="'+attr(u.logo)+'" alt="'+attr('Símbolo do clã '+u.name)+'" loading="lazy"><h3 class="utitle">'+u.name+'</h3></div>'
         +'<div>'+coordHTML(u.coord)+'</div><div class=dmeta><span>Duelo estimado: '+u.min+' min</span></div>'+(u.note?'<p class="cnote">'+fmt(u.note)+'</p>':'')
         +'<div class="table-scroll"><table class="clist"><thead><tr><th>Pokémon do NPC</th><th>Tipo</th><th>O que usar</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
