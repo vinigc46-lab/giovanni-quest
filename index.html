@@ -122,6 +122,17 @@ h1,h2,h3,h4{margin:0}
 .tick input:checked+.box{background:var(--ok);border-color:var(--ok)}
 .tick input:checked+.box::after{content:"";width:6px;height:12px;border:solid #06140d;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .tick input:focus-visible+.box{outline:2px solid var(--tape);outline-offset:2px}
+.prechecklist{display:grid;gap:8px;margin:14px 0 2px}
+.precheck{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:9px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer;font-size:17px;line-height:1.35}
+.precheck:hover{border-color:var(--red2)}
+.precheck input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.precheck input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.precheck input:checked+.box::after{content:"";width:6px;height:12px;border:solid #06140d;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.precheck input:focus-visible+.box{outline:2px solid var(--tape);outline-offset:2px}
+.precheck input:checked~.pretext{color:var(--muted)}
+.pre-group .utitle{padding-right:0}
+.pre-group .ubody>p{max-width:70ch}
+.mnav .btn:disabled{opacity:.55;cursor:not-allowed}
 .ubody{flex:1;min-width:0;padding-top:8px}
 .utitle{font:800 24px/1.1 var(--head);letter-spacing:.02em;margin:0 0 6px;padding-right:34px}
 .ubody p{margin:6px 0;color:#cdd4de}
@@ -676,6 +687,9 @@ phases.forEach(p=>{
   });
 });
 const unitById=Object.fromEntries(units.map(u=>[u.id,u]));
+const preUnits=phases.find(p=>p.id==='pre').units;
+const preDoneCount=()=>preUnits.filter(u=>done.has(u.id)).length;
+const preComplete=()=>preDoneCount()===preUnits.length;
 const unitTitle=u=>strip(u.t||'');
 
 let done=new Set(store.get('done',[]));
@@ -731,13 +745,23 @@ function unitHTML(u,mission){
     <button type="button" class="goto" data-goto="${u.id}" title="Abrir na missão" aria-label="Abrir na missão: ${attr(unitTitle(u))}">↗</button>
   </article>`;
 }
+function prereqHTML(mission){
+  const complete=preComplete();
+  return `<article class="unit pre-group${mission?' mission':''}${complete?' is-done':''}" id="${mission?'m-':'u-'}pre-1" data-id="pre-1">
+    <div class="ubody"><h3 class="utitle">Todos os pré-requisitos</h3><p>Marque cada requisito. A missão continua assim que você concluir os cinco.</p>
+      <div class="prechecklist">${preUnits.map(u=>`<label class="precheck"><input type="checkbox" data-unit="${u.id}" ${done.has(u.id)?'checked':''} aria-label="Concluído: ${attr(unitTitle(u))}"><span class="box" aria-hidden="true"></span><span class="pretext">${fmt(u.t)}</span></label>`).join('')}</div>
+    </div>${mission?'':'<button type="button" class="goto" data-goto="pre-1" title="Abrir na missão" aria-label="Abrir pré-requisitos na missão">↗</button>'}
+  </article>`;
+}
 const calloutsHTML=a=>(a||[]).map(c=>`<div class="callout ${c.c}">${fmt(c.h)}</div>`).join('');
 
 function phaseHTML(p){
   const head=`<header class="phead"><span class="pno">${String(p.no).padStart(2,'0')}</span><h2>${p.title}</h2><span class="pprog" data-pp="${p.id}"></span></header>`;
   const intro=p.intro?`<p class="pintro">${p.intro}</p>`:'';
   let body='';
-  if(p.layout==='clans'){
+  if(p.id==='pre'){
+    body=prereqHTML(false);
+  }else if(p.layout==='clans'){
     const types=[...new Set(p.units.filter(u=>u.k==='clan').flatMap(u=>u.team.flatMap(x=>x.u)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
     body=`${calloutsHTML(p.callouts)}
       <div class="tfilter" role="group" aria-label="Filtrar clãs por tipo"><span class="tlabel">Qual clã eu derroto com…</span>${types.map(t=>`<button type="button" class="tbtn" data-type="${t}" aria-pressed="false" style="--tc:${TYPE_COLOR[t]||'#8794a6'}">${t}</button>`).join('')}</div>
@@ -771,17 +795,22 @@ function renderAll(){
 
 /* ===================== missão ===================== */
 function renderMission(){
+  if(cur>=preUnits.length&&!preComplete()){cur=0;store.set('cur',cur)}
   const u=units[cur],p=u.phase;
+  const inPrereqs=cur<preUnits.length;
   const enteringMewtwo=u.t==='2ª batalha: Mewtwo'&&(lastRenderedMissionId!==u.id||!lastViewWasMission);
   if(enteringMewtwo)triggerMewtwoEffect();
   lastRenderedMissionId=u.id;lastViewWasMission=true;
-  $('#stage').innerHTML=`<div class="mhead"><span class="mphase">${p.no}. ${p.title}</span><span class="mcount">Etapa ${cur+1} de ${units.length}</span></div>${unitHTML(u,true)}`;
-  const nx=units[cur+1];
-  $('#later').innerHTML=nx?`Depois: <b>${fmt(strip(nx.t))}</b>`:'Esta é a última etapa.';
+  const shownStep=inPrereqs?1:cur-3;
+  const shownTotal=units.length-(preUnits.length-1);
+  $('#stage').innerHTML=`<div class="mhead"><span class="mphase">${p.no}. ${p.title}</span><span class="mcount">Etapa ${shownStep} de ${shownTotal}</span></div>${inPrereqs?prereqHTML(true):unitHTML(u,true)}`;
+  const nx=inPrereqs?units[preUnits.length]:units[cur+1];
+  $('#later').innerHTML=inPrereqs&&!preComplete()?`Depois: conclua os <b>${preUnits.length} pré-requisitos</b> para começar a investigação.`:nx?`Depois: <b>${fmt(strip(nx.t))}</b>`:'Esta é a última etapa.';
   refresh();
 }
-function go(i){cur=Math.max(0,Math.min(units.length-1,i));store.set('cur',cur);renderMission();window.scrollTo({top:0})}
+function go(i){const target=Math.max(0,Math.min(units.length-1,i));cur=target<preUnits.length?0:(!preComplete()&&target>=preUnits.length?0:target);store.set('cur',cur);renderMission();window.scrollTo({top:0})}
 function completeAndNext(){
+  if(cur<preUnits.length){if(preComplete())go(preUnits.length);return}
   const u=units[cur];
   if(!done.has(u.id))setDone(u.id,true);
   if(cur<units.length-1)go(cur+1);else{toast('Última etapa concluída. Caso encerrado.');setView('cover')}
@@ -790,7 +819,8 @@ function completeAndNext(){
 /* ===================== estado e atualização ===================== */
 function setDone(id,v){v?done.add(id):done.delete(id);store.set('done',[...done]);refresh()}
 function refresh(){
-  $$('.unit').forEach(el=>{const d=done.has(el.dataset.id);el.classList.toggle('is-done',d);const cb=$('input[data-unit]',el);if(cb)cb.checked=d});
+  $$('.unit:not(.pre-group)').forEach(el=>{const d=done.has(el.dataset.id);el.classList.toggle('is-done',d);const cb=$('input[data-unit]',el);if(cb)cb.checked=d});
+  $$('.pre-group').forEach(el=>{el.classList.toggle('is-done',preComplete());$$('input[data-unit]',el).forEach(cb=>cb.checked=done.has(cb.dataset.unit))});
   const total=units.length,dn=units.filter(u=>done.has(u.id)).length,pct=Math.round(dn/total*100);
   $('#gpct').textContent=pct+'%';$('#gcount').textContent=`${dn} de ${total} etapas`;
   $('#gbar').style.width=pct+'%';$('#gmini').style.width=pct+'%';
@@ -809,10 +839,12 @@ function refresh(){
   const main=$('#ctaMain');
   main.textContent=dn===0?'Começar a missão':(i<0?'Rever a missão':'Continuar de onde parei');
   $('#nextup').innerHTML=i<0?'Todas as etapas estão concluídas.':`Próxima etapa: <b>${fmt(strip(units[i].t))}</b>`;
-  const d=done.has(units[cur].id);
-  $('#mDone').textContent=d?'Próxima →':'Feita, próxima →';
-  $('#mSkip').hidden=d;
-  $('#mPrev').disabled=cur===0;$('#mPrev').style.opacity=cur===0?.4:1;
+  const inPrereqs=cur<preUnits.length;
+  const d=inPrereqs?preComplete():done.has(units[cur].id);
+  $('#mDone').textContent=inPrereqs?(d?'Continuar →':`Pré-requisitos ${preDoneCount()}/${preUnits.length}`):(d?'Próxima →':'Feita, próxima →');
+  $('#mDone').disabled=inPrereqs&&!d;
+  $('#mSkip').hidden=inPrereqs||d;
+  $('#mPrev').disabled=inPrereqs;$('#mPrev').style.opacity=inPrereqs?.4:1;
 }
 
 /* ===================== modos ===================== */
@@ -824,7 +856,7 @@ function setView(v,scroll){
   if(v==='mission')renderMission();
   if(scroll!==false)window.scrollTo({top:0});
 }
-function openUnit(id){cur=units.findIndex(u=>u.id===id);if(cur<0)cur=0;store.set('cur',cur);setView('mission')}
+function openUnit(id){const target=units.findIndex(u=>u.id===id);cur=target<0||target<preUnits.length?0:(!preComplete()?0:target);store.set('cur',cur);setView('mission')}
 function openPhase(pid){
   const list=units.filter(u=>u.phase.id===pid);
   const i=firstUndone(list);
@@ -927,7 +959,7 @@ document.addEventListener('click',e=>{
   const tab=t.closest('[data-view]');if(tab){e.preventDefault();setView(tab.dataset.view);return}
   const bl=t.closest('[data-view-link]');if(bl){e.preventDefault();setView(bl.dataset.viewLink)}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-unit]'))setDone(t.dataset.unit,t.checked)});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-unit]')){setDone(t.dataset.unit,t.checked);if(view==='mission'&&cur<preUnits.length&&preComplete())go(preUnits.length)}});
 document.addEventListener('mouseover',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term!==tipFor)showTip(term)});
 document.addEventListener('mouseout',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term===tipFor&&!term.contains(e.relatedTarget))hideTip()});
 document.addEventListener('focusin',e=>{const term=e.target.closest&&e.target.closest('.term');if(term)showTip(term);else if(tipFor)hideTip()});
@@ -1019,3 +1051,4 @@ refresh();
 </script>
 </body>
 </html>
+
