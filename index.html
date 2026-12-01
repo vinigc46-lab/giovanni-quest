@@ -175,10 +175,11 @@ mark{background:var(--tape);color:#1a1405;border-radius:3px;padding:0 2px}
 .waves{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .waves span{background:#ffffff09;border:1px solid var(--line2);border-radius:6px;padding:0 9px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
 
-.tchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:5px;padding:0 7px;font-size:12px;line-height:20px;white-space:nowrap;background:#ffffff08}
-.tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,#8794a6)}
+.tchip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:25px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;white-space:nowrap;background:#ffffff08}
+.tchip img,.tbtn .type-icon{display:block;width:46px;height:16px;object-fit:contain;image-rendering:pixelated}
+.tchip .type-label{font-size:12px;line-height:18px}
 .tchip.hit{background:var(--tc);border-color:var(--tc);color:#0a0f15;font-weight:700}
-.tchip.hit::before{background:#0a0f15}
+.tchip.hit img{filter:drop-shadow(0 0 2px #fff8)}
 
 /* ---------- guia completo ---------- */
 .full-wrap{padding:30px 0 80px}
@@ -201,11 +202,10 @@ mark{background:var(--tape);color:#1a1405;border-radius:3px;padding:0 2px}
 
 .tfilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
 .tlabel{font-weight:600;margin-right:6px}
-.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600}
-.tbtn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:8px;min-width:66px;min-height:40px;padding:5px 9px;font-size:13px;font-weight:600}
+.tbtn .type-label{font-size:13px;line-height:20px}
 .tbtn:hover{border-color:#4a5d78}
 .tbtn[aria-pressed="true"]{background:var(--tc);border-color:var(--tc);color:#0a0f15}
-.tbtn[aria-pressed="true"]::before{background:#0a0f15}
 .tsum{margin:6px 0 0;color:var(--muted);font-size:14px;min-height:24px}
 .tsum b{color:var(--text)}
 .k-clan.dim{opacity:.35}
@@ -535,6 +535,7 @@ const WIKI='https://wiki.pokexgames.com/images/';
 const im=(f,alt,cap)=>({src:IMG+f,alt,cap:cap||alt});
 
 const TYPE_COLOR={Fogo:'#f0803c',Água:'#4c9be8',Planta:'#5cbf62',Elétrico:'#f4d03f',Gelo:'#7fd8e0',Lutador:'#c9573f',Veneno:'#a35ec9',Terra:'#c9a56a',Voador:'#8fa8f0',Psíquico:'#f06a9b',Inseto:'#9dbd3a',Pedra:'#b5a36a',Fantasma:'#7a65b0',Dragão:'#5b6be0',Sombrio:'#8a766b',Metal:'#9fb1c1',Fada:'#f0a1d0'};
+const TYPE_ICON={Inseto:'Bug.png',Sombrio:'Dark.png',Lutador:'Fighting.png',Fogo:'Fire.png',Voador:'Flying.png',Fantasma:'Ghost.png',Planta:'Grass.png',Terra:'Ground.png',Gelo:'Ice.png',Normal:'Normal.png',Veneno:'Poison.png',Psíquico:'Psychic.png',Pedra:'Rock.png',Metal:'Steel.png'};
 
 const GLOSS={
   device:['Device','Marcação do guia em um Pokémon do NPC. O significado exato no jogo ainda precisa de confirmação.'],
@@ -710,7 +711,8 @@ let activeType='';
 let activeFloor=1;
 
 /* ===================== renderização ===================== */
-const typeChip=(t,counter)=>`<span class="tchip" style="--tc:${TYPE_COLOR[t]||'#8794a6'}"${counter?' data-use="1"':''}>${t}</span>`;
+const typeVisualHTML=t=>TYPE_ICON[t]?`<img class="type-icon" src="${IMG}elementos/${TYPE_ICON[t]}" alt="" loading="lazy" decoding="async">`:`<span class="type-label">${t}</span>`;
+const typeChip=(t,counter)=>`<span class="tchip" data-type="${attr(t)}" title="${attr(t)}" aria-label="${attr(t)}" style="--tc:${TYPE_COLOR[t]||'#8794a6'}"${counter?' data-use="1"':''}>${typeVisualHTML(t)}</span>`;
 const thumbsHTML=imgs=>imgs&&imgs.length?`<div class="thumbs">${imgs.map(i=>`<button type="button" class="thumb" data-src="${attr(i.src)}" data-alt="${attr(i.alt)}" data-cap="${attr(i.cap)}"><img src="${attr(i.src)}" alt="${attr(i.alt)}" loading="lazy" onerror="this.closest('.thumb').classList.add('broken');this.closest('.thumb').insertAdjacentText('afterbegin','Imagem não encontrada')"><span>${i.cap}</span></button>`).join('')}</div>`:'';
 const pokemonMarkHTML=name=>{const art=POKE_ART[name];return '<span class="pokemon-mark">'+(art?'<img class="poke-icon" src="'+attr(art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+name+'</span></span>'};
 const monsHTML=list=>'<ol class="mons">'+list.map(n=>{const d=n.endsWith('*');const name=d?n.slice(0,-1):n;return '<li class="mon'+(d?' dev':'')+'">'+pokemonMarkHTML(name)+(d?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</li>'}).join('')+'</ol>';
@@ -768,7 +770,7 @@ function phaseHTML(p){
   }else if(p.layout==='clans'){
     const types=[...new Set(p.units.filter(u=>u.k==='clan').flatMap(u=>u.team.flatMap(x=>x.u)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
     body=`${calloutsHTML(p.callouts)}
-      <div class="tfilter" role="group" aria-label="Filtrar clãs por tipo"><span class="tlabel">Qual clã eu derroto com…</span>${types.map(t=>`<button type="button" class="tbtn" data-type="${t}" aria-pressed="false" style="--tc:${TYPE_COLOR[t]||'#8794a6'}">${t}</button>`).join('')}</div>
+      <div class="tfilter" role="group" aria-label="Filtrar clãs por tipo"><span class="tlabel">Qual clã eu derroto com…</span>${types.map(t=>`<button type="button" class="tbtn" data-type="${attr(t)}" aria-label="${attr(t)}" title="${attr(t)}" aria-pressed="false" style="--tc:${TYPE_COLOR[t]||'#8794a6'}">${typeVisualHTML(t)}</button>`).join('')}</div>
       <p class="tsum" id="tsum" aria-live="polite"></p>
       <div class="cgrid">${p.units.filter(u=>u.k==='clan').map(u=>unitHTML(u)).join('')}</div>
       <div class="flow">${p.units.filter(u=>u.k!=='clan').map(u=>unitHTML(u)).join('')}</div>`;
@@ -874,9 +876,9 @@ function applyType(){
   const names=[];
   $$('#content .k-clan').forEach(el=>{
     const chips=$$('.cuse .tchip',el);
-    const has=!activeType||chips.some(c=>c.textContent===activeType);
+    const has=!activeType||chips.some(c=>c.dataset.type===activeType);
     el.classList.toggle('dim',!!activeType&&!has);
-    chips.forEach(c=>c.classList.toggle('hit',!!activeType&&c.textContent===activeType));
+    chips.forEach(c=>c.classList.toggle('hit',!!activeType&&c.dataset.type===activeType));
     if(activeType&&has)names.push(unitById[el.dataset.id].name);
   });
   const s=$('#tsum');
