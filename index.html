@@ -625,7 +625,7 @@ const phases=[
     teams:[{n:'Butch',l:['Shiny Mega Metagross','Mega Aggron','Mega Blastoise','Shiny Mega Camerupt','Shiny Shuckle','Shiny Mega Blaziken']},{n:'Cassidy',l:['Shiny Salamence','Houndoom','Shiny Granbull','Shiny Mega Sceptile','Shiny Mega Sableye','Shiny Tentacruel']}]},
   {f:1,t:'Pegue os cartões da sala do guarda',text:'Acesse a sala à esquerda, use o pé de cabra no guardinha e pegue os dois cartões de acesso marcados no mapa.',imgs:[im('map-quartel-1-guarda.png','Mapa do primeiro andar com local do guarda e dos cartões','1º andar, sala do guarda e cartões')]},
   {f:1,t:'Jessie, James, Meowth e o cozinheiro',text:'Vá totalmente para a direita. Interaja com o cozinheiro, Jessie, James e Meowth; eles deixam cartões de acesso. Há mais um cartão no caminho.',imgs:[im('map-jessie-james.png','Mapa do caminho até Jessie, James e Meowth','1º andar, caminho até Jessie, James e Meowth')],
-    teams:[{n:'Jessie',l:['Shiny Mega Eelektross','Shiny Mega Ampharos','Wobbuffet','Mega Golden Steelix','Shiny Mega Lucario','Shiny Arbok']},{n:'James',l:['Mega Gyarados','Shiny Electivire','Shiny Mega Victreebel','Shiny Weezing','Shiny Tangrowth','Shiny Mega Dragonite']},{n:'Meowth',l:[],tbc:'Meowth consta como 1 Pokémon; não há equipe para listar.'}]},
+    teams:[{n:'Jessie',l:['Shiny Mega Eelektross','Shiny Mega Ampharos','Wobbuffet','Mega Golden Steelix','Shiny Mega Lucario','Shiny Arbok']},{n:'James',l:['Mega Gyarados','Shiny Electivire','Shiny Mega Victreebel','Shiny Weezing','Shiny Tangrowth','Shiny Mega Dragonite']}]},
   {f:1,t:'Resgate as 21 Dark Balls no alojamento',text:'Vá ao alojamento. Pegue o cartão de acesso no caminho e resgate as **21 Dark Balls**. Algumas estão protegidas por NPCs adormecidos, marcados por pontos vermelhos; pode ser necessário acordá-los.',imgs:[im('map-alojamento-dark-balls.png','Mapa do alojamento das Dark Balls','1º andar, alojamento')]},
   {f:1,t:'Libere o checkpoint do 1º andar',text:'Feitas as missões, clique no painel da área marcada para liberar checkpoint e acesso ao 2º andar. A vida é restaurada nesta etapa.',imgs:[im('map-checkpoint-1andar.png','Mapa da rota até o painel e checkpoint do primeiro andar','1º andar, caminho do painel de checkpoint')]},
   {f:2,t:'Abra o portão',text:'Vá até o canto à direita, na área marcada, e derrote os dois NPCs que impedem a abertura do portão.',imgs:[im('map-2andar-portao.png','Mapa da rota até o portão do segundo andar','2º andar, portão')]},
@@ -781,7 +781,7 @@ function phaseHTML(p){
     body=`${calloutsHTML(p.callouts)}<div class="floors" id="floors"><div class="ftabs" role="tablist" aria-label="Andares do quartel">${tabs}</div>${panels}</div>`;
   }else if(p.layout==='rewards'){
     body=`<div class="rgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>
-      <div class="info"><h3>Total de experiência <span class="tbc">a confirmar</span></h3><p>Total informado: <b>120.000.000 de EXP</b>. Para EXP 600+, há ainda <b>20.000.000 de Improved EXP</b>. A recompensa final do Mewtwo lista <b>40.000.000 de EXP</b>.</p></div>`;
+      <div class="info"><h3>Total de experiência <span class="tbc">a confirmar</span></h3><p>Total informado: <b>120.000.000 de EXP</b>. Para EXP 600+, há ainda <b>20.000.000 de Improved EXP</b>.</p></div>`;
   }else{
     body=`${calloutsHTML(p.callouts)}<div class="flow">${p.units.map(u=>unitHTML(u)).join('')}</div>`;
   }
