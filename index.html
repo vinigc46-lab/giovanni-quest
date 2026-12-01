@@ -338,7 +338,7 @@ body.cover-arrival #view-cover .board{animation:cover-rise-in .75s ease-out .32s
   </div>
   <div class="gmini" aria-hidden="true"><i id="gmini"></i></div>
 </header>
-<audio id="bgMusic" src="guia-quest-giovanni-assets/team-rocket-lofi.mp3" loop autoplay preload="auto" hidden></audio>
+<audio id="bgMusic" src="guia-quest-giovanni-assets/team-rocket-lofi.mp3" autoplay preload="auto" hidden></audio>
 <audio id="mewtwoSfx" src="guia-quest-giovanni-assets/mewtwo-voice-effect.mp3" preload="auto" hidden></audio>
 <div class="psychic-effect" id="psychicEffect" aria-hidden="true" hidden><img id="psychicImage" alt=""></div>
 
@@ -1009,7 +1009,17 @@ document.addEventListener('keydown',e=>{
 });
 
 const bgMusic=$('#bgMusic'),musicToggle=$('#musicToggle'),musicLabel=$('#musicLabel'),musicVolume=$('#musicVolume');
+const MUSIC_TRACKS=[
+  'guia-quest-giovanni-assets/team-rocket-lofi.mp3',
+  'guia-quest-giovanni-assets/Team_Rocket_Hideout_1.25x.mp3'
+];
+let musicTrackIndex=0;
 bgMusic.volume=Number(musicVolume.value);
+bgMusic.addEventListener('ended',async()=>{
+  musicTrackIndex=(musicTrackIndex+1)%MUSIC_TRACKS.length;
+  bgMusic.src=MUSIC_TRACKS[musicTrackIndex];
+  try{await bgMusic.play()}catch(e){syncMusicControl()}
+});
 function syncMusicControl(){
   const playing=!bgMusic.paused&&!bgMusic.ended;
   musicToggle.setAttribute('aria-pressed',String(playing));
