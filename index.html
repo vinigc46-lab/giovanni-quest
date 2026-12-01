@@ -621,7 +621,7 @@ const phases=[
   {f:2,t:'Destrua as bancadas de armas',text:'Coloque as bombas nas áreas destacadas para destruir as bancadas de armas. Cada explosão invoca um Pokémon; espere ele se curar ([[selfar]]). Algumas mesas funcionam como paredes.',imgs:[im('map-bombas-2andar.png','Mapa da rota para posicionar as bombas no segundo andar','2º andar, rota das bombas')]},
   {f:2,t:'Mecha Rhyperior e 65 Rockets',text:'Use as três bombas restantes para destruir a porta. Suba no Mecha Rhyperior e derrote **65 Rockets** para concluir o andar e liberar checkpoint.'},
   ...['Volcanic','Orebound','Wingeon','Psycraft','Naturia','Malefic','Seavell','Raibolt','Gardestrike','Ironhard'].map(c=>({f:3,t:'Laboratório do clã '+c,min:25,text:'Dungeon de **25 minutos**, com **1 Pokémon** permitido.'})),
-  {f:3,t:'Desça ao 4º andar',text:'Depois de concluir todos os laboratórios, vá ao canto inferior direito do mapa e desça.'},
+  {f:3,id:'quartel-25',t:'Desça ao 4º andar',text:'Depois de concluir todos os laboratórios, vá ao canto inferior direito do mapa e desça.'},
   {f:4,id:'exec-petrel',k:'boss',t:'Petrel',min:10,team:['Shiny Magmortar','Shiny Mega Alakazam*','Shiny Mega Scolipede','Shiny Mega Manectric','Shiny Mega Staraptor','Shiny Mega Lucario Z'],imgs:[im('npc-interface-petrel.png','Interface de duelo contra Petrel','Interface do NPC, Petrel')]},
   {f:4,id:'exec-ariana',k:'boss',t:'Ariana',min:10,team:['Shiny Mega Gardevoir','Shiny Milotic','Shiny Mega Delphox','Shiny Mega Lopunny','Shiny Mega Meowstic','Red Mega Gyarados*'],imgs:[im('npc-interface-ariana.png','Interface de duelo contra Ariana','Interface do NPC, Ariana')]},
   {f:4,id:'exec-proton',k:'boss',t:'Proton',min:10,team:['Shiny Mega Aggron','Shiny Mega Swampert','Shiny Slaking','Shiny Mega Pidgeot','Shiny Mega Scrafty*','Shiny Mega Raichu Y'],imgs:[im('npc-interface-proton.png','Interface de duelo contra Proton','Interface do NPC, Proton')]},
@@ -663,7 +663,7 @@ const fmt=s=>String(s)
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/@\(([^)]+)\)/g,'$1').replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g,'$1');
 
 /* ===================== modelo ===================== */
-const quartel=phases.find(p=>p.id==='quartel');for(let f=1;f<=4;f++){const at=quartel.units.reduce((n,u,i)=>u.f===f?i+1:n,0);quartel.units.splice(at,0,{f:f,k:'floor',id:'floor-'+f,t:'Concluir '+f+'º andar',text:f===4?'Marque ao derrotar os executivos e abrir o caminho até Giovanni.':'Marque ao concluir todas as tarefas deste andar e liberar o próximo.'})}
+const quartel=phases.find(p=>p.id==='quartel');for(let f=1;f<=4;f++){const at=f===3?quartel.units.findIndex(u=>u.f===3&&u.t==='Desça ao 4º andar'):quartel.units.reduce((n,u,i)=>u.f===f?i+1:n,0);quartel.units.splice(at,0,{f:f,k:'floor',id:'floor-'+f,t:'Concluir '+f+'º andar',text:f===4?'Marque ao derrotar os executivos e abrir o caminho até Giovanni.':'Marque ao concluir todas as tarefas deste andar e liberar o próximo.'})}
 const units=[];
 phases.forEach(p=>{
   p.units.forEach((u,i)=>{
