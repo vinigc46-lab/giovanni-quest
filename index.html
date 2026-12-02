@@ -133,6 +133,10 @@ h1,h2,h3,h4{margin:0}
 .pre-group .utitle{padding-right:0}
 .pre-group .ubody>p{max-width:70ch}
 .mnav .btn:disabled{opacity:.55;cursor:not-allowed}
+.objective-topics{display:grid;gap:10px;margin-top:10px}
+.objective-topic{border:1px solid var(--line);border-radius:8px;background:#000;padding:18px 22px}
+.objective-topic h3{font:800 24px/1.1 var(--head);letter-spacing:.02em;margin:0 30px 6px 0}
+.objective-topic p{margin:0;color:#cdd4de}
 .ubody{flex:1;min-width:0;padding-top:8px}
 .utitle{font:800 24px/1.1 var(--head);letter-spacing:.02em;margin:0 0 6px;padding-right:34px}
 .ubody p{margin:6px 0;color:#cdd4de}
@@ -609,7 +613,8 @@ const phases=[
   {t:'Volte a Goldenrod',text:'Após a cutscene entre Mewtwo e Giovanni, fale com Celebi para voltar a Goldenrod e siga à delegacia.'}
 ]},
 {id:'operacao',no:8,title:'Operação Giovanni',intro:'Você terá três objetivos no esconderijo.',units:[
-  {t:'Objetivo 1: achar a entrada do quartel-general',text:'Encontre a entrada do quartel-general da Equipe Rocket: @(2569, 30339, 9). Vista a roupa da Equipe Rocket para conseguir entrar.'},
+  {t:'Objetivo 1: achar a entrada do quartel-general',text:'Encontre a entrada do quartel-general da Equipe Rocket: @(2569, 30339, 9). Vista a roupa da Equipe Rocket para conseguir entrar.'}
+],topics:[
   {t:'Objetivo 2: sabotar o esconderijo',text:'Destrua tudo que possa ser usado como arma contra a polícia.'},
   {t:'Objetivo 3: localizar os executivos e Giovanni',text:'Descubra onde estão os executivos e o próprio Giovanni, para que a polícia possa ir direto atrás deles.'}
 ]},
@@ -759,6 +764,7 @@ function prereqHTML(mission){
   </article>`;
 }
 const calloutsHTML=a=>(a||[]).map(c=>`<div class="callout ${c.c}">${fmt(c.h)}</div>`).join('');
+const topicsHTML=a=>!a||!a.length?'':'<div class="objective-topics" aria-label="Outros objetivos">'+a.map(x=>'<article class="objective-topic"><h3>'+fmt(x.t)+'</h3><p>'+fmt(x.text)+'</p></article>').join('')+'</div>';
 
 function phaseHTML(p){
   const head=`<header class="phead"><span class="pno">${String(p.no).padStart(2,'0')}</span><h2>${p.title}</h2><span class="pprog" data-pp="${p.id}"></span></header>`;
@@ -784,7 +790,7 @@ function phaseHTML(p){
     body=`<div class="rgrid">${p.units.map(u=>unitHTML(u)).join('')}</div>
       <div class="info"><h3>Total de experiência <span class="tbc">a confirmar</span></h3><p>Total informado: <b>120.000.000 de EXP</b>. Para EXP 600+, há ainda <b>20.000.000 de Improved EXP</b>.</p></div>`;
   }else{
-    body=`${calloutsHTML(p.callouts)}<div class="flow">${p.units.map(u=>unitHTML(u)).join('')}</div>`;
+    body=`${calloutsHTML(p.callouts)}<div class="flow">${p.units.map(u=>unitHTML(u)).join('')}</div>${topicsHTML(p.topics)}`;
   }
   return `<section class="phase" id="phase-${p.id}" data-phase="${p.id}">${head}${intro}${body}</section>`;
 }
@@ -797,6 +803,7 @@ function renderAll(){
   $('#railMission').innerHTML=railHTML();
   $('#sgrid').innerHTML=SUSPECTS.map(([n,id])=>`<div class="sus" data-sus="${id}"><img src="${IMG}rocket-r-symbol.webp" alt="" onerror="this.style.display='none'"><span class="nm">${n}</span><small>em aberto</small></div>`).join('');
   $$('#content .unit').forEach(el=>{const u=unitById[el.dataset.id];el.dataset.s=norm(el.textContent+' '+u.phase.title)});
+  $$('#content .objective-topic').forEach(el=>{el.dataset.s=norm(el.textContent+' Operação Giovanni')});
 }
 
 /* ===================== missão ===================== */
@@ -809,7 +816,7 @@ function renderMission(){
   lastRenderedMissionId=u.id;lastViewWasMission=true;
   const shownStep=inPrereqs?1:cur-3;
   const shownTotal=units.length-(preUnits.length-1);
-  $('#stage').innerHTML=`<div class="mhead"><span class="mphase">${p.no}. ${p.title}</span><span class="mcount">Etapa ${shownStep} de ${shownTotal}</span></div>${inPrereqs?prereqHTML(true):unitHTML(u,true)}`;
+  $('#stage').innerHTML=`<div class="mhead"><span class="mphase">${p.no}. ${p.title}</span><span class="mcount">Etapa ${shownStep} de ${shownTotal}</span></div>${inPrereqs?prereqHTML(true):unitHTML(u,true)}${!inPrereqs?topicsHTML(p.topics):''}`;
   const nx=inPrereqs?units[preUnits.length]:units[cur+1];
   $('#later').innerHTML=inPrereqs&&!preComplete()?`Depois: conclua os <b>${preUnits.length} pré-requisitos</b> para começar a investigação.`:nx?`Depois: <b>${fmt(strip(nx.t))}</b>`:'Esta é a última etapa.';
   refresh();
@@ -965,7 +972,7 @@ document.addEventListener('click',e=>{
   const tab=t.closest('[data-view]');if(tab){e.preventDefault();setView(tab.dataset.view);return}
   const bl=t.closest('[data-view-link]');if(bl){e.preventDefault();setView(bl.dataset.viewLink)}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-unit]')){setDone(t.dataset.unit,t.checked);if(view==='mission'&&cur<preUnits.length&&preComplete())go(preUnits.length)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-unit]')){setDone(t.dataset.unit,t.checked);if(view==='mission'&&cur<preUnits.length&&preComplete()){go(preUnits.length);return}if(t.dataset.unit==='operacao-1'&&t.checked){if(view==='mission'){const next=units.findIndex(u=>u.phase.id==='quartel');if(next>=0)go(next)}else{$('#phase-quartel')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}}});
 document.addEventListener('mouseover',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term!==tipFor)showTip(term)});
 document.addEventListener('mouseout',e=>{const term=e.target.closest&&e.target.closest('.term');if(term&&term===tipFor&&!term.contains(e.relatedTarget))hideTip()});
 document.addEventListener('focusin',e=>{const term=e.target.closest&&e.target.closest('.term');if(term)showTip(term);else if(tipFor)hideTip()});
