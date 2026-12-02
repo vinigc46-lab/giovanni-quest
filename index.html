@@ -627,7 +627,7 @@ const phases=[
   4:{title:'4º andar: executivos Rocket',callouts:[{c:'',h:'**Bônus recomendados:** comida de ataque como Mc Blaziken; Salac Berry Cake; talentos de Signos “Instinto Agressivo” e “Bastião de Ferro”. Na dificuldade [[extremo|Extrema]], também é recomendado o talento principal “Desafiante de NPC”.'}]}
  },units:[
   {f:1,t:'Entre no quartel-general',min:70,text:'Com a roupa da Equipe Rocket, entre pelo @(2569, 30339, 9) e comece pelo 1º andar.'},
-  {f:1,t:'Derrote Butch e Cassidy',text:'Depois da vitória, pegue o pé de cabra sobre a caixa indicada pelo quadrado menor no mapa.',imgs:[im('map-quartel-1-pe-de-cabra.png','Mapa do primeiro andar com local do pé de cabra','1º andar, pé de cabra')],
+  {f:1,t:'Derrote Butch e Cassidy',beforeBattle:{title:'Antes da batalha',text:'Vá até @(8049, 29468, 6) e deixe o guarda detectar você. Depois disso, você poderá enfrentar Butch e Cassidy.'},text:'Depois da vitória, pegue o pé de cabra sobre a caixa indicada pelo quadrado menor no mapa.',imgs:[im('map-quartel-1-pe-de-cabra.png','Mapa do primeiro andar com local do pé de cabra','1º andar, pé de cabra')],
     teams:[{n:'Butch',l:['Shiny Mega Metagross','Mega Aggron','Mega Blastoise','Shiny Mega Camerupt','Shiny Shuckle','Shiny Mega Blaziken']},{n:'Cassidy',l:['Shiny Salamence','Houndoom','Shiny Granbull','Shiny Mega Sceptile','Shiny Mega Sableye','Shiny Tentacruel']}]},
   {f:1,t:'Pegue os cartões da sala do guarda',text:'Acesse a sala à esquerda, use o pé de cabra no guardinha e pegue os dois cartões de acesso marcados no mapa.',imgs:[im('map-quartel-1-guarda.png','Mapa do primeiro andar com local do guarda e dos cartões','1º andar, sala do guarda e cartões')]},
   {f:1,t:'Jessie, James, Meowth e o cozinheiro',text:'Vá totalmente para a direita. Interaja com o cozinheiro, Jessie, James e Meowth; eles deixam cartões de acesso. Há mais um cartão no caminho.',imgs:[im('map-jessie-james.png','Mapa do caminho até Jessie, James e Meowth','1º andar, caminho até Jessie, James e Meowth')],
@@ -744,7 +744,7 @@ case 'duel':
     case 'reward':
       return `${title}${u.text?`<p>${fmt(u.text)}</p>`:''}<ul>${u.items.map(i=>`<li>${fmt(i)}</li>`).join('')}</ul>`;
     default:
-      return `${title}${u.text?`<p>${fmt(u.text)}</p>`:''}${u.waves?`<p>${u.wavesLabel}</p><div class="waves">${u.waves.map(w=>`<span>${w}</span>`).join('')}</div>`:''}${teamsHTML(u.teams)}${thumbsHTML(u.imgs)}`;
+      return `${title}${u.beforeBattle?`<div class="callout red"><b>${fmt(u.beforeBattle.title)}</b><p>${fmt(u.beforeBattle.text)}</p></div>`:''}${u.text?`<p>${fmt(u.text)}</p>`:''}${u.waves?`<p>${u.wavesLabel}</p><div class="waves">${u.waves.map(w=>`<span>${w}</span>`).join('')}</div>`:''}${teamsHTML(u.teams)}${thumbsHTML(u.imgs)}`;
   }
 }
 function unitHTML(u,mission){
