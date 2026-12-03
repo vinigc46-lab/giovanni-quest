@@ -119,6 +119,7 @@ h1,h2,h3,h4{margin:0}
 .tick{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;position:relative}
 .tick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .box{width:26px;height:26px;border-radius:7px;border:2px solid #5a6b82;background:#0d131b;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.capture-effect{position:absolute;z-index:80;width:144px;height:144px;object-fit:contain;pointer-events:none;user-select:none}
 .tick input:checked+.box{background:var(--ok);border-color:var(--ok)}
 .tick input:checked+.box::after{content:"";width:6px;height:12px;border:solid #06140d;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .tick input:focus-visible+.box{outline:2px solid var(--tape);outline-offset:2px}
@@ -841,7 +842,19 @@ function completeAndNext(){
 }
 
 /* ===================== estado e atualização ===================== */
-function setDone(id,v){v?done.add(id):done.delete(id);store.set('done',[...done]);refresh()}
+const captureGifPreload=new Image();captureGifPreload.src='brilho-captura.gif';
+function showCaptureEffect(id){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const input=[...document.querySelectorAll('input[data-unit]')].find(el=>el.dataset.unit===id&&el.getClientRects().length);
+  const marker=input?.nextElementSibling;if(!marker)return;
+  const rect=marker.getBoundingClientRect(),size=144;
+  const left=Math.max(window.scrollX,Math.min(window.scrollX+window.innerWidth-size,window.scrollX+rect.left+rect.width/2-size/2));
+  const top=Math.max(window.scrollY,Math.min(window.scrollY+window.innerHeight-size,window.scrollY+rect.top+rect.height/2-size/2));
+  const img=new Image();img.className='capture-effect';img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
+  img.style.left=left+'px';img.style.top=top+'px';img.src='brilho-captura.gif?'+Date.now();document.body.appendChild(img);
+  window.setTimeout(()=>img.remove(),1200);
+}
+function setDone(id,v){if(v&&!done.has(id))showCaptureEffect(id);v?done.add(id):done.delete(id);store.set('done',[...done]);refresh()}
 function refresh(){
   $$('.unit:not(.pre-group)').forEach(el=>{const d=done.has(el.dataset.id);el.classList.toggle('is-done',d);const cb=$('input[data-unit]',el);if(cb)cb.checked=d});
   $$('.pre-group').forEach(el=>{el.classList.toggle('is-done',preComplete());$$('input[data-unit]',el).forEach(cb=>cb.checked=done.has(cb.dataset.unit))});
