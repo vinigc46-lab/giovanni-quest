@@ -126,11 +126,13 @@ h1,h2,h3,h4{margin:0}
 .prechecklist{display:grid;gap:8px;margin:14px 0 2px}
 .precheck{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:9px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer;font-size:17px;line-height:1.35}
 .precheck:hover{border-color:var(--red2)}
-.precheck input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.precheck input{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;opacity:0;margin:0;cursor:pointer}
 .precheck input:checked+.box{background:var(--ok);border-color:var(--ok)}
 .precheck input:checked+.box::after{content:"";width:6px;height:12px;border:solid #06140d;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .precheck input:focus-visible+.box{outline:2px solid var(--tape);outline-offset:2px}
 .precheck input:checked~.pretext{color:var(--muted)}
+.prelink{position:relative;z-index:2;color:inherit;text-decoration-color:var(--red2);text-underline-offset:3px}
+.prelink:hover{color:#fff}
 .pre-group .utitle{padding-right:0}
 .pre-group .ubody>p{max-width:70ch}
 .mnav .btn:disabled{opacity:.55;cursor:not-allowed}
@@ -559,10 +561,10 @@ const m=(p,t,u,dev)=>({p,t,u,dev:!!dev,art:POKE_ART[p]});
 const phases=[
 {id:'pre',no:1,title:'Pré-requisitos',intro:'Conclua tudo isto antes de procurar Looker.',units:[
   {t:'Nível 500 ou superior'},
-  {t:'Johto Pokémon League concluída'},
-  {t:'The Time Traveler Quest concluída'},
-  {t:'Mewtwo Main Quest concluída'},
-  {t:'Rival’s Path: Silver’s Journey concluída'}
+  {t:'Johto Pokémon League concluída',link:'https://wiki.pokexgames.com/index.php/Johto_Pok%C3%A9mon_League'},
+  {t:'The Time Traveler Quest concluída',link:'https://wiki.pokexgames.com/index.php/The_Time_Traveler_Quest'},
+  {t:'Mewtwo Main Quest concluída',link:'https://wiki.pokexgames.com/index.php/Mewtwo_Main'},
+  {t:'Rival’s Path: Silver’s Journey concluída',link:'https://wiki.pokexgames.com/index.php/Rival%27s_Path%3A_Silver%27s_Journey'}
 ]},
 {id:'inicio',no:2,title:'Começar a investigação',callouts:[{c:'blue',h:'Roteiro objetivo para acompanhar as etapas e coordenadas da investigação.'}],units:[
   {t:'Fale com Looker na delegacia',text:'Vá à delegacia de Goldenrod e fale com Looker em @(2934, 30578, 4). Uma cutscene começa.',imgs:[im('map-goldenrod-looker.png','Mapa da delegacia de Goldenrod com Looker e a entrada','Localização de Looker na delegacia')]},
@@ -576,7 +578,7 @@ const phases=[
  clan('Volcanic','🔥','6/64/Volcanic1.png','3132, 30306, 11','','npc-interface-volcanic.png',[m('Alolan Marowak','Fantasma',['Sombrio']),m('Mega Houndoom','Sombrio / Fogo',['Fada','Lutador']),m('Hisuian Arcanine','Fogo',['Água','Terra'],1)]),
  clan('Orebound','🪨','e/e2/Orebound1.png','3618, 30065, 9','','npc-interface-orebound.png',[m('Ursaluna','Terra',['Planta','Gelo']),m('Shiny Magcargo','Pedra',['Lutador','Água']),m('TM Crystal Onix','Pedra',['Lutador','Metal'],1)]),
  clan('Wingeon','🪽','0/0c/Wingeon1.png','3546, 30009, 3','','npc-interface-wingeon.png',[m('Aerodactyl','Pedra',['Metal']),m('TM Charizard X','Dragão',['Fada'],1),m('Shiny Mantine','Água',['Elétrico'])]),
- clan('Psycraft','🔮','5/59/Psycraft1.png','2897, 30517, 9','','npc-interface-psycraft.png',[m('Metagross','Metal',['Terra','Fogo']),m('TM Mega Altaria','Fada',['Veneno','Metal']),m('Wyrdeer','Psíquico',['Psíquico','Inseto','Sombrio'],1)]),
+ clan('Psycraft','🔮','5/59/Psycraft1.png','2897, 30517, 9','','npc-interface-psycraft.png',[m('Metagross','Metal',['Terra','Fogo']),m('TM Mega Altaria','Fada',['Veneno','Metal']),m('Wyrdeer','Psíquico',['Inseto','Sombrio'],1)]),
  clan('Naturia','🌿','3/30/Naturia1.png','2397, 30050, 9','Clique com o botão direito à direita da pedra com musgo.','npc-interface-naturia.png',[m('Mega Heracross','Lutador',['Voador']),m('Mega Victreebel','Veneno',['Psíquico']),m('Shiny Scyther','Inseto',['Voador','Pedra','Fogo'],1)]),
  clan('Malefic','👻','5/56/Malefi1c.png','2626, 31330, 10','','npc-interface-malefic.png',[m('Overqwil','Veneno',['Terra']),m('Shiny Weavile','Sombrio',['Fada','Lutador']),m('TM Shiny Muk','Veneno',['Psíquico','Terra'],1)]),
  clan('Seavell','🌊','2/2c/Seave1ll.png','3356, 29970, 9','Use Cut no matinho em @(3373, 30013, 7).','npc-interface-seavell.png',[m('Shiny Lapras','Água',['Planta','Elétrico']),m('Shiny Kingdra','Dragão',['Fada']),m('TM Milotic','Água',['Planta','Elétrico'],1)]),
@@ -773,7 +775,7 @@ function prereqHTML(mission){
   const complete=preComplete();
   return `<article class="unit pre-group${mission?' mission':''}${complete?' is-done':''}" id="${mission?'m-':'u-'}pre-1" data-id="pre-1">
     <div class="ubody"><h3 class="utitle">Todos os pré-requisitos</h3><p>Marque cada requisito. A missão continua assim que você concluir os cinco.</p>
-      <div class="prechecklist">${preUnits.map(u=>`<label class="precheck"><input type="checkbox" data-unit="${u.id}" ${done.has(u.id)?'checked':''} aria-label="Concluído: ${attr(unitTitle(u))}"><span class="box" aria-hidden="true"></span><span class="pretext">${fmt(u.t)}</span></label>`).join('')}</div>
+      <div class="prechecklist">${preUnits.map(u=>`<label class="precheck"><input type="checkbox" data-unit="${u.id}" ${done.has(u.id)?'checked':''} aria-label="Concluído: ${attr(unitTitle(u))}"><span class="box" aria-hidden="true"></span><span class="pretext">${u.link?`<a class="prelink" href="${attr(u.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir spoiler de ${attr(unitTitle(u))} na Wiki PXG">${fmt(u.t)} ↗</a>`:fmt(u.t)}</span></label>`).join('')}</div>
     </div>${mission?'':'<button type="button" class="goto" data-goto="pre-1" title="Abrir na missão" aria-label="Abrir pré-requisitos na missão">↗</button>'}
   </article>`;
 }
