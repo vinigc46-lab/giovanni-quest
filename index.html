@@ -229,8 +229,8 @@ body.hidedone #view-full .unit.is-done{display:none}
 .dmeta span{background:#ffffff09;border:1px solid var(--line);border-radius:6px;padding:0 9px;font-size:13px;line-height:26px}
 .dtype{font:600 13px var(--body);color:var(--muted);margin-left:6px}
 .dungeon-title{display:flex;align-items:center;gap:12px;margin:2px 0 8px}.dungeon-title .utitle{margin:0;padding:0;min-width:0}.dungeon-mark{width:36px;height:36px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 8px #0008)}
-details.boss{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-details.boss summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.boss{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.boss h4{font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center;margin:0}
 
 .vs{display:grid;gap:6px;margin-top:8px}
 .vsrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:#ffffff07;border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:14px}
@@ -747,7 +747,7 @@ function bodyHTML(u){
       return `<div class="dungeon-title"><img class="dungeon-mark" src="${attr(u.logo)}" alt="${attr("Símbolo do clã "+u.clan)}"><h3 class="utitle">${u.name}<span class="dtype">${u.tipo}</span></h3></div>
         <div class="dmeta"><span>Entrada ${coordHTML(u.entrada)}</span><span>${u.mobs}</span>${u.dur?`<span>${u.dur}</span>`:''}</div>
         ${u.lines.map(l=>`<p>${fmt(l)}</p>`).join('')}
-        ${u.boss?`<details class="boss"><summary>Equipe de ${u.boss[0]}</summary>${monsHTML(u.boss[1])}</details>`:''}`;
+        ${u.boss?`<div class="boss"><h4>Equipe de ${u.boss[0]}</h4>${monsHTML(u.boss[1])}</div>`:''}`;
 case 'duel':
       return title+'<div class="vs">'+u.rows.map(r=>'<div class="vsrow"><span class="vsmon">'+pokemonMarkHTML(r[0])+'</span><i>vs</i><span class="vsmon">'+pokemonMarkHTML(r[1])+'</span></div>').join('')+'</div>';
         case 'boss':
