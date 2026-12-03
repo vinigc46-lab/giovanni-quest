@@ -624,7 +624,7 @@ const phases=[
  floors:{
   1:{title:'1º andar: cartões e Dark Balls'},
   2:{title:'2º andar: alarme, bombas e Mecha Rhyperior'},
-  3:{title:'3º andar: laboratórios',callouts:[{c:'',h:'Sabote **10 laboratórios**, um de cada clã. Cada dungeon dura **25 minutos**, com apenas **1 Pokémon** por dungeon e em média **62 a 72 Pokémon**.'}]},
+  3:{title:'3º andar: laboratórios',callouts:[{c:'',h:'Sabote **10 laboratórios**, um de cada clã. Cada dungeon dura **30 minutos**, com apenas **1 Pokémon** por dungeon e em média **62 a 72 Pokémon**.'}]},
   4:{title:'4º andar: executivos Rocket',callouts:[{c:'',h:'**Bônus recomendados:** comida de ataque como Mc Blaziken; Salac Berry Cake; talentos de Signos “Instinto Agressivo” e “Bastião de Ferro”. Na dificuldade [[extremo|Extrema]], também é recomendado o talento principal “Desafiante de NPC”.'}]}
  },units:[
   {f:1,t:'Entre no quartel-general',min:70,text:'Com a roupa da Equipe Rocket, entre pelo @(2569, 30339, 9) e comece pelo 1º andar.',imgs:[im('map-entrada-quartel-general.png','Entrada do quartel-general da Equipe Rocket','1º andar, entrada do quartel-general')]},
@@ -632,7 +632,7 @@ const phases=[
     teams:[{n:'Butch',l:['Shiny Mega Metagross','Mega Aggron','Mega Blastoise','Shiny Mega Camerupt','Shiny Shuckle','Shiny Mega Blaziken']},{n:'Cassidy',l:['Shiny Salamence','Houndoom','Shiny Granbull','Shiny Mega Sceptile','Shiny Mega Sableye','Shiny Tentacruel']}]},
   {f:1,t:'Pegue os cartões da sala do guarda',text:'Acesse a sala à esquerda, use o pé de cabra no guardinha e pegue os dois cartões de acesso marcados no mapa.',imgs:[im('map-quartel-1-guarda.png','Mapa do primeiro andar com local do guarda e dos cartões','1º andar, sala do guarda e cartões')]},
   {f:1,t:'Jessie, James, Meowth e o cozinheiro',text:'Vá totalmente para a direita. Interaja com o cozinheiro, Jessie, James e Meowth; eles deixam cartões de acesso. Há mais um cartão no caminho.',imgs:[im('map-jessie-james.png','Mapa do caminho até Jessie, James e Meowth','1º andar, caminho até Jessie, James e Meowth')],
-    teams:[{n:'Jessie',l:['Shiny Mega Eelektross','Shiny Mega Ampharos','Wobbuffet','Mega Golden Steelix','Shiny Mega Lucario','Shiny Arbok']},{n:'James',l:['Mega Gyarados','Shiny Electivire','Shiny Mega Victreebel','Shiny Weezing','Shiny Tangrowth','Shiny Mega Dragonite']},{n:'Meowth',note:'Integrante do grupo. Não há equipe separada listada.',l:[]}]},
+    teams:[{n:'Jessie',l:['Shiny Mega Eelektross','Shiny Mega Ampharos','Wobbuffet','Mega Golden Steelix','Shiny Mega Lucario','Shiny Arbok']},{n:'James',l:['Mega Gyarados','Shiny Electivire','Shiny Mega Victreebel','Shiny Weezing','Shiny Tangrowth','Shiny Mega Dragonite']},{n:'Meowth',l:[]}]},
   {f:1,t:'Resgate as 21 Dark Balls no alojamento',text:'Vá ao alojamento. Pegue o cartão de acesso no caminho e resgate as **21 Dark Balls**. Algumas estão protegidas por NPCs adormecidos, marcados por pontos vermelhos; pode ser necessário acordá-los.',imgs:[im('map-alojamento-dark-balls.png','Mapa do alojamento das Dark Balls','1º andar, alojamento')]},
   {f:1,t:'Libere o checkpoint do 1º andar',text:'Feitas as missões, clique no painel da área marcada para liberar checkpoint e acesso ao 2º andar. A vida é restaurada nesta etapa.',imgs:[im('map-checkpoint-1andar.png','Mapa da rota até o painel e checkpoint do primeiro andar','1º andar, caminho do painel de checkpoint')]},
   {f:2,t:'Abra o portão',text:'Vá até o canto à direita, na área marcada, e derrote os dois NPCs que impedem a abertura do portão.',imgs:[im('map-2andar-portao.png','Mapa da rota até o portão do segundo andar','2º andar, portão')]},
@@ -652,7 +652,7 @@ const phases=[
     ['Raibolt','lab-megas-raibolt.png'],
     ['Gardestrike','lab-megas-gardestrike.png'],
     ['Ironhard','lab-megas-ironhard.png']
-  ].map(([c,img])=>({f:3,t:'Laboratório do clã '+c,min:25,text:'Dungeon de **25 minutos**, com **1 Pokémon** permitido.',...(img?{imgs:[im(img,'Laboratório dos Megas do clã '+c,'Laboratório '+c)]}:{})})),
+  ].map(([c,img])=>({f:3,t:'Laboratório do clã '+c,min:30,text:'Dungeon de **30 minutos**, com **1 Pokémon** permitido.',...(img?{imgs:[im(img,'Laboratório dos Megas do clã '+c,'Laboratório '+c)]}:{})})),
   {f:3,id:'quartel-25',t:'Desça ao 4º andar',text:'Depois de concluir todos os laboratórios, vá ao canto inferior direito do mapa e desça.'},
   {f:4,id:'exec-petrel',k:'boss',t:'Petrel',min:10,team:['Shiny Magmortar','Shiny Mega Alakazam','Shiny Mega Scolipede','Shiny Mega Manectric','Shiny Mega Staraptor','Shiny Mega Lucario Z*'],imgs:[im('npc-interface-petrel.png','Interface de duelo contra Petrel','Interface do NPC, Petrel')]},
   {f:4,id:'exec-ariana',k:'boss',t:'Ariana',min:10,team:['Shiny Mega Gardevoir','Shiny Milotic','Shiny Mega Delphox','Shiny Mega Lopunny','Shiny Mega Meowstic','Red Mega Gyarados*'],imgs:[im('npc-interface-ariana.png','Interface de duelo contra Ariana','Interface do NPC, Ariana')]},
@@ -732,7 +732,7 @@ const typeChip=(t,counter)=>`<span class="tchip" data-type="${attr(t)}" role="im
 const thumbsHTML=imgs=>imgs&&imgs.length?`<div class="thumbs">${imgs.map(i=>`<button type="button" class="thumb" data-src="${attr(i.src)}" data-alt="${attr(i.alt)}" data-cap="${attr(i.cap)}"><img src="${attr(i.src)}" alt="${attr(i.alt)}" loading="lazy" onerror="this.closest('.thumb').classList.add('broken');this.closest('.thumb').insertAdjacentText('afterbegin','Imagem não encontrada')"><span>${i.cap}</span></button>`).join('')}</div>`:'';
 const pokemonMarkHTML=name=>{const art=POKE_ART[name];return '<span class="pokemon-mark">'+(art?'<img class="poke-icon" src="'+attr(art)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+name+'</span></span>'};
 const monsHTML=list=>'<ol class="mons">'+list.map(n=>{const d=n.endsWith('*');const name=d?n.slice(0,-1):n;return '<li class="mon'+(d?' dev':'')+'">'+pokemonMarkHTML(name)+(d?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</li>'}).join('')+'</ol>';
-const teamsHTML=teams=>teams?teams.map(t=>`<div class="team"><h4>${t.n}${t.tbc?'<span class="tbc">a confirmar</span>':''}</h4>${t.note?`<p class="team-note">${fmt(t.note)}</p>`:t.tbc?`<p>${t.tbc}</p>`:monsHTML(t.l)}</div>`).join(''):'';
+const teamsHTML=teams=>teams?teams.map(t=>`<div class="team"><h4>${t.n}${t.tbc?'<span class="tbc">a confirmar</span>':''}</h4>${t.note?`<p class="team-note">${fmt(t.note)}</p>`:t.tbc?`<p>${t.tbc}</p>`:t.l&&t.l.length?monsHTML(t.l):''}</div>`).join(''):'';
 
 function bodyHTML(u){
   const title=`<h3 class="utitle">${fmt(u.t)}</h3>`;
