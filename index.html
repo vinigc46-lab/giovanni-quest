@@ -402,7 +402,6 @@ body.cover-arrival #view-cover .board{animation:cover-rise-in .75s ease-out .32s
   <div class="full-wrap">
     <div class="tools">
       <button class="btn small" id="hideDone" type="button" aria-pressed="false">Ocultar concluídas</button>
-      <button class="btn small" id="expandAll" type="button">Abrir equipes</button>
       <span class="count" id="scount" role="status"></span>
     </div>
     <div id="content"></div>
@@ -995,7 +994,6 @@ $('#mPrev').addEventListener('click',()=>go(cur-1));
 $('#mSkip').addEventListener('click',()=>go(cur+1));
 $('#mDone').addEventListener('click',completeAndNext);$('#focusToggle').addEventListener('click',e=>{const on=document.body.classList.toggle('focus-mode');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Sair do modo foco':'Modo foco'});
 $('#hideDone').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Mostrar concluídas':'Ocultar concluídas';document.body.classList.toggle('hidedone',on)});
-$('#expandAll').addEventListener('click',e=>{const ds=$$('#content details');const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);e.currentTarget.textContent=open?'Fechar equipes':'Abrir equipes'});
 $('#search').addEventListener('input',()=>{if($('#search').value.trim()&&view!=='full')setView('full',false);runSearch()});
 $('#resetBtn').addEventListener('click',()=>$('#confirm').showModal());
 $('#cancelReset').addEventListener('click',()=>$('#confirm').close());
