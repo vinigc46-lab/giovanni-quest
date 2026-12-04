@@ -344,6 +344,31 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .tm-dialog-title h2{font:800 25px/1.1 var(--head);letter-spacing:.02em;margin:0}
 .tm-dialog-title .type-icon{width:42px;height:22px;object-fit:contain;image-rendering:pixelated}
 .tm-dialog-content{max-height:calc(min(88dvh,820px) - 70px);overflow:auto;padding:18px}
+.safe-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+.safe-card{width:100%;display:grid;gap:16px;text-align:left;padding:18px;border:1px solid var(--line2);border-radius:10px;background:#050505;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.safe-card:hover{border-color:var(--red2);background:#0d0d0d}
+.safe-card:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.safe-card-main{display:flex;align-items:center;gap:14px}
+.safe-card-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid var(--line);border-radius:9px;background:#111}
+.safe-card-icon img{width:36px;height:22px;object-fit:contain;image-rendering:pixelated}
+.safe-card-title{display:block;margin:0;font:800 27px/1 var(--head);letter-spacing:.02em}
+.safe-element{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--muted);font-size:13px}
+.safe-element img{width:34px;height:16px;object-fit:contain;image-rendering:pixelated}
+.safe-element strong{color:var(--text)}
+.safe-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.safe-card-foot strong{color:var(--tape)}
+.safe-dialog{width:min(920px,calc(100vw - 24px));max-height:min(90dvh,900px)}
+.safe-dialog .tm-dialog-head{align-items:center}
+.safe-dialog-head h2{margin:0;font:800 27px/1.05 var(--head);letter-spacing:.02em}
+.safe-dialog-content{max-height:calc(min(90dvh,900px) - 76px)}
+.safe-intro{margin:0 0 14px;color:var(--muted);font-size:14px}
+.safe-floor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.safe-floor{min-width:0;padding:14px;border:1px solid var(--line2);border-radius:9px;background:#080808}
+.safe-floor h3{margin:0 0 12px;font:800 21px/1 var(--head);letter-spacing:.02em}
+.safe-coord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:7px}
+.safe-coord-grid .coord{width:100%;min-height:40px;justify-content:space-between;font-size:13px}
+.safe-lost{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2)}
+.safe-lost h4{margin:0 0 8px;color:var(--tape);font-size:13px}
 .otdd-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:9px;background:#101010}
 .otdd-mode{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:700 14px/1.2 var(--body);cursor:pointer}
 .otdd-mode small{font-size:11px;font-weight:500;opacity:.8}
@@ -399,6 +424,11 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .tm-dialog-content{max-height:calc(92dvh - 68px);padding:12px}
   .tm-dialog-head{padding:12px}
   .tm-dialog-title h2{font-size:21px}
+  .safe-dialog{width:calc(100vw - 14px);max-height:92dvh}
+  .safe-dialog .tm-dialog-head{align-items:flex-start}
+  .safe-dialog-content{max-height:calc(92dvh - 68px);padding:12px}
+  .safe-floor-grid{grid-template-columns:1fr}
+  .safe-card-foot{align-items:flex-start;flex-direction:column}
   .tm-grid{grid-template-columns:1fr}
   .rail button{font-size:14px;height:36px}
   .clist,.clist tbody{display:block}.clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:2px}.crow td{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:0}.crow td:first-child,.crow td:last-child{border:0;border-radius:0}.crow td::before{content:attr(data-label);flex:0 0 92px;color:var(--muted);font-size:11px;font-weight:700;padding-top:3px}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
@@ -558,8 +588,13 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
 <section id="view-safe" hidden>
   <div class="full-wrap">
     <h1>Safe Spots</h1>
-    <p class="pintro">Esta seção fica reservada para os pontos seguros da quest.</p>
-    <div class="callout blue"><strong>Área preparada</strong><br>Os safe spots e seus mapas serão organizados aqui quando forem enviados.</div>
+    <p class="pintro">Abra uma dungeon para consultar os pontos seguros por andar. Clique em qualquer coordenada para copiá-la.</p>
+    <div class="safe-card-grid">
+      <button class="safe-card" type="button" data-safe-open="murky">
+        <span class="safe-card-main"><span class="safe-card-icon"><img src="https://wiki.pokexgames.com/images/9/98/Dark1.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><strong class="safe-card-title">Murky Cave</strong><span class="safe-element"><img src="https://wiki.pokexgames.com/images/9/98/Dark1.png" alt="" loading="lazy" referrerpolicy="no-referrer">Elemento da dungeon: <strong>Noturno</strong></span></span></span>
+        <span class="safe-card-foot"><span>2 andares · 31 safe spots · 1 Pokémon perdido</span><span><strong>Abrir safe spots →</strong></span></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -591,6 +626,17 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
     <button class="btn small" id="tmDialogClose" type="button">Fechar</button>
   </div>
   <div id="tmDialogContent" class="tm-dialog-content"></div>
+</dialog>
+
+<dialog id="safeDialog" class="tm-dialog safe-dialog" aria-labelledby="safeDialogTitle">
+  <div class="tm-dialog-head safe-dialog-head">
+    <div>
+      <h2 id="safeDialogTitle">Murky Cave</h2>
+      <div id="safeDialogElement" class="safe-element"></div>
+    </div>
+    <button class="btn small" id="safeDialogClose" type="button">Fechar</button>
+  </div>
+  <div id="safeDialogContent" class="tm-dialog-content safe-dialog-content"></div>
 </dialog>
 
 <dialog id="lb" aria-label="Imagem ampliada">
@@ -750,6 +796,13 @@ const HARD_POKEMON=[
   {'Shiny Skarmory':'https://wiki.pokexgames.com/images/a/a6/227_-_Shiny_Skarmory.png','Shiny Togekiss':'https://wiki.pokexgames.com/images/e/e9/468_-_Shiny_Togekiss.png','Shiny Aggron':'https://wiki.pokexgames.com/images/e/e4/306_-_Shiny_Aggron.png'
 }[name]||HARD_ART[name]||POKE_ART[name])}));
 const m=(p,t,u,dev,excludeOTDD=[])=>({p,t,u,dev:!!dev,art:POKE_ART[p],excludeOTDD});
+
+const SAFE_SPOTS=[{
+  id:'murky',name:'Murky Cave',element:'Noturno',iconType:'Sombrio',floors:[
+    {title:'1º andar',coordinates:['2738, 28913, 3','2751, 28924, 3','2761, 28918, 3','2776, 28918, 3','2788, 28910, 3','2798, 28912, 3','2815, 28897, 3','2809, 28885, 3','2792, 28888, 3','2788, 28871, 3','2782, 28858, 3','2764, 28862, 3','2752, 28857, 3','2751, 28865, 3','2749, 28874, 3'],lostPokemon:'2764, 28852, 3'},
+    {title:'2º andar',coordinates:['2737, 28879, 4','2745, 28859, 4','2761, 28851, 4','2772, 28850, 4','2790, 28854, 4','2796, 28860, 4','2802, 28865, 4','2815, 28878, 4','2817, 28887, 4','2792, 28891, 4','2777, 28888, 4','2765, 28900, 4','2747, 28903, 4','2734, 28903, 4','2753, 28927, 4','2779, 28928, 4']}
+  ]
+}];
 
 const phases=[
 {id:'pre',no:1,title:'Pré-requisitos',intro:'Conclua tudo isto antes de procurar Looker.',units:[
@@ -1203,6 +1256,16 @@ async function copy(text){
   }catch(e){toast('Coordenadas: '+text)}
 }
 const lb=$('#lb');let gal=[],gi=0;
+const safeDialog=$('#safeDialog');let safeOpener=null;
+function renderSafeDialog(spot){
+  $('#safeDialogTitle').textContent=spot.name;
+  $('#safeDialogElement').innerHTML=`<img src="${attr(TYPE_ICON[spot.iconType]||'')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Elemento da dungeon: <strong>${attr(spot.element)}</strong>`;
+  $('#safeDialogContent').innerHTML=`<p class="safe-intro">Clique em uma coordenada para copiá-la.</p><div class="safe-floor-grid">${spot.floors.map(floor=>`<section class="safe-floor"><h3>${attr(floor.title)}</h3><div class="safe-coord-grid">${floor.coordinates.map(coord=>coordHTML(coord)).join('')}</div>${floor.lostPokemon?`<div class="safe-lost"><h4>Pokémon perdido</h4>${coordHTML(floor.lostPokemon)}</div>`:''}</section>`).join('')}</div>`;
+}
+function openSafeDialog(id,opener){
+  const spot=SAFE_SPOTS.find(item=>item.id===id);if(!spot)return;
+  safeOpener=opener||document.activeElement;renderSafeDialog(spot);safeDialog.showModal();$('#safeDialogClose').focus();
+}
 const clanDialog=$('#clanDialog');let clanDialogId='';
 function syncClanDialog(){
   const button=$('#clanDoneToggle');if(!button||!clanDialogId)return;
@@ -1264,6 +1327,7 @@ document.addEventListener('click',e=>{
   const t=e.target;
   const mode=t.closest('[data-otdd-mode]');if(mode){setOTDDMode(mode.dataset.otddMode);return}
   const useType=t.closest('[data-use="1"]');if(useType){openTMDialog(useType.dataset.type,useType,(useType.dataset.exclude||'').split('|').filter(Boolean));return}
+  const safeOpen=t.closest('[data-safe-open]');if(safeOpen){openSafeDialog(safeOpen.dataset.safeOpen,safeOpen);return}
   const clanOpen=t.closest('[data-clan-open]');if(clanOpen){openClanDialog(clanOpen.dataset.clanOpen);return}
   const term=t.closest('.term');
   if(term){tipFor===term?hideTip():showTip(term);return}
@@ -1303,6 +1367,9 @@ $('#clanDoneToggle').addEventListener('click',()=>{if(clanDialogId){setDone(clan
 $('#clanDialogClose').addEventListener('click',()=>clanDialog.close());
 clanDialog.addEventListener('close',()=>{clanDialogId='';$('#clanDialogContent').innerHTML=''});
 clanDialog.addEventListener('click',e=>{if(e.target===clanDialog)clanDialog.close()});
+$('#safeDialogClose').addEventListener('click',()=>safeDialog.close());
+safeDialog.addEventListener('close',()=>{safeOpener?.focus();safeOpener=null});
+safeDialog.addEventListener('click',e=>{if(e.target===safeDialog)safeDialog.close()});
 $('#tmDialogClose').addEventListener('click',()=>tmDialog.close());
 tmDialog.addEventListener('close',()=>{tmOpenType='';tmExcluded=[];tmOpener?.focus();tmOpener=null});
 tmDialog.addEventListener('click',e=>{if(e.target===tmDialog)tmDialog.close()});
