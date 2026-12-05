@@ -779,13 +779,18 @@ const TM_POKEMON=[
   ['Shiny Raichu (TM)',['Elétrico'],'OTDD'],['Shiny Eelektross (TM)',['Elétrico'],'OTDD'],['Shiny Venusaur (TM)',['Planta'],'OTDD'],['Shiny Gogoat (TM)',['Planta'],'OTDD'],['Shiny Venomoth (TM)',['Inseto'],'OTDD'],['Shiny Pidgeot (TM)',['Voador'],'OTDD'],["Elite Farfetch'D (TM)",['Voador'],'OTDD'],['Mega Altaria Dragon (TM)',['Dragão'],'OTDD'],['Mega Lucario Steel (TM)',['Metal'],'OTDD'],['Shiny Magnezone (TM)',['Metal'],'OTDD'],['Mega Gardevoir (TM)',['Fada'],'OTDD'],['Shiny Gallade (TM)',['Psíquico'],'OTDD'],['Mega Alakazam (TM)',['Psíquico'],'OTDD'],['Shiny Charizard (TM)',['Fogo'],'OTDD'],['Mega Houndoom (TM)',['Fogo'],'OTDD'],['Shiny Honchkrow (TM)',['Sombrio'],'OTDD'],['Alolan Raticate (TM)',['Sombrio'],'OTDD'],['Shiny Tentacruel (TM)',['Veneno'],'OTDD'],['Shiny Marowak (TM)',['Terra'],'OTDD'],['Shiny Torterra (TM)',['Terra'],'OTDD'],['Shiny Magcargo (TM)',['Pedra'],'OTDD'],['Shiny Machamp (TM)',['Lutador'],'OTDD'],['Shiny Infernape (TM)',['Lutador'],'OTDD'],['Shiny Feraligatr (TM)',['Água'],'OTDD'],['Shiny Empoleon (TM)',['Água'],'OTDD'],['Alolan Ninetales (TM)',['Gelo'],'OTDD']
 ].map(([name,types,role])=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role,art:/^https:\/\//.test(TM_ART[name])?TM_ART[name]:IMG+'pokemon-tm/'+TM_ART[name]}));
 const NORMAL_ART={
+  'Shiny Sandslash':'https://wiki.pokexgames.com/images/c/c8/028-Shiny_Sandslash.png',
   'Shiny Wigglytuff':'https://wiki.pokexgames.com/images/c/c7/040_-_Shiny_Wigglytuff.png',
   'Shiny Piloswine':'https://wiki.pokexgames.com/images/3/36/221_-_Shiny_Piloswine.png',
+  'Shiny Flareon':'https://wiki.pokexgames.com/images/7/7d/ShiFlareon.gif',
   'Shiny Octillery':'https://wiki.pokexgames.com/images/5/53/224_-_Shiny_Octillery.png',
+  'Shiny Jolteon':'https://wiki.pokexgames.com/images/3/30/Shijolteon.gif',
   Gothitelle:'https://wiki.pokexgames.com/images/b/ba/576-Gothitelle.png',
   Mienshao:'https://wiki.pokexgames.com/images/e/e9/620-Mienshao.png',
   Hydreigon:'https://wiki.pokexgames.com/images/4/45/635-Hydreigon.png',
   Greninja:'https://wiki.pokexgames.com/images/5/50/658-Greninja.png',
+  'Rotom Wash':'https://wiki.pokexgames.com/images/e/e0/479_-_Rotom-Wash.gif',
+  'Shiny Vileplume':'https://wiki.pokexgames.com/images/c/c6/ShinyVileplumepxg.gif',
   Noivern:'https://wiki.pokexgames.com/images/d/d3/715_-_Noivern.png',
   Copperajah:'https://wiki.pokexgames.com/images/5/54/879-Copperajah.png'
 };
