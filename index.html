@@ -369,9 +369,9 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .safe-coord-grid .coord{width:100%;min-height:40px;justify-content:space-between;font-size:13px}
 .safe-lost{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2)}
 .safe-lost h4{margin:0 0 8px;color:var(--tape);font-size:13px}
-.otdd-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:9px;background:#101010}
-.otdd-mode{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:700 14px/1.2 var(--body);cursor:pointer}
-.otdd-mode small{font-size:11px;font-weight:500;opacity:.8}
+.otdd-mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:9px;background:#101010}
+.otdd-mode{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:7px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:700 14px/1.2 var(--body);cursor:pointer}
+.otdd-mode small{flex-basis:100%;text-align:center;font-size:10px;font-weight:500;opacity:.8}
 .otdd-mode[aria-pressed="true"]{border-color:#812532;background:#351116;color:#fff}
 .otdd-mode:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 .otdd-empty{margin:0;padding:18px;border:1px dashed var(--line2);border-radius:8px;color:var(--muted);text-align:center}
@@ -778,6 +778,24 @@ const TM_ART={
 const TM_POKEMON=[
   ['Shiny Raichu (TM)',['Elétrico'],'OTDD'],['Shiny Eelektross (TM)',['Elétrico'],'OTDD'],['Shiny Venusaur (TM)',['Planta'],'OTDD'],['Shiny Gogoat (TM)',['Planta'],'OTDD'],['Shiny Venomoth (TM)',['Inseto'],'OTDD'],['Shiny Pidgeot (TM)',['Voador'],'OTDD'],["Elite Farfetch'D (TM)",['Voador'],'OTDD'],['Mega Altaria Dragon (TM)',['Dragão'],'OTDD'],['Mega Lucario Steel (TM)',['Metal'],'OTDD'],['Shiny Magnezone (TM)',['Metal'],'OTDD'],['Mega Gardevoir (TM)',['Fada'],'OTDD'],['Shiny Gallade (TM)',['Psíquico'],'OTDD'],['Mega Alakazam (TM)',['Psíquico'],'OTDD'],['Shiny Charizard (TM)',['Fogo'],'OTDD'],['Mega Houndoom (TM)',['Fogo'],'OTDD'],['Shiny Honchkrow (TM)',['Sombrio'],'OTDD'],['Alolan Raticate (TM)',['Sombrio'],'OTDD'],['Shiny Tentacruel (TM)',['Veneno'],'OTDD'],['Shiny Marowak (TM)',['Terra'],'OTDD'],['Shiny Torterra (TM)',['Terra'],'OTDD'],['Shiny Magcargo (TM)',['Pedra'],'OTDD'],['Shiny Machamp (TM)',['Lutador'],'OTDD'],['Shiny Infernape (TM)',['Lutador'],'OTDD'],['Shiny Feraligatr (TM)',['Água'],'OTDD'],['Shiny Empoleon (TM)',['Água'],'OTDD'],['Alolan Ninetales (TM)',['Gelo'],'OTDD']
 ].map(([name,types,role])=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role,art:/^https:\/\//.test(TM_ART[name])?TM_ART[name]:IMG+'pokemon-tm/'+TM_ART[name]}));
+const NORMAL_ART={
+  'Shiny Wigglytuff':'https://wiki.pokexgames.com/images/c/c7/040_-_Shiny_Wigglytuff.png',
+  'Shiny Piloswine':'https://wiki.pokexgames.com/images/3/36/221_-_Shiny_Piloswine.png',
+  'Shiny Octillery':'https://wiki.pokexgames.com/images/5/53/224_-_Shiny_Octillery.png',
+  Gothitelle:'https://wiki.pokexgames.com/images/b/ba/576-Gothitelle.png',
+  Mienshao:'https://wiki.pokexgames.com/images/e/e9/620-Mienshao.png',
+  Hydreigon:'https://wiki.pokexgames.com/images/4/45/635-Hydreigon.png',
+  Greninja:'https://wiki.pokexgames.com/images/5/50/658-Greninja.png',
+  Noivern:'https://wiki.pokexgames.com/images/d/d3/715_-_Noivern.png',
+  Copperajah:'https://wiki.pokexgames.com/images/5/54/879-Copperajah.png'
+};
+const NORMAL_POKEMON=[
+  ['Shiny Sandslash',['Terra']],['Mienshao',['Lutador']],['Gothitelle',['Psíquico']],['Shiny Flareon',['Fogo']],
+  ['Greninja',['Água']],['Shiny Octillery',['Água']],['Shiny Golduck',['Água']],['Hydreigon',['Sombrio']],
+  ['Rotom Wash',['Água']],['Shiny Jolteon',['Elétrico']],['Shiny Piloswine',['Gelo']],['Copperajah',['Metal']],
+  ['Shiny Vileplume',['Planta']],['Shiny Wigglytuff',['Fada']],['Noivern',['Voador']]
+].map(([name,types])=>({id:'normal-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:'T2 OTDD',tier:'T2',art:NORMAL_ART[name]||POKE_ART[name],wiki:name==='Rotom Wash'?'Rotom':name}));
+
 const HARD_ART={
   'Alolan Sandslash':'https://wiki.pokexgames.com/images/9/9b/028-AlolanSandslash.png',
   'Shiny Marowak':TM_ART['Shiny Marowak (TM)'],
@@ -986,7 +1004,7 @@ let view=store.get('view',done.size?'mission':'cover');
 let activeType='';
 let activeFloor=1;
 let otddMode=store.get('otddMode','Hard');
-if(!['Hard','Extreme'].includes(otddMode))otddMode='Hard';
+if(!['Normal','Hard','Extreme'].includes(otddMode))otddMode='Hard';
 
 /* ===================== renderização ===================== */
 const typeVisualHTML=t=>TYPE_ICON[t]?`<img class="type-icon" src="${TYPE_ICON[t]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
@@ -1278,31 +1296,32 @@ function openClanDialog(id){
   syncClanDialog();clanDialog.showModal();$('#clanDialogClose').focus();
 }
 const tmDialog=$('#tmDialog');let tmOpenType='',tmOpener=null,tmExcluded=[];
-const tmRoleName=p=>p.tier==='T1H'?'T1H · Dano contínuo (OTDD)':p.tier==='T1C'?'T1C · Dano contínuo (OTDD)':'TM · Dano contínuo (OTDD)';
+const tmRoleName=p=>p.tier==='T2'?'T2 · Dano contínuo (OTDD)':p.tier==='T1H'?'T1H · Dano contínuo (OTDD)':p.tier==='T1C'?'T1C · Dano contínuo (OTDD)':'TM · Dano contínuo (OTDD)';
 const tmWikiURL=name=>'https://wiki.pokexgames.com/index.php?title='+encodeURIComponent(name.replace(/ /g,'_'));
 function tmCardHTML(p){
   const mark=p.name.replace(/\s*\(TM\)$/,'').split(/\s+/).filter(w=>!['Shiny','Mega','Alolan','Elite'].includes(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'TM';
   const art=p.art?`<img src="${attr(p.art)}" alt="" loading="lazy" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true">`:'';
-  return `<a class="tm-card" href="${tmWikiURL(p.name)}" target="_blank" rel="noopener noreferrer"><span class="tm-art"><span class="tm-art-fallback" aria-hidden="true">${attr(mark)}</span>${art}</span><span><strong class="tm-name">${attr(p.name)}</strong><small class="tm-role">${tmRoleName(p)}</small><span class="tm-types" aria-label="Elemento(s) do Pokémon">${p.types.map(t=>typeVisualHTML(t)).join('')}</span><small class="tm-source">Ver na Wiki ↗</small></span></a>`;
+  return `<a class="tm-card" href="${tmWikiURL(p.wiki||p.name)}" target="_blank" rel="noopener noreferrer"><span class="tm-art"><span class="tm-art-fallback" aria-hidden="true">${attr(mark)}</span>${art}</span><span><strong class="tm-name">${attr(p.name)}</strong><small class="tm-role">${tmRoleName(p)}</small><span class="tm-types" aria-label="Elemento(s) do Pokémon">${p.types.map(t=>typeVisualHTML(t)).join('')}</span><small class="tm-source">Ver na Wiki ↗</small></span></a>`;
 }
 function renderOTDDDialog(){
-  const hard=otddMode==='Hard';
-  const list=(hard?HARD_POKEMON:TM_POKEMON).filter(p=>p.types.includes(tmOpenType)&&!tmExcluded.includes(p.name));
-  const intro=hard
-    ?'Pokémon T1H e T1C com função OTDD PvE neste elemento. Consulte a Wiki oficial da PXG para detalhes dos Pokémon.'
-    :'Pokémon TM OTDD que usam este elemento. Consulte a Wiki oficial da PXG para detalhes dos TMs.';
-  const sources=hard
-    ?'<a href="https://wiki.pokexgames.com/index.php/Tiers_%28listagem%29" target="_blank" rel="noopener noreferrer">Wiki oficial da PXG</a>'
-    :'<a href="https://wiki.pokexgames.com/index.php?title=Technical_Machine_%28TM%29" target="_blank" rel="noopener noreferrer">Wiki oficial da PXG</a>';
-  $('#tmDialogContent').innerHTML=`<div class="otdd-mode-switch" role="group" aria-label="Dificuldade das recomendações"><button type="button" class="otdd-mode" data-otdd-mode="Hard" aria-pressed="${hard}">Hard <small>T1H + T1C OTDD</small></button><button type="button" class="otdd-mode" data-otdd-mode="Extreme" aria-pressed="${!hard}">Extreme <small>TM OTDD</small></button></div><p class="tm-dialog-intro">${intro} <span class="tm-source-links">${sources}</span></p>${list.length?`<div class="tm-grid">${list.map(tmCardHTML).join('')}</div>`:`<p class="otdd-empty">Ainda não há Pokémon OTDD cadastrado para o elemento ${attr(tmOpenType)} nesta dificuldade.</p>`}`;
+  const list=(otddMode==='Normal'?NORMAL_POKEMON:otddMode==='Hard'?HARD_POKEMON:TM_POKEMON).filter(p=>p.types.includes(tmOpenType)&&!tmExcluded.includes(p.name));
+  const intro=otddMode==='Normal'
+    ?'Pokémon T2 com função OTDD PvE neste elemento. Consulte a Wiki oficial da PXG para detalhes dos Pokémon.'
+    :otddMode==='Hard'
+      ?'Pokémon T1H e T1C com função OTDD PvE neste elemento. Consulte a Wiki oficial da PXG para detalhes dos Pokémon.'
+      :'Pokémon TM OTDD que usam este elemento. Consulte a Wiki oficial da PXG para detalhes dos TMs.';
+  const sources=otddMode==='Extreme'
+    ?'<a href="https://wiki.pokexgames.com/index.php?title=Technical_Machine_%28TM%29" target="_blank" rel="noopener noreferrer">Wiki oficial da PXG</a>'
+    :'<a href="https://wiki.pokexgames.com/index.php/Tiers_%28listagem%29" target="_blank" rel="noopener noreferrer">Wiki oficial da PXG</a>';
+  $('#tmDialogContent').innerHTML=`<div class="otdd-mode-switch" role="group" aria-label="Dificuldade das recomendações"><button type="button" class="otdd-mode" data-otdd-mode="Normal" aria-pressed="${otddMode==='Normal'}">Normal <small>T2 OTDD</small></button><button type="button" class="otdd-mode" data-otdd-mode="Hard" aria-pressed="${otddMode==='Hard'}">Hard <small>T1H + T1C</small></button><button type="button" class="otdd-mode" data-otdd-mode="Extreme" aria-pressed="${otddMode==='Extreme'}">Extreme <small>TM OTDD</small></button></div><p class="tm-dialog-intro">${intro} <span class="tm-source-links">${sources}</span></p>${list.length?`<div class="tm-grid">${list.map(tmCardHTML).join('')}</div>`:`<p class="otdd-empty">Ainda não há Pokémon OTDD cadastrado para o elemento ${attr(tmOpenType)} nesta dificuldade.</p>`}`;
 }
 function setOTDDMode(mode){
-  if(!['Hard','Extreme'].includes(mode))return;
+  if(!['Normal','Hard','Extreme'].includes(mode))return;
   otddMode=mode;store.set('otddMode',mode);renderOTDDDialog();
   $(`[data-otdd-mode="${mode}"]`,$('#tmDialogContent'))?.focus();
 }
 function openTMDialog(type,opener,exclude=[]){
-  if(![...HARD_POKEMON,...TM_POKEMON].some(p=>p.types.includes(type)))return;
+  if(![...NORMAL_POKEMON,...HARD_POKEMON,...TM_POKEMON].some(p=>p.types.includes(type)))return;
   tmOpenType=type;tmExcluded=exclude;tmOpener=opener||document.activeElement;
   $('#tmDialogTitle').textContent='Pokémon OTDD de '+type;
   $('#tmDialogTypeIcon').src=TYPE_ICON[type]||'';
