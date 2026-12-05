@@ -392,27 +392,37 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .tm-types{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .tm-types .type-icon{width:36px;height:15px;object-fit:contain;image-rendering:pixelated}
 .tm-source{display:block;margin-top:5px;color:var(--tape);font-size:11px}
-.boss-layout{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:16px;align-items:start;margin-top:8px}
+.boss-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,250px);gap:16px;align-items:start;margin-top:8px}
 .boss-core{min-width:0}
-.boss-difficulty{display:grid;gap:8px;align-content:start;padding:10px;border:1px solid var(--line);border-radius:8px;background:#080808}
-.boss-difficulty h4{font:700 14px/1.2 var(--body);color:var(--muted);margin:0 0 2px}
-.boss-mode-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:7px 10px;border:1px solid var(--line2);border-radius:7px;background:#111;color:var(--text);font:700 14px/1.2 var(--body);text-align:left}
-.boss-mode-btn:hover{border-color:var(--red2);background:#1a1011}
-.boss-mode-btn small{color:var(--muted);font-size:11px;font-weight:600}
-.boss-mode-btn[data-boss-mode="Extreme"]{border-color:#5b2027}
-.boss-match-dialog{width:min(900px,calc(100vw - 24px));max-height:min(88dvh,820px)}
-.boss-match-intro{margin:0 0 14px;color:var(--muted);font-size:14px}
+.boss-difficulty{display:grid;gap:9px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:8px;background:#080808}
+.boss-difficulty h4{font:700 15px/1.2 var(--body);color:var(--text);margin:0}
+.boss-difficulty p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.boss-open-list{display:grid;gap:7px}
+.boss-open-btn{display:grid;width:100%;gap:7px;min-height:64px;padding:9px 11px;border:1px solid var(--line2);border-radius:7px;background:#111;color:var(--text);font:14px/1.2 var(--body);text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.boss-open-btn:hover,.boss-open-btn.is-selected{border-color:var(--red2);background:#1a1011}
+.boss-open-top,.boss-open-action{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.boss-open-top strong{font-weight:800}
+.boss-open-tier{padding:3px 7px;border:1px solid #5b2027;border-radius:5px;color:#ff9da3;font-size:11px;white-space:nowrap}
+.boss-open-action{color:#f3a0a5;font-size:12px;font-weight:700}
+.boss-open-action span{font-size:15px}
+.boss-mode-tabs{display:flex;gap:10px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-4px 0 14px}
+.boss-mode-tab{display:flex;align-items:center;gap:7px;min-height:43px;padding:8px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:700 14px/1.2 var(--body);white-space:nowrap;cursor:pointer}
+.boss-mode-tab:hover{color:var(--text)}
+.boss-mode-tab[aria-selected="true"]{border-bottom-color:var(--red2);color:var(--text)}
+.boss-mode-tab small{color:inherit;font-size:11px;font-weight:500;opacity:.8}
+.boss-match-dialog{width:min(1000px,calc(100vw - 24px));max-height:min(92dvh,900px)}
+.boss-match-dialog .tm-dialog-content{max-height:calc(min(92dvh,900px) - 70px);padding:22px}
 .boss-match-list{display:grid;gap:8px}
-.boss-match-row{display:grid;grid-template-columns:minmax(190px,.8fr) 42px minmax(0,1.2fr);gap:12px;align-items:center;min-height:64px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#080808}
+.boss-match-row{display:grid;grid-template-columns:minmax(190px,.8fr) 42px minmax(0,1.2fr);gap:12px;align-items:center;min-height:72px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:#080808}
 .boss-match-side{display:flex;align-items:center;gap:10px;min-width:0}
 .boss-match-side.left .pokemon-mark{font-weight:700}
-.boss-match-side .poke-icon{width:42px;height:42px}
+.boss-match-side .poke-icon{width:48px;height:48px}
 .boss-match-options{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
-.boss-counter{display:flex;align-items:center;gap:4px;max-width:100%;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#111;font-size:12px;line-height:1.2}
+.boss-counter{display:flex;align-items:center;gap:4px;max-width:100%;padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:#111;font-size:13px;line-height:1.2}
 .boss-counter .pokemon-mark{gap:4px;overflow-wrap:anywhere}
-.boss-counter .poke-icon{width:30px;height:30px}
+.boss-counter .poke-icon{width:36px;height:36px}
 .boss-match-vs{color:var(--red2);font:900 15px/1 var(--head);letter-spacing:.08em;text-align:center}
-.boss-match-device{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--tape);border-radius:4px;color:var(--tape);font-size:9px;font-weight:800;letter-spacing:.04em}
+.boss-match-device{display:inline-flex;align-items:center;padding:1px 5px;border:1px solid var(--tape);border-radius:4px;color:var(--tape);font-size:9px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
 .boss-match-empty{color:var(--muted);font-size:13px}
 .lbmain{overflow:auto;max-height:80vh;display:grid;place-items:center;padding:12px}
 .lbmain img{display:block;max-width:92vw;max-height:76vh;object-fit:contain;cursor:zoom-in}
@@ -461,7 +471,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .boss-difficulty{grid-template-columns:1fr}
   .boss-match-dialog{width:calc(100vw - 14px);max-height:92dvh}
   .boss-match-dialog .tm-dialog-content{max-height:calc(92dvh - 68px);padding:12px}
-  .boss-match-row{grid-template-columns:minmax(0,1fr) 26px minmax(0,1.2fr);gap:5px;padding:8px}
+  .boss-match-row{grid-template-columns:minmax(0,1fr) 26px minmax(0,1.2fr);gap:5px;padding:9px}
   .boss-match-side{gap:5px;font-size:12px}
   .boss-match-side .poke-icon{width:32px;height:32px}
   .boss-match-options{gap:3px}
@@ -469,6 +479,8 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .boss-counter .poke-icon{width:26px;height:26px}
   .boss-match-side .pokemon-mark{gap:5px}
   .boss-match-vs{font-size:12px}
+  .boss-mode-tabs{gap:4px}
+  .boss-mode-tab{gap:5px;padding:8px 7px;font-size:13px}
   .rail button{font-size:14px;height:36px}
   .clist,.clist tbody{display:block}.clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:2px}.crow td{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:0}.crow td:first-child,.crow td:last-child{border:0;border-radius:0}.crow td::before{content:attr(data-label);flex:0 0 92px;color:var(--muted);font-size:11px;font-weight:700;padding-top:3px}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
   .vsrow{grid-template-columns:1fr;gap:2px;text-align:left}.vsrow .vsmon:last-child{text-align:left;justify-content:flex-start}
@@ -685,7 +697,7 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
     <button class="btn small" id="bossMatchClose" type="button">Fechar</button>
   </div>
   <div class="tm-dialog-content">
-    <p class="boss-match-intro" id="bossMatchIntro"></p>
+    <div class="boss-mode-tabs" id="bossMatchModes" role="tablist" aria-label="Dificuldade das sugestões"></div>
     <div class="boss-match-list" id="bossMatchContent"></div>
   </div>
 </dialog>
@@ -865,7 +877,14 @@ const NORMAL_POKEMON=[
   ['Sneasler',['Lutador','Veneno']],['Garbodor',['Veneno']]
 ].map(([name,types])=>({id:'normal-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:'T2 OTDD',tier:'T2',art:NORMAL_ART[name]||POKE_ART[name],wiki:name}));
 const HARD_ART={
+  'Shiny Tangela':'https://wiki.pokexgames.com/images/5/56/ShinyTangela.gif',
+  'Shiny Pinsir':'https://wiki.pokexgames.com/images/c/cf/ShiPinsir.gif',
+  'Shiny Skarmory':'https://wiki.pokexgames.com/images/a/a6/227_-_Shiny_Skarmory.png',
+  'Shiny Togekiss':'https://wiki.pokexgames.com/images/e/e9/468_-_Shiny_Togekiss.png',
+  'Shiny Aggron':'https://wiki.pokexgames.com/images/e/e4/306_-_Shiny_Aggron.png',
   'Alolan Sandslash':'https://wiki.pokexgames.com/images/9/9b/028-AlolanSandslash.png',
+  'Alolan Golem':'https://wiki.pokexgames.com/images/0/07/076_-_AlolanGolem.gif',
+  'Shiny Delphox':'https://wiki.pokexgames.com/images/b/b1/655-ShinyDelphox.png',
   'Shiny Marowak':TM_ART['Shiny Marowak (TM)'],
   'Shiny Infernape':IMG+'pokemon-tm/shiny-infernape.png',
   'Shiny Gallade':IMG+'pokemon-tm/shiny-gallade.png',
@@ -878,9 +897,7 @@ const HARD_POKEMON=[
   ['Alolan Sandslash',['Gelo'],'T1C'],['Shiny Muk',['Veneno'],'T1C'],['Shiny Marowak',['Terra'],'T1C'],
   ['Shiny Pinsir',['Inseto'],'T1C'],['Alolan Golem',['Pedra'],'T1C'],['Shiny Infernape',['Lutador'],'T1C'],
   ['Shiny Honchkrow',['Sombrio'],'T1C'],['Shiny Gallade',['Psíquico'],'T1C'],['Shiny Delphox',['Fogo'],'T1C'],['Shiny Gogoat',['Planta'],'T1C']
-].map(([name,types,tier='T1H'])=>({id:'hard-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:tier+' OTDD',tier,art:(
-  {'Shiny Skarmory':'https://wiki.pokexgames.com/images/a/a6/227_-_Shiny_Skarmory.png','Shiny Togekiss':'https://wiki.pokexgames.com/images/e/e9/468_-_Shiny_Togekiss.png','Shiny Aggron':'https://wiki.pokexgames.com/images/e/e4/306_-_Shiny_Aggron.png'
-}[name]||HARD_ART[name]||POKE_ART[name])}));
+ ].map(([name,types,tier='T1H'])=>({id:'hard-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:tier+' OTDD',tier,art:HARD_ART[name]||POKE_ART[name]}));
 const m=(p,t,u,dev,excludeOTDD=[])=>({p,t,u,dev:!!dev,art:POKE_ART[p],excludeOTDD});
 
 const SAFE_SPOTS=[{
@@ -1073,6 +1090,7 @@ let activeType='';
 let activeFloor=1;
 let otddMode=store.get('otddMode','Hard');
 if(!['Normal','Hard','Extreme'].includes(otddMode))otddMode='Hard';
+const bossModes=Object.create(null);
 
 /* ===================== renderização ===================== */
 const typeVisualHTML=t=>TYPE_ICON[t]?`<img class="type-icon" src="${TYPE_ICON[t]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
@@ -1119,12 +1137,28 @@ const BOSS_NORMAL_CHOICES={
   Kangaskhan:[['Mienshao','Lutador']],
   Golurk:[['Shiny Vileplume','Planta']],
   Rhyperior:[['Copperajah','Metal']],
+  Mewtwo:[['Yanmega','Inseto']],
+};
+const BOSS_NORMAL_ONLY={
+  Mewtwo:[{id:'normal-yanmega',name:'Yanmega',types:['Inseto','Voador'],role:'T2 OTDD',tier:'T2',art:'https://wiki.pokexgames.com/images/5/59/469-Yanmega.png',wiki:'Yanmega'}]
+};
+const BOSS_EXTRA_ELEMENTS={
+  Houndoom:['Pedra'],
+  Meowstic:['Inseto'],
+  Pidgeot:['Pedra'],
+  Greninja:['Planta'],
+  Magmortar:['Pedra'],
+  Alakazam:['Inseto'],
+  Pyroar:['Pedra'],
+  Golurk:['Gelo'],
+  Rhyperior:['Terra'],
+  Mewtwo:['Sombrio','Inseto']
 };
 const bossBaseSpecies=name=>name.replace(/\*/g,'').replace(/\s*\(TM\)$/i,'').split(/\s+/).filter(word=>!['Shiny','Mega','Red','Alolan','Hisuian'].includes(word)).join(' ').replace(/\s+[ZY]$/i,'');
 const BOSS_EFFECTIVENESS={
   Dusknoir:{super:['Fantasma','Sombrio']},
-  Houndoom:{effective:['Água']},
-  Greninja:{super:['Elétrico']},
+  Houndoom:{effective:['Água','Pedra']},
+  Greninja:{super:['Elétrico','Planta']},
   Mawile:{effective:['Fogo']},
   Tyranitar:{super:['Lutador'],effective:['Água','Planta','Terra','Inseto','Metal','Fada']},
   Absol:{super:['Lutador','Inseto','Fada']},
@@ -1151,18 +1185,30 @@ const BOSS_EFFECTIVENESS={
   Gengar:{effective:['Terra','Psíquico','Fantasma','Sombrio']},
   Kangaskhan:{super:['Lutador']},
   Golurk:{effective:['Água','Planta','Gelo','Fantasma','Sombrio']},
-  Rhyperior:{super:['Água','Planta'],effective:['Gelo','Lutador','Terra','Metal']}
+  Rhyperior:{super:['Água','Planta'],effective:['Gelo','Lutador','Terra','Metal']},
+  Mewtwo:{super:['Inseto','Fantasma','Sombrio']}
 };
 const bossMatchupOptions=(name,mode)=>{
-  const references=BOSS_NORMAL_CHOICES[bossBaseSpecies(name)]||[];
+  const species=bossBaseSpecies(name);
+  const references=BOSS_NORMAL_CHOICES[species]||[];
+  const extraElements=new Set(BOSS_EXTRA_ELEMENTS[species]||[]);
+  const chart=BOSS_EFFECTIVENESS[species]||{};
   if(mode.label==='Normal'){
-    return references.map(([referenceName,element],index)=>{
-      const pokemon=NORMAL_POKEMON.find(item=>item.name===referenceName);
+    const exact=references.map(([referenceName,element],index)=>{
+      const pokemon=NORMAL_POKEMON.find(item=>item.name===referenceName)||BOSS_NORMAL_ONLY[species]?.find(item=>item.name===referenceName);
       return pokemon?{pokemon,index,element}:null;
     }).filter(Boolean);
+    const exactNames=new Set(exact.map(option=>option.pokemon.name));
+    const extra=NORMAL_POKEMON.map((pokemon,index)=>{
+      if(exactNames.has(pokemon.name))return null;
+      const match=pokemon.types.map(element=>({element,rank:chart.super?.includes(element)?2:chart.effective?.includes(element)?1:0}))
+        .filter(option=>extraElements.has(option.element)&&option.rank>0)
+        .sort((a,b)=>b.rank-a.rank)[0];
+      return match?{pokemon,index,...match}:null;
+    }).filter(Boolean);
+    return [...exact,...extra];
   }
-  const selectedElements=new Set(references.map(([,element])=>element));
-  const chart=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{};
+  const selectedElements=new Set([...references.map(([,element])=>element),...extraElements]);
   const candidates=mode.pool.map((pokemon,index)=>{
     const match=pokemon.types.map(element=>({
       element,
@@ -1179,7 +1225,7 @@ const bossMatchups=(team,mode)=>team.map(raw=>({
   device:/\*$/.test(raw),
   options:bossMatchupOptions(raw.replace(/\*$/,''),mode)
 }));
-const bossMatchButtonsHTML=id=>'<aside class="boss-difficulty" aria-label="Sugestões de equipe por dificuldade"><h4>Ver o que usar</h4>'+Object.values(BOSS_MODE_DATA).map(mode=>'<button type="button" class="boss-mode-btn" data-boss-match="'+attr(id)+'" data-boss-mode="'+mode.label+'" aria-haspopup="dialog" aria-label="Ver sugestões para '+attr(mode.label)+'"><span>'+mode.label+'</span><small>'+mode.tier+'</small></button>').join('')+'</aside>';
+const bossMatchButtonsHTML=id=>{const active=bossModes[id]||otddMode;return '<aside class="boss-difficulty" aria-label="Sugestões de equipe"><h4>Escolha a dificuldade</h4><p>Veja o que usar contra cada Pokémon.</p><div class="boss-open-list">'+Object.values(BOSS_MODE_DATA).map(mode=>'<button type="button" class="boss-open-btn'+(active===mode.label?' is-selected':'')+'" data-boss-match="'+attr(id)+'" data-boss-mode="'+mode.label+'" aria-pressed="'+(active===mode.label)+'" aria-haspopup="dialog" aria-label="'+mode.label+' · '+mode.tier+': ver sugestões de equipe"><span class="boss-open-top"><strong>'+mode.label+'</strong><small class="boss-open-tier">'+mode.tier+'</small></span><span class="boss-open-action">Ver sugestões <span aria-hidden="true">↗</span></span></button>').join('')+'</div></aside>'};
 
 function bodyHTML(u){
   const title=`<h3 class="utitle">${fmt(u.t)}</h3>`;
@@ -1463,20 +1509,26 @@ function openClanDialog(id){
   syncClanDialog();clanDialog.showModal();$('#clanDialogClose').focus();
 }
 const tmDialog=$('#tmDialog');let tmOpenType='',tmOpener=null,tmExcluded=[];
-const bossMatchDialog=$('#bossMatchDialog');let bossMatchOpener=null;
-const bossMatchPokemonHTML=(name,art,device=false)=>{
-  const clean=name.replace(/\s*\(TM\)$/i,'');
+const bossMatchDialog=$('#bossMatchDialog');let bossMatchOpener=null,bossMatchId='';
+const bossMatchPokemonHTML=(name,art,device=false,showTM=false)=>{
+  const clean=showTM?name:name.replace(/\s*\(TM\)$/i,'');
   const image=art||POKE_ART[name]||POKE_ART[clean];
-  return '<span class="pokemon-mark">'+(image?'<img class="poke-icon" src="'+attr(image)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+attr(clean)+'</span></span>'+(device?'<span class="boss-match-device">DEVICE</span>':'');
+  return '<span class="pokemon-mark">'+(image?'<img class="poke-icon" src="'+attr(image)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+attr(clean)+'</span>'+(device?'<span class="boss-match-device">DEVICE</span>':'')+'</span>';
 };
-function openBossMatchDialog(id,modeName,opener){
+function renderBossMatchDialog(id,modeName){
   const unit=unitById[id],mode=BOSS_MODE_DATA[modeName];
   if(!unit||!mode||!BOSS_MATCH_IDS.has(id))return;
-  bossMatchOpener=opener||document.activeElement;
+  bossModes[id]=mode.label;
   $('#bossMatchTitle').textContent=unit.t+' · '+mode.label;
-  $('#bossMatchIntro').innerHTML='No Normal, sigo exatamente a tabela enviada. Em Hard e Extreme, uso os mesmos elementos e priorizo super efetivo; se não houver opção, mostro efetivo.';
+  $('#bossMatchModes').innerHTML=Object.values(BOSS_MODE_DATA).map(item=>'<button type="button" class="boss-mode-tab" role="tab" aria-selected="'+(item.label===mode.label)+'" data-boss-tab="'+item.label+'"><span>'+item.label+'</span><small>'+item.tier+'</small></button>').join('');
   const pairs=bossMatchups(unit.team||[],mode);
-  $('#bossMatchContent').innerHTML=pairs.map(pair=>'<div class="boss-match-row"><div class="boss-match-side left">'+bossMatchPokemonHTML(pair.enemy,POKE_ART[pair.enemy],pair.device)+'</div><span class="boss-match-vs" aria-hidden="true">VS</span><div class="boss-match-options">'+(pair.options.length?pair.options.map(option=>'<span class="boss-counter">'+bossMatchPokemonHTML(option.pokemon.name,option.pokemon.art)+'</span>').join(''):'<span class="boss-match-empty">Sem OTDD cadastrado para este confronto neste modo.</span>')+'</div></div>').join('');
+  $('#bossMatchContent').innerHTML=pairs.map(pair=>'<div class="boss-match-row"><div class="boss-match-side left">'+bossMatchPokemonHTML(pair.enemy,POKE_ART[pair.enemy],pair.device)+'</div><span class="boss-match-vs" aria-hidden="true">VS</span><div class="boss-match-options">'+(pair.options.length?pair.options.map(option=>'<span class="boss-counter">'+bossMatchPokemonHTML(option.pokemon.name,option.pokemon.art,false,mode.label==='Extreme')+'</span>').join(''):'<span class="boss-match-empty">Sem OTDD cadastrado para este confronto neste modo.</span>')+'</div></div>').join('');
+  $$('[data-boss-match]').filter(button=>button.dataset.bossMatch===id).forEach(button=>{const selected=button.dataset.bossMode===mode.label;button.setAttribute('aria-pressed',String(selected));button.classList.toggle('is-selected',selected)});
+}
+function openBossMatchDialog(id,modeName,opener){
+  if(!unitById[id]||!BOSS_MODE_DATA[modeName]||!BOSS_MATCH_IDS.has(id))return;
+  bossMatchId=id;bossMatchOpener=opener||document.activeElement;
+  renderBossMatchDialog(id,modeName);
   bossMatchDialog.showModal();$('#bossMatchClose').focus();
 }
 
@@ -1528,6 +1580,7 @@ const stepLB=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;showLB()
 /* ===================== eventos ===================== */
 document.addEventListener('click',e=>{
   const t=e.target;
+  const bossTab=t.closest('[data-boss-tab]');if(bossTab&&bossMatchId){const mode=bossTab.dataset.bossTab;renderBossMatchDialog(bossMatchId,mode);$('#bossMatchModes').querySelector('[data-boss-tab="'+mode+'"]').focus();return}
   const bossMatch=t.closest('[data-boss-match]');if(bossMatch){openBossMatchDialog(bossMatch.dataset.bossMatch,bossMatch.dataset.bossMode,bossMatch);return}
   const mode=t.closest('[data-otdd-mode]');if(mode){setOTDDMode(mode.dataset.otddMode);return}
   const useType=t.closest('[data-use="1"]');if(useType){openTMDialog(useType.dataset.type,useType,(useType.dataset.exclude||'').split('|').filter(Boolean));return}
@@ -1576,7 +1629,7 @@ safeDialog.addEventListener('close',()=>{safeOpener?.focus();safeOpener=null});
 safeDialog.addEventListener('click',e=>{if(e.target===safeDialog)safeDialog.close()});
 $('#tmDialogClose').addEventListener('click',()=>tmDialog.close());
 $('#bossMatchClose').addEventListener('click',()=>bossMatchDialog.close());
-bossMatchDialog.addEventListener('close',()=>{bossMatchOpener?.focus();bossMatchOpener=null});
+bossMatchDialog.addEventListener('close',()=>{bossMatchOpener?.focus();bossMatchOpener=null;bossMatchId=''});
 bossMatchDialog.addEventListener('click',e=>{if(e.target===bossMatchDialog)bossMatchDialog.close()});
 tmDialog.addEventListener('close',()=>{tmOpenType='';tmExcluded=[];tmOpener?.focus();tmOpener=null});
 tmDialog.addEventListener('click',e=>{if(e.target===tmDialog)tmDialog.close()});
