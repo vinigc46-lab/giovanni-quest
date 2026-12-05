@@ -857,6 +857,7 @@ const NORMAL_ART={
   'Shiny Wigglytuff':'https://wiki.pokexgames.com/images/c/c7/040_-_Shiny_Wigglytuff.png',
   'Shiny Piloswine':'https://wiki.pokexgames.com/images/3/36/221_-_Shiny_Piloswine.png',
   'Shiny Flareon':'https://wiki.pokexgames.com/images/7/7d/ShiFlareon.gif',
+  'Lycanroc Dusk Form':'https://wiki.pokexgames.com/images/f/fb/745-Lycanroc_Dusk_Form.png',
   'Shiny Octillery':'https://wiki.pokexgames.com/images/5/53/224_-_Shiny_Octillery.png',
   'Shiny Jolteon':'https://wiki.pokexgames.com/images/3/30/Shijolteon.gif',
   Gothitelle:'https://wiki.pokexgames.com/images/b/ba/576-Gothitelle.png',
@@ -873,7 +874,7 @@ const NORMAL_POKEMON=[
   ['Shiny Sandslash',['Terra']],['Mienshao',['Lutador']],['Gothitelle',['Psíquico']],['Shiny Flareon',['Fogo']],
   ['Greninja',['Água']],['Shiny Octillery',['Água']],['Shiny Golduck',['Água']],['Hydreigon',['Sombrio']],
   ['Shiny Jolteon',['Elétrico']],['Shiny Piloswine',['Gelo']],['Copperajah',['Metal']],
-  ['Shiny Vileplume',['Planta']],['Shiny Wigglytuff',['Fada']],['Noivern',['Voador']],
+  ['Shiny Vileplume',['Planta']],['Shiny Wigglytuff',['Fada']],['Noivern',['Voador']],['Lycanroc Dusk Form',['Pedra']],
   ['Sneasler',['Lutador','Veneno']],['Garbodor',['Veneno']]
 ].map(([name,types])=>({id:'normal-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:'T2 OTDD',tier:'T2',art:NORMAL_ART[name]||POKE_ART[name],wiki:name}));
 const HARD_ART={
@@ -924,7 +925,7 @@ const phases=[
 ]},
 {id:'caos',no:3,title:'Caos: duelos por clã',layout:'clans',intro:'Os NPCs usam os Pokémon roubados. Escolha a ordem dos dez clãs e consulte cada equipe e o que usar contra ela.',
  callouts:[{c:'red',h:'**Regras:** batalhas 1 contra 1; um Pokémon usado na batalha não pode ser chamado de novo. Berries não funcionam. O tipo mostrado é o elemento que o Pokémon do NPC está usando.'}],units:[
- clan('Volcanic','🔥','6/64/Volcanic1.png','3132, 30306, 11','','npc-interface-volcanic.png',[m('Alolan Marowak','Fantasma',['Sombrio']),m('Mega Houndoom','Sombrio / Fogo',['Fada','Lutador']),m('Hisuian Arcanine','Fogo',['Água'],1)]),
+ clan('Volcanic','🔥','6/64/Volcanic1.png','3132, 30306, 11','','npc-interface-volcanic.png',[m('Alolan Marowak','Fantasma',['Sombrio']),m('Mega Houndoom','Sombrio / Fogo',['Lutador','Pedra']),m('Hisuian Arcanine','Fogo',['Água'],1)]),
  clan('Orebound','🪨','e/e2/Orebound1.png','3618, 30065, 9','','npc-interface-orebound.png',[m('Ursaluna','Terra',['Planta','Gelo']),m('Shiny Magcargo','Pedra',['Lutador','Água']),m('TM Crystal Onix','Pedra',['Lutador','Metal'],1)]),
  clan('Wingeon','🪽','0/0c/Wingeon1.png','3546, 30009, 3','','npc-interface-wingeon.png',[m('Aerodactyl','Pedra',['Metal']),m('TM Charizard X','Dragão',['Fada'],1),m('Shiny Mantine','Água',['Elétrico'])]),
  clan('Psycraft','🔮','5/59/Psycraft1.png','2897, 30517, 9','','npc-interface-psycraft.png',[m('Metagross','Metal',['Terra','Fogo']),m('TM Mega Altaria','Fada',['Veneno','Metal']),m('Wyrdeer','Psíquico',['Inseto','Sombrio'],1)]),
