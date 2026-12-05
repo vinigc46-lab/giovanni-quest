@@ -357,6 +357,11 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .safe-element strong{color:var(--text)}
 .safe-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .safe-card-foot strong{color:var(--tape)}
+.farm-heading{margin:34px 0 8px;font:800 clamp(36px,6vw,54px)/1 var(--head);letter-spacing:.02em}
+.farm-intro{max-width:70ch;margin:0 0 20px;color:var(--muted)}
+.farm-empty{max-width:800px;padding:22px;border:1px solid var(--line2);border-left:3px solid var(--red);border-radius:8px;background:#000}
+.farm-empty h2{margin:0 0 6px;font:800 25px/1.1 var(--head);letter-spacing:.02em}
+.farm-empty p{margin:0;color:#c3cbd6}
 .safe-dialog{width:min(920px,calc(100vw - 24px));max-height:min(90dvh,900px)}
 .safe-dialog .tm-dialog-head{align-items:center}
 .safe-dialog-head h2{margin:0;font:800 27px/1.05 var(--head);letter-spacing:.02em}
@@ -472,7 +477,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 @media print{
   html,body{background:#fff!important;color:#111}
   body::before,.topbar,.goto,.tick,.tools,.mnav,.tfilter,.ftabs,.btn,.foot .row,#tip,#toast{display:none!important}
-  #view-cover,#view-mission,#view-safe{display:none!important}
+  #view-cover,#view-mission,#view-safe,#view-farm{display:none!important}
   #view-full{display:block!important}
   .unit,.callout,.info,.crow,.vsrow,.mon{background:#fff!important;color:#111!important;border-color:#bbb!important}.crow td{background:#fff!important;color:#111!important;border-color:#aaa!important}.clist th{color:#111!important;border-color:#aaa!important}
   .ubody p,.reward ul,.pintro{color:#222!important}
@@ -485,7 +490,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .focus-actions{display:flex;justify-content:flex-end;margin:0 0 8px}.focus-mode .topbar .topin,.focus-mode #view-cover,.focus-mode #view-full{display:none!important}.focus-mode #view-mission .rail,.focus-mode #view-mission .later,.focus-mode .mhint{display:none!important}.focus-mode #view-mission .mission-wrap{max-width:920px;padding-top:24px}
 
 #vagalumes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#view-cover,#view-mission,#view-full,#view-safe{position:relative;z-index:1}
+#view-cover,#view-mission,#view-full,#view-safe,#view-farm{position:relative;z-index:1}
 @media print{#vagalumes{display:none!important}}
 @keyframes cover-drop-in{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cover-left-in{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:translateX(0)}}
@@ -514,6 +519,7 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
       <button class="tab" role="tab" data-view="mission" type="button">Missão</button>
       <button class="tab" role="tab" data-view="full" type="button">Guia completo</button>
       <button class="tab" role="tab" data-view="safe" type="button">Safe Spots</button>
+      <button class="tab" role="tab" data-view="farm" type="button">Farm pós-quest</button>
     </nav>
     <div class="searchbox"><input id="search" type="search" placeholder="Buscar no guia" aria-label="Buscar no guia" autocomplete="off"><kbd>/</kbd></div>
     <div class="musicbox"><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"><span class="music-icon" aria-hidden="true">♫</span><span id="musicLabel">Tocar trilha</span></button><label class="music-volume"><input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Volume da música de fundo" title="Volume da música"></label></div>
@@ -622,6 +628,17 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
         <span class="safe-card-main"><span class="safe-card-icon"><img src="https://wiki.pokexgames.com/images/9/98/Dark1.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><strong class="safe-card-title">Murky Cave</strong><span class="safe-element"><img src="https://wiki.pokexgames.com/images/9/98/Dark1.png" alt="" loading="lazy" referrerpolicy="no-referrer">Elemento da dungeon: <strong>Noturno</strong></span></span></span>
         <span class="safe-card-foot"><span>2 andares · 31 safe spots · 1 Pokémon perdido</span><span><strong>Abrir safe spots →</strong></span></span>
       </button>
+    </div>
+  </div>
+</section>
+
+<section id="view-farm" hidden>
+  <div class="full-wrap">
+    <h1 class="farm-heading">Farm pós-quest</h1>
+    <p class="farm-intro">Spots, rotas e recomendações de Pokémon para farmar depois de concluir a Operação Giovanni.</p>
+    <div class="farm-empty">
+      <h2>Área de farm</h2>
+      <p>Esta seção está reservada para reunir os locais, as rotas e os Pokémon que você usa no farm pós-quest.</p>
     </div>
   </div>
 </section>
@@ -1100,31 +1117,30 @@ const BOSS_EFFECTIVENESS={
 };
 const bossBaseSpecies=name=>name.replace(/\*/g,'').replace(/\s*\(TM\)$/i,'').split(/\s+/).filter(word=>!['Shiny','Mega','Red','Alolan','Hisuian'].includes(word)).join(' ').replace(/\s+[ZY]$/i,'');
 const bossMatchupOptions=(name,pool)=>{
-  const weakness=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{super:[],effective:[]};
+  const weakness=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{};
+  const superTypes=weakness.super||[],effectiveTypes=weakness.effective||[];
   return pool.map((pokemon,index)=>{
-    const score=Math.max(0,...pokemon.types.map(type=>weakness.super.includes(type)?3:weakness.effective.includes(type)?2:0));
+    const score=Math.max(0,...pokemon.types.map(type=>superTypes.includes(type)?3:effectiveTypes.includes(type)?2:0));
     return score?{pokemon,index,score}:null;
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
 };
 const bestBossMatchups=(team,pool)=>{
   const options=team.map(raw=>bossMatchupOptions(raw.replace(/\*$/,''),pool));
   const order=options.map((_,index)=>index).sort((a,b)=>options[a].length-options[b].length);
-  const current=Array(team.length).fill(null);let best=Array(team.length).fill(null),bestCount=-1,bestScore=-1;
-  const used=new Set();
-  const search=(position,count,score)=>{
-    if(position===order.length){
-      if(count>bestCount||(count===bestCount&&score>bestScore)){bestCount=count;bestScore=score;best=current.slice()}
-      return;
-    }
-    const row=order[position];
+  const assigned=Array(pool.length).fill(-1),selected=Array(team.length).fill(null);
+  const place=(row,seen)=>{
     for(const option of options[row]){
-      if(used.has(option.index))continue;
-      used.add(option.index);current[row]=option;search(position+1,count+1,score+option.score);used.delete(option.index);current[row]=null;
+      if(seen.has(option.index))continue;
+      seen.add(option.index);
+      const previous=assigned[option.index];
+      if(previous===-1||place(previous,seen)){
+        assigned[option.index]=row;selected[row]=option;return true;
+      }
     }
-    search(position+1,count,score);
+    return false;
   };
-  search(0,0,0);
-  return team.map((raw,index)=>({enemy:raw.replace(/\*$/,''),device:/\*$/.test(raw),pick:best[index]||options[index][0]||null}));
+  order.forEach(row=>place(row,new Set()));
+  return team.map((raw,index)=>({enemy:raw.replace(/\*$/,''),device:/\*$/.test(raw),pick:selected[index]||options[index][0]||null}));
 };
 const bossMatchButtonsHTML=id=>'<aside class="boss-difficulty" aria-label="Sugestões de equipe por dificuldade"><h4>Ver o que usar</h4>'+Object.values(BOSS_MODE_DATA).map(mode=>'<button type="button" class="boss-mode-btn" data-boss-match="'+attr(id)+'" data-boss-mode="'+mode.label+'" aria-haspopup="dialog" aria-label="Ver sugestões para '+attr(mode.label)+'"><span>'+mode.label+'</span><small>'+mode.tier+'</small></button>').join('')+'</aside>';
 
@@ -1307,7 +1323,7 @@ function refresh(){
 function setView(v,scroll){
   view=v;store.set('view',v);
   if(v!=='mission')lastViewWasMission=false;
-  ['cover','mission','full','safe'].forEach(n=>{$('#view-'+n).hidden=n!==v});
+  ['cover','mission','full','safe','farm'].forEach(n=>{$('#view-'+n).hidden=n!==v});
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
   if(v==='mission')renderMission();
   if(scroll!==false)window.scrollTo({top:0});
