@@ -1088,52 +1088,96 @@ const BOSS_MODE_DATA={
   Hard:{label:'Hard',tier:'T1H + T1C OTDD',pool:HARD_POKEMON},
   Extreme:{label:'Extreme',tier:'TM OTDD',pool:TM_POKEMON}
 };
+const BOSS_NORMAL_CHOICES={
+  Dusknoir:[['Hydreigon','Sombrio']],
+  Houndoom:[['Shiny Octillery','Água'],['Shiny Golduck','Água'],['Greninja','Água']],
+  Greninja:[['Shiny Jolteon','Elétrico']],
+  Mawile:[['Shiny Flareon','Fogo']],
+  Tyranitar:[['Mienshao','Lutador']],
+  Absol:[['Shiny Wigglytuff','Fada']],
+  Gardevoir:[['Sneasler','Veneno'],['Garbodor','Veneno'],['Copperajah','Metal']],
+  Milotic:[['Shiny Vileplume','Planta'],['Shiny Jolteon','Elétrico']],
+  Delphox:[['Shiny Octillery','Água'],['Shiny Golduck','Água'],['Greninja','Água']],
+  Lopunny:[['Gothitelle','Psíquico'],['Shiny Wigglytuff','Fada'],['Noivern','Voador']],
+  Meowstic:[['Hydreigon','Sombrio']],
+  Gyarados:[['Mienshao','Lutador'],['Shiny Wigglytuff','Fada']],
+  Magmortar:[['Shiny Octillery','Água'],['Shiny Golduck','Água'],['Greninja','Água']],
+  Alakazam:[['Hydreigon','Sombrio']],
+  Scolipede:[['Noivern','Voador']],
+  Manectric:[['Shiny Sandslash','Terra']],
+  Staraptor:[['Shiny Jolteon','Elétrico']],
+  Lucario:[['Shiny Flareon','Fogo']],
+  Aggron:[['Shiny Flareon','Fogo']],
+  Swampert:[['Shiny Vileplume','Planta']],
+  Slaking:[['Mienshao','Lutador']],
+  Pidgeot:[['Shiny Jolteon','Elétrico']],
+  Scrafty:[['Shiny Wigglytuff','Fada']],
+  Raichu:[['Shiny Sandslash','Terra']],
+  Pyroar:[['Shiny Octillery','Água'],['Shiny Golduck','Água'],['Greninja','Água']],
+  Chesnaught:[['Noivern','Voador']],
+  Gengar:[['Hydreigon','Sombrio']],
+  Kangaskhan:[['Mienshao','Lutador']],
+  Golurk:[['Shiny Vileplume','Planta']],
+  Rhyperior:[['Copperajah','Metal']],
+};
+const bossBaseSpecies=name=>name.replace(/\*/g,'').replace(/\s*\(TM\)$/i,'').split(/\s+/).filter(word=>!['Shiny','Mega','Red','Alolan','Hisuian'].includes(word)).join(' ').replace(/\s+[ZY]$/i,'');
 const BOSS_EFFECTIVENESS={
+  Dusknoir:{super:['Fantasma','Sombrio']},
+  Houndoom:{effective:['Água']},
+  Greninja:{super:['Elétrico']},
+  Mawile:{effective:['Fogo']},
+  Tyranitar:{super:['Lutador'],effective:['Água','Planta','Terra','Inseto','Metal','Fada']},
+  Absol:{super:['Lutador','Inseto','Fada']},
+  Gardevoir:{effective:['Veneno','Fantasma','Metal']},
+  Milotic:{super:['Planta','Elétrico']},
+  Delphox:{effective:['Água']},
+  Lopunny:{super:['Lutador','Psíquico','Fada','Voador']},
+  Meowstic:{super:['Inseto','Fantasma','Sombrio']},
+  Gyarados:{super:['Elétrico','Lutador','Fada']},
   Magmortar:{super:['Água','Terra','Pedra']},
   Alakazam:{super:['Inseto','Fantasma','Sombrio']},
   Scolipede:{effective:['Fogo','Voador','Psíquico','Pedra']},
   Manectric:{super:['Terra']},
   Staraptor:{effective:['Elétrico','Gelo','Pedra']},
   Lucario:{effective:['Fogo','Lutador','Terra']},
-  Gardevoir:{effective:['Veneno','Fantasma','Metal']},
-  Milotic:{super:['Planta','Elétrico']},
-  Delphox:{effective:['Água','Terra','Pedra','Fantasma','Sombrio']},
-  Lopunny:{super:['Lutador']},
-  Meowstic:{super:['Inseto','Fantasma','Sombrio']},
-  Gyarados:{super:['Elétrico'],effective:['Pedra']},
-  Aggron:{super:['Lutador','Terra'],effective:['Água']},
+  Aggron:{super:['Lutador','Terra'],effective:['Fogo','Água']},
   Swampert:{super:['Planta']},
   Slaking:{super:['Lutador']},
   Pidgeot:{effective:['Elétrico','Gelo','Pedra']},
   Scrafty:{super:['Fada'],effective:['Lutador','Voador']},
   Raichu:{super:['Terra']},
-  Dusknoir:{super:['Fantasma','Sombrio']},
-  Houndoom:{effective:['Água','Lutador','Terra','Pedra']},
-  Greninja:{super:['Planta','Elétrico']},
-  Mawile:{effective:['Fogo','Terra']},
-  Tyranitar:{super:['Lutador'],effective:['Água','Planta','Terra','Inseto','Metal','Fada']},
-  Absol:{super:['Lutador','Inseto','Fada']},
   Pyroar:{effective:['Água','Lutador','Terra','Pedra']},
   Chesnaught:{super:['Voador'],effective:['Fogo','Gelo','Veneno','Psíquico','Fada']},
   Gengar:{effective:['Terra','Psíquico','Fantasma','Sombrio']},
   Kangaskhan:{super:['Lutador']},
   Golurk:{effective:['Água','Planta','Gelo','Fantasma','Sombrio']},
-  Rhyperior:{super:['Água','Planta'],effective:['Gelo','Lutador','Terra','Metal']},
-  Mewtwo:{super:['Inseto','Fantasma','Sombrio']}
+  Rhyperior:{super:['Água','Planta'],effective:['Gelo','Lutador','Terra','Metal']}
 };
-const bossBaseSpecies=name=>name.replace(/\*/g,'').replace(/\s*\(TM\)$/i,'').split(/\s+/).filter(word=>!['Shiny','Mega','Red','Alolan','Hisuian'].includes(word)).join(' ').replace(/\s+[ZY]$/i,'');
-const bossMatchupOptions=(name,pool)=>{
-  const weakness=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{};
-  const superTypes=weakness.super||[],effectiveTypes=weakness.effective||[];
-  return pool.map((pokemon,index)=>{
-    const score=Math.max(0,...pokemon.types.map(type=>superTypes.includes(type)?3:effectiveTypes.includes(type)?2:0));
-    return score?{pokemon,index,score}:null;
-  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+const bossMatchupOptions=(name,mode)=>{
+  const references=BOSS_NORMAL_CHOICES[bossBaseSpecies(name)]||[];
+  if(mode.label==='Normal'){
+    return references.map(([referenceName,element],index)=>{
+      const pokemon=NORMAL_POKEMON.find(item=>item.name===referenceName);
+      return pokemon?{pokemon,index,element}:null;
+    }).filter(Boolean);
+  }
+  const selectedElements=new Set(references.map(([,element])=>element));
+  const chart=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{};
+  const candidates=mode.pool.map((pokemon,index)=>{
+    const match=pokemon.types.map(element=>({
+      element,
+      rank:chart.super?.includes(element)?2:chart.effective?.includes(element)?1:0
+    })).filter(option=>selectedElements.has(option.element)&&option.rank>0)
+      .sort((a,b)=>b.rank-a.rank)[0];
+    return match?{pokemon,index,...match}:null;
+  }).filter(Boolean);
+  const bestRank=Math.max(0,...candidates.map(option=>option.rank));
+  return candidates.filter(option=>option.rank===bestRank);
 };
-const bossMatchups=(team,pool)=>team.map(raw=>({
+const bossMatchups=(team,mode)=>team.map(raw=>({
   enemy:raw.replace(/\*$/,''),
   device:/\*$/.test(raw),
-  options:bossMatchupOptions(raw.replace(/\*$/,''),pool)
+  options:bossMatchupOptions(raw.replace(/\*$/,''),mode)
 }));
 const bossMatchButtonsHTML=id=>'<aside class="boss-difficulty" aria-label="Sugestões de equipe por dificuldade"><h4>Ver o que usar</h4>'+Object.values(BOSS_MODE_DATA).map(mode=>'<button type="button" class="boss-mode-btn" data-boss-match="'+attr(id)+'" data-boss-mode="'+mode.label+'" aria-haspopup="dialog" aria-label="Ver sugestões para '+attr(mode.label)+'"><span>'+mode.label+'</span><small>'+mode.tier+'</small></button>').join('')+'</aside>';
 
@@ -1421,7 +1465,7 @@ function openClanDialog(id){
 const tmDialog=$('#tmDialog');let tmOpenType='',tmOpener=null,tmExcluded=[];
 const bossMatchDialog=$('#bossMatchDialog');let bossMatchOpener=null;
 const bossMatchPokemonHTML=(name,art,device=false)=>{
-  const clean=name.replace(/\\s*\\(TM\\)$/i,'');
+  const clean=name.replace(/\s*\(TM\)$/i,'');
   const image=art||POKE_ART[name]||POKE_ART[clean];
   return '<span class="pokemon-mark">'+(image?'<img class="poke-icon" src="'+attr(image)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+attr(clean)+'</span></span>'+(device?'<span class="boss-match-device">DEVICE</span>':'');
 };
@@ -1430,8 +1474,8 @@ function openBossMatchDialog(id,modeName,opener){
   if(!unit||!mode||!BOSS_MATCH_IDS.has(id))return;
   bossMatchOpener=opener||document.activeElement;
   $('#bossMatchTitle').textContent=unit.t+' · '+mode.label;
-  $('#bossMatchIntro').innerHTML='Opções <strong>'+attr(mode.tier)+'</strong> efetivas contra cada Pokémon do NPC, conforme as fraquezas elementares da espécie listada.';
-  const pairs=bossMatchups(unit.team||[],mode.pool);
+  $('#bossMatchIntro').innerHTML='No Normal, sigo exatamente a tabela enviada. Em Hard e Extreme, uso os mesmos elementos e priorizo super efetivo; se não houver opção, mostro efetivo.';
+  const pairs=bossMatchups(unit.team||[],mode);
   $('#bossMatchContent').innerHTML=pairs.map(pair=>'<div class="boss-match-row"><div class="boss-match-side left">'+bossMatchPokemonHTML(pair.enemy,POKE_ART[pair.enemy],pair.device)+'</div><span class="boss-match-vs" aria-hidden="true">VS</span><div class="boss-match-options">'+(pair.options.length?pair.options.map(option=>'<span class="boss-counter">'+bossMatchPokemonHTML(option.pokemon.name,option.pokemon.art)+'</span>').join(''):'<span class="boss-match-empty">Sem OTDD cadastrado para este confronto neste modo.</span>')+'</div></div>').join('');
   bossMatchDialog.showModal();$('#bossMatchClose').focus();
 }
