@@ -789,7 +789,8 @@ const NORMAL_ART={
   Mienshao:'https://wiki.pokexgames.com/images/e/e9/620-Mienshao.png',
   Hydreigon:'https://wiki.pokexgames.com/images/4/45/635-Hydreigon.png',
   Greninja:'https://wiki.pokexgames.com/images/5/50/658-Greninja.png',
-  'Rotom Wash':'https://wiki.pokexgames.com/images/e/e0/479_-_Rotom-Wash.gif',
+  Sneasler:'https://wiki.pokexgames.com/images/f/f0/903_-_Sneasler.png',
+  Garbodor:'https://wiki.pokexgames.com/images/d/d0/569-Garbodor.png',
   'Shiny Vileplume':'https://wiki.pokexgames.com/images/c/c6/ShinyVileplumepxg.gif',
   Noivern:'https://wiki.pokexgames.com/images/d/d3/715_-_Noivern.png',
   Copperajah:'https://wiki.pokexgames.com/images/5/54/879-Copperajah.png'
@@ -797,10 +798,10 @@ const NORMAL_ART={
 const NORMAL_POKEMON=[
   ['Shiny Sandslash',['Terra']],['Mienshao',['Lutador']],['Gothitelle',['Psíquico']],['Shiny Flareon',['Fogo']],
   ['Greninja',['Água']],['Shiny Octillery',['Água']],['Shiny Golduck',['Água']],['Hydreigon',['Sombrio']],
-  ['Rotom Wash',['Água']],['Shiny Jolteon',['Elétrico']],['Shiny Piloswine',['Gelo']],['Copperajah',['Metal']],
-  ['Shiny Vileplume',['Planta']],['Shiny Wigglytuff',['Fada']],['Noivern',['Voador']]
-].map(([name,types])=>({id:'normal-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:'T2 OTDD',tier:'T2',art:NORMAL_ART[name]||POKE_ART[name],wiki:name==='Rotom Wash'?'Rotom':name}));
-
+  ['Shiny Jolteon',['Elétrico']],['Shiny Piloswine',['Gelo']],['Copperajah',['Metal']],
+  ['Shiny Vileplume',['Planta']],['Shiny Wigglytuff',['Fada']],['Noivern',['Voador']],
+  ['Sneasler',['Lutador','Veneno']],['Garbodor',['Veneno']]
+].map(([name,types])=>({id:'normal-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name,types,role:'T2 OTDD',tier:'T2',art:NORMAL_ART[name]||POKE_ART[name],wiki:name}));
 const HARD_ART={
   'Alolan Sandslash':'https://wiki.pokexgames.com/images/9/9b/028-AlolanSandslash.png',
   'Shiny Marowak':TM_ART['Shiny Marowak (TM)'],
