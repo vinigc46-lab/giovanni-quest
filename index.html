@@ -387,6 +387,25 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .tm-types{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .tm-types .type-icon{width:36px;height:15px;object-fit:contain;image-rendering:pixelated}
 .tm-source{display:block;margin-top:5px;color:var(--tape);font-size:11px}
+.boss-layout{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:16px;align-items:start;margin-top:8px}
+.boss-core{min-width:0}
+.boss-difficulty{display:grid;gap:8px;align-content:start;padding:10px;border:1px solid var(--line);border-radius:8px;background:#080808}
+.boss-difficulty h4{font:700 14px/1.2 var(--body);color:var(--muted);margin:0 0 2px}
+.boss-mode-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:7px 10px;border:1px solid var(--line2);border-radius:7px;background:#111;color:var(--text);font:700 14px/1.2 var(--body);text-align:left}
+.boss-mode-btn:hover{border-color:var(--red2);background:#1a1011}
+.boss-mode-btn small{color:var(--muted);font-size:11px;font-weight:600}
+.boss-mode-btn[data-boss-mode="Extreme"]{border-color:#5b2027}
+.boss-match-dialog{width:min(900px,calc(100vw - 24px));max-height:min(88dvh,820px)}
+.boss-match-intro{margin:0 0 14px;color:var(--muted);font-size:14px}
+.boss-match-list{display:grid;gap:8px}
+.boss-match-row{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:12px;align-items:center;min-height:64px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#080808}
+.boss-match-side{display:flex;align-items:center;gap:10px;min-width:0}
+.boss-match-side.right{justify-content:flex-end;text-align:right}
+.boss-match-side .pokemon-mark{font-weight:700}
+.boss-match-side .poke-icon{width:42px;height:42px}
+.boss-match-vs{color:var(--red2);font:900 15px/1 var(--head);letter-spacing:.08em;text-align:center}
+.boss-match-device{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--tape);border-radius:4px;color:var(--tape);font-size:9px;font-weight:800;letter-spacing:.04em}
+.boss-match-empty{color:var(--muted);font-size:13px}
 .lbmain{overflow:auto;max-height:80vh;display:grid;place-items:center;padding:12px}
 .lbmain img{display:block;max-width:92vw;max-height:76vh;object-fit:contain;cursor:zoom-in}
 #lb.zoomed .lbmain img{max-width:none;max-height:none;cursor:zoom-out}
@@ -430,6 +449,15 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .safe-floor-grid{grid-template-columns:1fr}
   .safe-card-foot{align-items:flex-start;flex-direction:column}
   .tm-grid{grid-template-columns:1fr}
+  .boss-layout{grid-template-columns:1fr;gap:12px}
+  .boss-difficulty{grid-template-columns:1fr}
+  .boss-match-dialog{width:calc(100vw - 14px);max-height:92dvh}
+  .boss-match-dialog .tm-dialog-content{max-height:calc(92dvh - 68px);padding:12px}
+  .boss-match-row{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:8px}
+  .boss-match-side{gap:5px;font-size:12px}
+  .boss-match-side .poke-icon{width:32px;height:32px}
+  .boss-match-side .pokemon-mark{gap:5px}
+  .boss-match-vs{font-size:12px}
   .rail button{font-size:14px;height:36px}
   .clist,.clist tbody{display:block}.clist thead{display:none}.crow{display:grid;grid-template-columns:1fr;gap:2px}.crow td{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:0}.crow td:first-child,.crow td:last-child{border:0;border-radius:0}.crow td::before{content:attr(data-label);flex:0 0 92px;color:var(--muted);font-size:11px;font-weight:700;padding-top:3px}.crow td:first-child{padding-top:9px}.crow td:last-child{padding-bottom:9px}
   .vsrow{grid-template-columns:1fr;gap:2px;text-align:left}.vsrow .vsmon:last-child{text-align:left;justify-content:flex-start}
@@ -626,6 +654,17 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
     <button class="btn small" id="tmDialogClose" type="button">Fechar</button>
   </div>
   <div id="tmDialogContent" class="tm-dialog-content"></div>
+</dialog>
+
+<dialog id="bossMatchDialog" class="tm-dialog boss-match-dialog" aria-labelledby="bossMatchTitle">
+  <div class="tm-dialog-head">
+    <div class="tm-dialog-title"><h2 id="bossMatchTitle">Sugestão de equipe</h2></div>
+    <button class="btn small" id="bossMatchClose" type="button">Fechar</button>
+  </div>
+  <div class="tm-dialog-content">
+    <p class="boss-match-intro" id="bossMatchIntro"></p>
+    <div class="boss-match-list" id="bossMatchContent"></div>
+  </div>
 </dialog>
 
 <dialog id="safeDialog" class="tm-dialog safe-dialog" aria-labelledby="safeDialogTitle">
@@ -935,7 +974,7 @@ const phases=[
 ]},
 {id:'giovanni',no:10,title:'Giovanni, Mewtwo e Mew',intro:'Depois de derrotar todos os executivos, atravesse a porta. Giovanni aguarda na sala seguinte; são três batalhas.',units:[
   {k:'boss',t:'1ª batalha: Giovanni',team:['Shiny Mega Pyroar','Shiny Mega Chesnaught','Shiny Mega Gengar','Shiny Mega Kangaskhan','Shiny Mega Golurk','Shiny Rhyperior*'],imgs:[im('npc-interface-giovanni.png','Interface de duelo da primeira batalha contra Giovanni','Interface do NPC, Giovanni')]},
-  {t:'2ª Batalha: Mewtwo & Giovanni',text:'Enfrente Mewtwo. Após derrotá-lo, ele Mega Evolui para a batalha seguinte e Mew aparece para ajudar.',imgs:[im('npc-interface-mewtwo-batalha.png','Interface Batalha: Mewtwo e Giovanni','Interface de batalha, Mewtwo e Giovanni')]},
+  {k:'boss',t:'2ª Batalha: Mewtwo & Giovanni',team:['Mewtwo'],text:'Enfrente Mewtwo. Após derrotá-lo, ele Mega Evolui para a batalha seguinte e Mew aparece para ajudar.',imgs:[im('npc-interface-mewtwo-batalha.png','Interface Batalha: Mewtwo e Giovanni','Interface de batalha, Mewtwo e Giovanni')]},
   {t:'3ª Batalha: Mew vs Mega Mewtwo',text:'Derrote Mega Mewtwo. Depois, veja a cutscene entre ele e Mew.',imgs:[im('batalha-mega-mewtwo.png','Interface da batalha entre Mew e Mega Mewtwo no modo Extreme','Batalha: Mew vs. Mega Mewtwo')]},
   {t:'Volte a Looker',text:'Volte a Goldenrod e fale com Looker na sala do cofre da delegacia.'}
 ]},
@@ -1020,6 +1059,75 @@ const pokemonMarkHTML=name=>{const art=POKE_ART[name];return '<span class="pokem
 const monsHTML=list=>'<ol class="mons">'+list.map(n=>{const d=n.endsWith('*');const name=d?n.slice(0,-1):n;return '<li class="mon'+(d?' dev':'')+'">'+pokemonMarkHTML(name)+(d?'<button type="button" class="term badge" data-t="device">Device</button>':'')+'</li>'}).join('')+'</ol>';
 const teamsHTML=teams=>teams?teams.map(t=>`<div class="team"><h4>${t.n}${t.tbc?'<span class="tbc">a confirmar</span>':''}</h4>${t.note?`<p class="team-note">${fmt(t.note)}</p>`:t.tbc?`<p>${t.tbc}</p>`:t.l&&t.l.length?monsHTML(t.l):''}</div>`).join(''):'';
 
+const BOSS_MATCH_IDS=new Set(['exec-petrel','exec-ariana','exec-proton','exec-archer','giovanni-1','giovanni-2']);
+const BOSS_MODE_DATA={
+  Normal:{label:'Normal',tier:'T2 OTDD',pool:NORMAL_POKEMON},
+  Hard:{label:'Hard',tier:'T1H + T1C OTDD',pool:HARD_POKEMON},
+  Extreme:{label:'Extreme',tier:'TM OTDD',pool:TM_POKEMON}
+};
+const BOSS_EFFECTIVENESS={
+  Magmortar:{super:['Água','Terra','Pedra']},
+  Alakazam:{super:['Inseto','Fantasma','Sombrio']},
+  Scolipede:{effective:['Fogo','Voador','Psíquico','Pedra']},
+  Manectric:{super:['Terra']},
+  Staraptor:{effective:['Elétrico','Gelo','Pedra']},
+  Lucario:{effective:['Fogo','Lutador','Terra']},
+  Gardevoir:{effective:['Veneno','Fantasma','Metal']},
+  Milotic:{super:['Planta','Elétrico']},
+  Delphox:{effective:['Água','Terra','Pedra','Fantasma','Sombrio']},
+  Lopunny:{super:['Lutador']},
+  Meowstic:{super:['Inseto','Fantasma','Sombrio']},
+  Gyarados:{super:['Elétrico'],effective:['Pedra']},
+  Aggron:{super:['Lutador','Terra'],effective:['Água']},
+  Swampert:{super:['Planta']},
+  Slaking:{super:['Lutador']},
+  Pidgeot:{effective:['Elétrico','Gelo','Pedra']},
+  Scrafty:{super:['Fada'],effective:['Lutador','Voador']},
+  Raichu:{super:['Terra']},
+  Dusknoir:{super:['Fantasma','Sombrio']},
+  Houndoom:{effective:['Água','Lutador','Terra','Pedra']},
+  Greninja:{super:['Planta','Elétrico']},
+  Mawile:{effective:['Fogo','Terra']},
+  Tyranitar:{super:['Lutador'],effective:['Água','Planta','Terra','Inseto','Metal','Fada']},
+  Absol:{super:['Lutador','Inseto','Fada']},
+  Pyroar:{effective:['Água','Lutador','Terra','Pedra']},
+  Chesnaught:{super:['Voador'],effective:['Fogo','Gelo','Veneno','Psíquico','Fada']},
+  Gengar:{effective:['Terra','Psíquico','Fantasma','Sombrio']},
+  Kangaskhan:{super:['Lutador']},
+  Golurk:{effective:['Água','Planta','Gelo','Fantasma','Sombrio']},
+  Rhyperior:{super:['Água','Planta'],effective:['Gelo','Lutador','Terra','Metal']},
+  Mewtwo:{super:['Inseto','Fantasma','Sombrio']}
+};
+const bossBaseSpecies=name=>name.replace(/\*/g,'').replace(/\s*\(TM\)$/i,'').split(/\s+/).filter(word=>!['Shiny','Mega','Red','Alolan','Hisuian'].includes(word)).join(' ').replace(/\s+[ZY]$/i,'');
+const bossMatchupOptions=(name,pool)=>{
+  const weakness=BOSS_EFFECTIVENESS[bossBaseSpecies(name)]||{super:[],effective:[]};
+  return pool.map((pokemon,index)=>{
+    const score=Math.max(0,...pokemon.types.map(type=>weakness.super.includes(type)?3:weakness.effective.includes(type)?2:0));
+    return score?{pokemon,index,score}:null;
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+};
+const bestBossMatchups=(team,pool)=>{
+  const options=team.map(raw=>bossMatchupOptions(raw.replace(/\*$/,''),pool));
+  const order=options.map((_,index)=>index).sort((a,b)=>options[a].length-options[b].length);
+  const current=Array(team.length).fill(null);let best=Array(team.length).fill(null),bestCount=-1,bestScore=-1;
+  const used=new Set();
+  const search=(position,count,score)=>{
+    if(position===order.length){
+      if(count>bestCount||(count===bestCount&&score>bestScore)){bestCount=count;bestScore=score;best=current.slice()}
+      return;
+    }
+    const row=order[position];
+    for(const option of options[row]){
+      if(used.has(option.index))continue;
+      used.add(option.index);current[row]=option;search(position+1,count+1,score+option.score);used.delete(option.index);current[row]=null;
+    }
+    search(position+1,count,score);
+  };
+  search(0,0,0);
+  return team.map((raw,index)=>({enemy:raw.replace(/\*$/,''),device:/\*$/.test(raw),pick:best[index]||options[index][0]||null}));
+};
+const bossMatchButtonsHTML=id=>'<aside class="boss-difficulty" aria-label="Sugestões de equipe por dificuldade"><h4>Ver o que usar</h4>'+Object.values(BOSS_MODE_DATA).map(mode=>'<button type="button" class="boss-mode-btn" data-boss-match="'+attr(id)+'" data-boss-mode="'+mode.label+'" aria-haspopup="dialog" aria-label="Ver sugestões para '+attr(mode.label)+'"><span>'+mode.label+'</span><small>'+mode.tier+'</small></button>').join('')+'</aside>';
+
 function bodyHTML(u){
   const title=`<h3 class="utitle">${fmt(u.t)}</h3>`;
   switch(u.k){
@@ -1038,7 +1146,7 @@ function bodyHTML(u){
 case 'duel':
       return title+'<div class="vs">'+u.rows.map(r=>'<div class="vsrow"><span class="vsmon">'+pokemonMarkHTML(r[0])+'</span><i>vs</i><span class="vsmon">'+pokemonMarkHTML(r[1])+'</span></div>').join('')+'</div>';
         case 'boss':
-      return `${title}${u.min?'<div class="dmeta"><span>Duelo estimado: '+u.min+' min</span></div>':''}${monsHTML(u.team)}${thumbsHTML(u.imgs)}`;
+      return `${title}${u.min?'<div class="dmeta"><span>Duelo estimado: '+u.min+' min</span></div>':''}${BOSS_MATCH_IDS.has(u.id)?'<div class="boss-layout"><div class="boss-core">'+monsHTML(u.team||[])+thumbsHTML(u.imgs)+'</div>'+bossMatchButtonsHTML(u.id)+'</div>':monsHTML(u.team||[])+thumbsHTML(u.imgs)}`;
     case 'reward':
       return `${title}${u.text?`<p>${fmt(u.text)}</p>`:''}<ul>${u.items.map(i=>`<li>${fmt(i)}</li>`).join('')}</ul>`;
     default:
@@ -1302,6 +1410,23 @@ function openClanDialog(id){
   syncClanDialog();clanDialog.showModal();$('#clanDialogClose').focus();
 }
 const tmDialog=$('#tmDialog');let tmOpenType='',tmOpener=null,tmExcluded=[];
+const bossMatchDialog=$('#bossMatchDialog');let bossMatchOpener=null;
+const bossMatchPokemonHTML=(name,art,device=false)=>{
+  const clean=name.replace(/\\s*\\(TM\\)$/i,'');
+  const image=art||POKE_ART[name]||POKE_ART[clean];
+  return '<span class="pokemon-mark">'+(image?'<img class="poke-icon" src="'+attr(image)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+attr(clean)+'</span></span>'+(device?'<span class="boss-match-device">DEVICE</span>':'');
+};
+function openBossMatchDialog(id,modeName,opener){
+  const unit=unitById[id],mode=BOSS_MODE_DATA[modeName];
+  if(!unit||!mode||!BOSS_MATCH_IDS.has(id))return;
+  bossMatchOpener=opener||document.activeElement;
+  $('#bossMatchTitle').textContent=unit.t+' · '+mode.label;
+  $('#bossMatchIntro').innerHTML='Use Pokémon <strong>'+attr(mode.tier)+'</strong> contra cada integrante da equipe. As sugestões seguem a efetividade elementar da espécie listada.';
+  const pairs=bestBossMatchups(unit.team||[],mode.pool);
+  $('#bossMatchContent').innerHTML=pairs.map(pair=>'<div class="boss-match-row"><div class="boss-match-side left">'+bossMatchPokemonHTML(pair.enemy,POKE_ART[pair.enemy],pair.device)+'</div><span class="boss-match-vs" aria-hidden="true">VS</span><div class="boss-match-side right">'+(pair.pick?bossMatchPokemonHTML(pair.pick.pokemon.name,pair.pick.pokemon.art):'<span class="boss-match-empty">Sem OTDD cadastrado para este confronto neste modo.</span>')+'</div></div>').join('');
+  bossMatchDialog.showModal();$('#bossMatchClose').focus();
+}
+
 const tmRoleName=p=>p.tier==='T2'?'T2 · Dano contínuo (OTDD)':p.tier==='T1H'?'T1H · Dano contínuo (OTDD)':p.tier==='T1C'?'T1C · Dano contínuo (OTDD)':'TM · Dano contínuo (OTDD)';
 const tmWikiURL=name=>'https://wiki.pokexgames.com/index.php?title='+encodeURIComponent(name.replace(/ /g,'_'));
 function tmCardHTML(p){
@@ -1350,6 +1475,7 @@ const stepLB=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;showLB()
 /* ===================== eventos ===================== */
 document.addEventListener('click',e=>{
   const t=e.target;
+  const bossMatch=t.closest('[data-boss-match]');if(bossMatch){openBossMatchDialog(bossMatch.dataset.bossMatch,bossMatch.dataset.bossMode,bossMatch);return}
   const mode=t.closest('[data-otdd-mode]');if(mode){setOTDDMode(mode.dataset.otddMode);return}
   const useType=t.closest('[data-use="1"]');if(useType){openTMDialog(useType.dataset.type,useType,(useType.dataset.exclude||'').split('|').filter(Boolean));return}
   const safeOpen=t.closest('[data-safe-open]');if(safeOpen){openSafeDialog(safeOpen.dataset.safeOpen,safeOpen);return}
@@ -1396,6 +1522,9 @@ $('#safeDialogClose').addEventListener('click',()=>safeDialog.close());
 safeDialog.addEventListener('close',()=>{safeOpener?.focus();safeOpener=null});
 safeDialog.addEventListener('click',e=>{if(e.target===safeDialog)safeDialog.close()});
 $('#tmDialogClose').addEventListener('click',()=>tmDialog.close());
+$('#bossMatchClose').addEventListener('click',()=>bossMatchDialog.close());
+bossMatchDialog.addEventListener('close',()=>{bossMatchOpener?.focus();bossMatchOpener=null});
+bossMatchDialog.addEventListener('click',e=>{if(e.target===bossMatchDialog)bossMatchDialog.close()});
 tmDialog.addEventListener('close',()=>{tmOpenType='';tmExcluded=[];tmOpener?.focus();tmOpener=null});
 tmDialog.addEventListener('click',e=>{if(e.target===tmDialog)tmDialog.close()});
 window.addEventListener('beforeprint',()=>{$$('#content details').forEach(d=>{d.dataset.wasOpen=d.open?'1':'0';d.open=true})});
