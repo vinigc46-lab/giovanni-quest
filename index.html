@@ -359,9 +359,58 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .safe-card-foot strong{color:var(--tape)}
 .farm-heading{margin:34px 0 8px;font:800 clamp(36px,6vw,54px)/1 var(--head);letter-spacing:.02em}
 .farm-intro{max-width:70ch;margin:0 0 20px;color:var(--muted)}
-.farm-empty{max-width:800px;padding:22px;border:1px solid var(--line2);border-left:3px solid var(--red);border-radius:8px;background:#000}
-.farm-empty h2{margin:0 0 6px;font:800 25px/1.1 var(--head);letter-spacing:.02em}
-.farm-empty p{margin:0;color:#c3cbd6}
+.farm-reward-panel{max-width:1100px;padding:clamp(15px,3vw,26px);border:1px solid var(--line2);border-left:3px solid var(--red);border-radius:10px;background:#000}
+.farm-reward-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.farm-reward-head h2{margin:0;font:800 clamp(24px,4vw,32px)/1.08 var(--head);letter-spacing:.02em}
+.farm-reward-head p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.farm-reward-stamp{flex:none;padding:7px 10px;border:1px solid #65212a;border-radius:6px;color:#ff8b94;font:800 12px/1 var(--head);letter-spacing:.08em;text-transform:uppercase}
+.farm-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.farm-selectors fieldset{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#080808}
+.farm-selectors legend{padding:0 5px;color:var(--muted);font-size:12px;font-weight:700}
+.farm-choice-list{display:flex;flex-wrap:wrap;gap:7px}
+.farm-choice{min-height:40px;padding:8px 12px;border:1px solid var(--line2);border-radius:6px;background:#111;color:var(--text);font:700 13px/1.2 var(--body);cursor:pointer}
+.farm-choice:hover,.farm-choice[aria-pressed="true"]{border-color:var(--red2);background:#281014;color:#fff}
+.farm-choice:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.farm-total-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 9px}
+.farm-total-heading h3{margin:0;font:800 22px/1.1 var(--head);letter-spacing:.02em}
+.farm-total-heading span{color:var(--muted);font-size:12px}
+.farm-total-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.farm-total-card{min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:8px;background:#101010}
+.farm-total-card span{display:block;color:var(--muted);font-size:11px;line-height:1.3}
+.farm-total-card strong{display:block;margin-top:5px;color:var(--text);font:800 clamp(17px,2.4vw,24px)/1.1 var(--head);overflow-wrap:anywhere}
+.farm-total-card:first-child strong{color:#ff858d}
+.farm-carry-note{margin:12px 0 0;padding:10px 12px;border:1px solid #332c1b;border-radius:7px;background:#15120a;color:#d8c89d;font-size:12px;line-height:1.5}
+.farm-details{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#080808;overflow:hidden}
+.farm-details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 15px;cursor:pointer;font-weight:700;list-style:none}
+.farm-details>summary::-webkit-details-marker{display:none}
+.farm-details>summary::after{content:'+';color:var(--red2);font-size:20px;line-height:1}
+.farm-details[open]>summary::after{content:'−'}
+.farm-details>summary small{color:var(--muted);font-size:11px;font-weight:500}
+.farm-details-body{padding:0 14px 14px}
+.farm-battle-list{display:grid;gap:7px}
+.farm-battle{border:1px solid var(--line);border-radius:7px;background:#050505;overflow:hidden}
+.farm-battle>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.farm-battle>summary::-webkit-details-marker{display:none}
+.farm-battle-index{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:5px;background:#171717;color:var(--tape);font:800 12px var(--head)}
+.farm-battle-title{min-width:0;flex:1;font-size:13px;font-weight:700}
+.farm-battle-current{color:var(--muted);font-size:11px;text-align:right}
+.farm-battle[open]>summary{border-bottom:1px solid var(--line)}
+.farm-reward-difficulties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
+.farm-difficulty-card{min-width:0;padding:10px;border:1px solid var(--line);border-radius:6px;background:#0d0d0d}
+.farm-difficulty-card.is-selected{border-color:#77303a;background:#160d0f}
+.farm-difficulty-card h4{margin:0 0 8px;font:800 14px/1.1 var(--head)}
+.farm-value-list{display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:11px}
+.farm-value-list span{color:var(--muted)}
+.farm-value-list b{text-align:right;font-variant-numeric:tabular-nums}
+.farm-carry-text{margin:8px 0 0;color:#cfbd8c;font-size:10px;line-height:1.4}
+.farm-labs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.farm-lab-row{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:7px;background:#050505}
+.farm-lab-row strong{font:800 15px/1.1 var(--head)}
+.farm-lab-values{display:grid;gap:3px;color:var(--muted);font-size:11px;line-height:1.4}
+.farm-lab-values b{color:var(--text);font-weight:600}
+.farm-footnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.farm-selectors{grid-template-columns:1fr}.farm-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.farm-total-card:last-child{grid-column:span 2}.farm-reward-head{flex-direction:column}.farm-reward-stamp{align-self:flex-start}.farm-reward-difficulties{grid-template-columns:1fr}.farm-labs-list{grid-template-columns:1fr}.farm-battle-current{max-width:42%;font-size:10px}}
+
 .safe-dialog{width:min(920px,calc(100vw - 24px));max-height:min(90dvh,900px)}
 .safe-dialog .tm-dialog-head{align-items:center}
 .safe-dialog-head h2{margin:0;font:800 27px/1.05 var(--head);letter-spacing:.02em}
@@ -653,13 +702,36 @@ body.cover-arrival #view-cover .creator-credits{animation:cover-rise-in .7s ease
 <section id="view-farm" hidden>
   <div class="full-wrap">
     <h1 class="farm-heading">Farm pós-quest</h1>
-    <p class="farm-intro">Spots, rotas e recomendações de Pokémon para farmar depois de concluir a Operação Giovanni.</p>
-    <div class="farm-empty">
-      <h2>Área de farm</h2>
-      <p>Esta seção está reservada para reunir os locais, as rotas e os Pokémon que você usa no farm pós-quest.</p>
-    </div>
-  </div>
-</section>
+    <p class="farm-intro">Consulte rewards e acompanhe os cenários de farm depois de concluir a Operação Giovanni.</p>
+    <div class="farm-reward-panel" id="farmRewards">
+      <header class="farm-reward-head">
+        <div>
+          <h2>Pós-farm Giovanni’s Return</h2>
+          <p>Dossiê de rewards · 21 dungeons: 11 batalhas e 10 Mega Laboratories</p>
+        </div>
+        <span class="farm-reward-stamp">Rewards</span>
+      </header>
+      <div class="farm-selectors">
+        <fieldset>
+          <legend>Como você fez os 10 Mega Laboratories?</legend>
+          <div class="farm-choice-list" role="group" aria-label="Cenário dos Mega Laboratories">
+            <button class="farm-choice" type="button" data-farm-labs="Normal" aria-pressed="true">Todos no Normal</button>
+            <button class="farm-choice" type="button" data-farm-labs="Extreme" aria-pressed="false">Todos no Extreme</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Qual dificuldade você escolheu nas batalhas?</legend>
+          <div class="farm-choice-list" role="group" aria-label="Dificuldade das batalhas">
+            <button class="farm-choice" type="button" data-farm-battle="Normal" aria-pressed="true">Normal</button>
+            <button class="farm-choice" type="button" data-farm-battle="Hard" aria-pressed="false">Hard</button>
+            <button class="farm-choice" type="button" data-farm-battle="Extreme" aria-pressed="false">Extreme</button>
+          </div>
+        </fieldset>
+      </div>
+      <section aria-live="polite" aria-atomic="true">
+        <div class="farm-total-heading"><h3>Seu total neste cenário</h3><span id="farmScenarioLabel"></span></div>
+        <div class="farm-total-grid" id="farmRewardTotals"></div>
+      </section>
 
 <footer class="foot">
   <p>OPERAÇÃO GIOVANNI · DOSSIÊ DE CAMPO. Símbolos dos clãs: <a href="https://wiki.pokexgames.com/Outland_Main" target="_blank" rel="noopener noreferrer">wiki oficial da PXG</a>.</p>
@@ -1702,9 +1774,65 @@ function triggerMewtwoEffect(){
   psychicEffectTimer=window.setTimeout(()=>{psychicEffect.classList.remove('is-live');psychicEffect.hidden=true;document.body.classList.remove('psychic-flash');psychicImage.removeAttribute('src');psychicEffectTimer=0},1200);
 }
 
+const farmReward=(exp=0,improved=0,gold=0,silver=0,echo=0)=>({exp,improved,gold,silver,echo});
+const FARM_REWARD_BATTLES=[
+  {title:'Mewtwo e Giovanni',rewards:{Normal:farmReward(600000,100000,3,0,10),Hard:farmReward(800000,125000,4,0,15),Extreme:farmReward(1000000,150000,5,0,20)}},
+  {title:'Mew vs. Mega Mewtwo',rewards:{Normal:null,Hard:null,Extreme:farmReward(1000000,150000,5,0,20)},carry:farmReward(1000000,150000,5,0,20)},
+  ...['Giovanni','Archer','Ariana','Proton','Petrel'].map(title=>({title,rewards:{Normal:farmReward(1500000,150000,3,0,50),Hard:farmReward(2000000,200000,4,0,75),Extreme:farmReward(2500000,250000,5,0,100)}})),
+  {title:'Mecha Rhyperior',rewards:{Normal:farmReward(600000,100000,3,0,10),Hard:farmReward(800000,125000,4,0,15),Extreme:farmReward(1000000,150000,5,0,20)}},
+  {title:'Aeronave da Equipe Rocket',rewards:{Normal:null,Hard:null,Extreme:farmReward(1000000,150000,5,0,20)},carry:farmReward(1000000,150000,5,0,20)},
+  {title:'Team Rocket Invasion — Mount Quena',rewards:{Normal:farmReward(1000000,150000,15,0,50),Hard:null,Extreme:null},carry:farmReward(1000000,150000,15,0,50)},
+  {title:'Team Rocket League',rewards:{Normal:farmReward(1000000,150000,15,0,50),Hard:null,Extreme:null},carry:farmReward(1000000,150000,15,0,50)}
+];
+const FARM_LAB_REWARDS={Normal:farmReward(1000000,100000,5,5,0),Extreme:farmReward(1250000,200000,10,10,0)};
+const FARM_LAB_CLANS=['Gardestrike','Naturia','Seavell','Volcanic','Raibolt','Malefic','Psycraft','Wingeon','Orebound','Ironhard'];
+let farmLabDifficulty='Normal',farmBattleDifficulty='Normal';
+const farmFormatExp=value=>value>=1000000?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(value/1000000)+'kk':value?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(value/1000)+'k':'—';
+const farmFormatCoin=value=>value?String(value):'—';
+function farmRewardValuesHTML(r){
+  const values=[['EXP',r?farmFormatExp(r.exp):'—'],['Improved EXP',r?farmFormatExp(r.improved):'—'],['Rocket Gold Coins',r?farmFormatCoin(r.gold):'—'],['Rocket Silver Coins',r?farmFormatCoin(r.silver):'—'],['Echo Shards',r?farmFormatCoin(r.echo):'—']];
+  return '<div class="farm-value-list">'+values.map(([name,value])=>'<span>'+name+'</span><b>'+value+'</b>').join('')+'</div>';
+}
+function farmBattleDetailsHTML(battle,index){
+  const difficulties=['Normal','Hard','Extreme'];
+  const cards=difficulties.map(mode=>'<section class="farm-difficulty-card"><h4>'+mode+'</h4>'+farmRewardValuesHTML(battle.rewards[mode])+'</section>').join('');
+  const carry=battle.carry?'<p class="farm-carry-text">Embora não haja reward separada registrada em todas as dificuldades, este valor entra nos três subtotais.</p>':'';
+  return '<details class="farm-battle"><summary><span class="farm-battle-index">'+String(index+1).padStart(2,'0')+'</span><span class="farm-battle-title">Batalha: '+battle.title+'</span><span class="farm-battle-current">Ver rewards</span></summary><div class="farm-reward-difficulties">'+cards+'</div>'+carry+'</details>';
+}
+function farmLabRewardLine(label,r){
+  return '<span><b>'+label+':</b> '+farmFormatExp(r.exp)+' EXP · '+farmFormatExp(r.improved)+' Improved · '+r.gold+' Gold · '+r.silver+' Silver</span>';
+}
+function renderFarmRewardTotals(){
+  const totals=FARM_REWARD_BATTLES.reduce((sum,battle)=>{
+    const r=battle.rewards[farmBattleDifficulty]||battle.carry;
+    if(r)Object.keys(sum).forEach(key=>sum[key]+=r[key]);
+    return sum;
+  },farmReward());
+  const lab=FARM_LAB_REWARDS[farmLabDifficulty];
+  Object.keys(totals).forEach(key=>totals[key]+=lab[key]*FARM_LAB_CLANS.length);
+  const entries=[['EXP',farmFormatExp(totals.exp)],['Improved EXP',farmFormatExp(totals.improved)],['Rocket Gold Coins',totals.gold],['Rocket Silver Coins',totals.silver],['Echo Shards',totals.echo]];
+  $('#farmRewardTotals').innerHTML=entries.map(([label,value])=>'<div class="farm-total-card"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+  $('#farmScenarioLabel').textContent='Labs no '+farmLabDifficulty+' · Batalhas no '+farmBattleDifficulty;
+  $('[data-farm-labs]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.farmLabs===farmLabDifficulty)));
+  $('[data-farm-battle]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.farmBattle===farmBattleDifficulty)));
+}
+function initFarmRewards(){
+  $('#farmBattleDetails').innerHTML=FARM_REWARD_BATTLES.map(farmBattleDetailsHTML).join('');
+  $('#farmLabsDetails').innerHTML=FARM_LAB_CLANS.map(name=>'<article class="farm-lab-row"><strong>'+name+'</strong><div class="farm-lab-values">'+farmLabRewardLine('Normal',FARM_LAB_REWARDS.Normal)+'<span><b>Hard:</b> —</span>'+farmLabRewardLine('Extreme',FARM_LAB_REWARDS.Extreme)+'<span><b>Echo Shards:</b> —</span></div></article>').join('');
+  renderFarmRewardTotals();
+}
+$('#farmRewards').addEventListener('click',e=>{
+  const labs=e.target.closest('[data-farm-labs]');
+  const battle=e.target.closest('[data-farm-battle]');
+  if(labs){farmLabDifficulty=labs.dataset.farmLabs;renderFarmRewardTotals()}
+  else if(battle){farmBattleDifficulty=battle.dataset.farmBattle;renderFarmRewardTotals()}
+});
+
+
 if(view==='cover'){document.body.classList.add('cover-arrival');window.setTimeout(()=>document.body.classList.remove('cover-arrival'),1200)}
 
 /* ===================== início ===================== */
+initFarmRewards();
 renderAll();
 applyType();
 setView(view,false);
