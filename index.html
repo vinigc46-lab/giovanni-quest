@@ -1027,7 +1027,7 @@ clan('Volcanic','🔥','6/64/Volcanic1.png','3132, 30306, 11','','npc-interface-
 {id:'dungeons',no:4,title:'Dungeons do Mt. Silver',layout:'dungeons',intro:'Depois do interrogatório de Ironmask, vá ao Mt. Silver. As dungeons existem em ambas as entradas.',
  callouts:[{c:'blue',h:'**Regras gerais:** os duelos começam depois de derrotar todos os mobs. Nos duelos, é permitido usar Full Revive e Pokémon Speedster. O [[checkpoint]] é liberado ao chegar à batalha do NPC.'}],units:[
  {t:'Encontro com Silver na entrada do Mt. Silver',text:'Antes de começar as dungeons, encontre Silver na entrada do Mt. Silver e fale com ele.'},
- {k:'dungeon',name:'Murky Cave',clan:'Malefic',logo:WIKI+'5/56/Malefi1c.png',tipo:'Noturno',entrada:'1044, 36409, 4',mobs:'172 Pokémon',dur:'~1h15',min:75,lines:['**Perto de:** Misdreavus. **Recomendados:** Dachsbun, Lucario ou Shiny Machoke.'],boss:['Archer',['Shiny Weavile','Shiny Honchkrow','Shiny Umbreon','Shiny Tyranitar','Shiny Houndoom','Mega Absol']]},
+ {k:'dungeon',name:'Murky Cave',clan:'Malefic',logo:WIKI+'5/56/Malefi1c.png',tipo:'Noturno',entrada:'1044, 36409, 4',mobs:'172 Pokémon',dur:'~1h15',min:75,lines:['**Perto de:** Misdreavus. **Recomendados:** Dachsbun ou Shiny Machoke. Lucario também pode ser usado, mas tome cuidado com as muitas habilidades de Fogo. Leve Sudowoodo contra Shiny Houndoom, que é do tipo Fogo puro.'],boss:['Archer',['Shiny Weavile','Shiny Honchkrow','Shiny Umbreon','Shiny Tyranitar','Shiny Houndoom','Mega Absol']]},
  {k:'dungeon',name:'Silent Chasm',clan:'Wingeon',logo:WIKI+'0/0c/Wingeon1.png',tipo:'Voador',entrada:'1090, 36967, 4',mobs:'152 Pokémon',dur:'~52 min',min:52,lines:['**Perto de:** Bellossom. **Recomendados:** Boltund ou Sudowoodo.'],boss:['Proton',['Shiny Butterfree','Shiny Mega Pidgeot','Shiny Noctowl','Shiny Fearow','Elite Farfetch\'d','Shiny Mega Skarmory']]},
  {k:'dungeon',name:'Abyssal Badlands',clan:'Malefic',logo:WIKI+'5/56/Malefi1c.png',tipo:'Veneno',entrada:'654, 36326, 5',mobs:'156 Pokémon',dur:'~1h15',min:75,lines:['**Perto de:** Crobat. **Recomendados:** Shiny Girafarig ou Xatu.'],boss:['Petrel',['Shiny Venomoth','Shiny Arbok','Shiny Qwilfish','Shiny Mega Victreebel','Shiny Mega Venusaur','Shiny Muk']]},
  {k:'dungeon',name:'Waterfall Cave',clan:'Seavell',logo:WIKI+'2/2c/Seave1ll.png',tipo:'Água',entrada:'642, 36462, 6',mobs:'154 Pokémon',dur:'~55 min',min:55,lines:['**Perto de:** Golduck. **Recomendados:** Boltund, Chesnaught ou Shiny Bellossom. Leve Dachsbun para Shiny Mega Gyarados.'],boss:['Ariana',['Shiny Slowking','Shiny Mega Feraligatr','Shiny Politoed','Mega Red Gyarados','Shiny Lapras','Shiny Golduck']]},
@@ -1136,6 +1136,11 @@ const fmt=s=>String(s)
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/@\(([^)]+)\)/g,'$1').replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g,'$1');
 
 /* ===================== modelo ===================== */
+const dungeonPhase=phases.find(p=>p.id==='dungeons');
+const dungeonByName=Object.fromEntries(dungeonPhase.units.filter(u=>u.k==='dungeon').map(u=>[u.name,u]));
+const silverStep=dungeonPhase.units[0];silverStep.id='dungeons-1';
+[['Waterfall Cave','dungeons-5'],['Silent Chasm','dungeons-3'],['Abyssal Badlands','dungeons-4'],['Murky Cave','dungeons-2'],['Meteor Cave','dungeons-6']].forEach(([name,id])=>{dungeonByName[name].id=id});
+dungeonPhase.units=[silverStep,dungeonByName['Waterfall Cave'],dungeonByName['Silent Chasm'],dungeonByName['Abyssal Badlands'],dungeonByName['Murky Cave'],dungeonByName['Meteor Cave']];
 const quartel=phases.find(p=>p.id==='quartel');for(let f=1;f<=4;f++){const at=f===3?quartel.units.findIndex(u=>u.f===3&&u.t==='Desça ao 4º andar'):quartel.units.reduce((n,u,i)=>u.f===f?i+1:n,0);quartel.units.splice(at,0,{f:f,k:'floor',id:'floor-'+f,t:'Concluir '+f+'º andar',text:f===4?'Marque ao derrotar os executivos e abrir o caminho até Giovanni.':'Marque ao concluir todas as tarefas deste andar e liberar o próximo.'})}
 const units=[];
 phases.forEach(p=>{
